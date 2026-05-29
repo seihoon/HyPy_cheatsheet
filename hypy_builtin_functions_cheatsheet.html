@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyPy 파이썬 내장 함수 치트 시트</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{
+  --bg:#f2f5f9;--bg2:#ffffff;--bg3:#eaeff5;--border:#d0d7e3;
+  --text:#1a202c;--text-sub:#4a5568;--text-muted:#8896a8;
+  --shadow:0 2px 10px rgba(0,0,0,.07);--shadow-hover:0 6px 24px rgba(0,0,0,.11);
+  --accent:#0068d6;--accent-bg:rgba(0,104,214,.08);
+  --code-bg:#e8f0ff;--code-text:#004ab8;--args-text:#b45309;--mod-color:#15803d;
+  --nav-bg:#fff;--hdr-bg:#fff;--row-hover:#edf3ff;--tb-head:#f2f5f9;
+  --toggle-bg:#e2e8f0;--toggle-txt:#4a5568;
+  --svg-bg:#f8faff;--svg-axis:#cbd5e1;
+  --s1:#3b82f6;--s2:#10b981;--s3:#f59e0b;--s4:#ef4444;--s5:#8b5cf6;--s6:#0d9488;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--border:#30363d;
+  --text:#e6edf3;--text-sub:#adbac7;--text-muted:#8b949e;
+  --shadow:0 2px 10px rgba(0,0,0,.4);--shadow-hover:0 6px 24px rgba(0,0,0,.5);
+  --accent:#58a6ff;--accent-bg:rgba(88,166,255,.1);
+  --code-bg:rgba(88,166,255,.1);--code-text:#79c0ff;--args-text:#ffa657;--mod-color:#7ee787;
+  --nav-bg:#161b22;--hdr-bg:#0d1117;--row-hover:rgba(88,166,255,.06);--tb-head:#1c2330;
+  --toggle-bg:#21262d;--toggle-txt:#8b949e;
+  --svg-bg:#1c2330;--svg-axis:#374151;
+  --s1:#60a5fa;--s2:#34d399;--s3:#fbbf24;--s4:#f87171;--s5:#a78bfa;--s6:#2dd4bf;
+}
+/* 그룹 색상 */
+[data-theme="light"] .g41{--gc:#0284c7;--gcbg:#e0f2fe;--gcbr:#7dd3fc;}
+[data-theme="light"] .g42{--gc:#059669;--gcbg:#d1fae5;--gcbr:#6ee7b7;}
+[data-theme="light"] .g43{--gc:#7c3aed;--gcbg:#ede9fe;--gcbr:#c4b5fd;}
+[data-theme="light"] .g44{--gc:#dc2626;--gcbg:#fee2e2;--gcbr:#fca5a5;}
+[data-theme="light"] .g45{--gc:#d97706;--gcbg:#fef3c7;--gcbr:#fcd34d;}
+[data-theme="light"] .g46{--gc:#db2777;--gcbg:#fce7f3;--gcbr:#f9a8d4;}
+[data-theme="light"] .g47{--gc:#0d9488;--gcbg:#ccfbf1;--gcbr:#5eead4;}
+[data-theme="light"] .g48{--gc:#1d4ed8;--gcbg:#dbeafe;--gcbr:#93c5fd;}
+[data-theme="dark"] .g41{--gc:#38bdf8;--gcbg:#0c2336;--gcbr:rgba(56,189,248,.3);}
+[data-theme="dark"] .g42{--gc:#34d399;--gcbg:#082218;--gcbr:rgba(52,211,153,.3);}
+[data-theme="dark"] .g43{--gc:#a78bfa;--gcbg:#1a1030;--gcbr:rgba(167,139,250,.3);}
+[data-theme="dark"] .g44{--gc:#f87171;--gcbg:#2a1010;--gcbr:rgba(248,113,113,.3);}
+[data-theme="dark"] .g45{--gc:#fbbf24;--gcbg:#241c06;--gcbr:rgba(251,191,36,.3);}
+[data-theme="dark"] .g46{--gc:#f472b6;--gcbg:#280d1c;--gcbr:rgba(244,114,182,.3);}
+[data-theme="dark"] .g47{--gc:#2dd4bf;--gcbg:#061e1c;--gcbr:rgba(45,212,191,.3);}
+[data-theme="dark"] .g48{--gc:#818cf8;--gcbg:#0a1030;--gcbr:rgba(129,140,248,.3);}
+
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.55;transition:background .25s,color .25s;}
+.top-header{background:var(--hdr-bg);border-bottom:1px solid var(--border);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:var(--shadow);transition:background .25s;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-badge{width:36px;height:36px;background:linear-gradient(135deg,#0068d6,#004aad);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:11px;color:#fff;line-height:1.1;text-align:center;flex-shrink:0;}
+.logo-name{font-size:17px;font-weight:900;color:var(--accent);letter-spacing:-.5px;}
+.logo-sub{font-size:10px;color:var(--text-muted);font-weight:300;}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.theme-switch{display:flex;background:var(--toggle-bg);border-radius:22px;padding:3px;gap:2px;border:1px solid var(--border);}
+.t-btn{border:none;background:none;cursor:pointer;padding:5px 14px;border-radius:18px;font-size:12px;font-weight:600;color:var(--toggle-txt);transition:all .2s;font-family:'Noto Sans KR',sans-serif;}
+.t-btn.on{background:var(--accent);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.18);}
+.pill{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;opacity:.75;}
+.nav-bar{background:var(--nav-bg);border-bottom:1px solid var(--border);padding:0 28px;display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:58px;z-index:200;transition:background .25s;}
+.nav-bar::-webkit-scrollbar{display:none;}
+.nav-tab{padding:9px 11px;font-size:11px;font-weight:600;color:var(--text-muted);cursor:pointer;border:none;border-bottom:2.5px solid transparent;background:none;white-space:nowrap;transition:all .18s;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:4px;}
+.nav-tab:hover{color:var(--text);background:var(--row-hover);}
+.nav-tab.on{color:var(--accent);border-bottom-color:var(--accent);}
+.ndot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.toolbar{display:flex;align-items:center;gap:12px;padding:12px 28px;flex-wrap:wrap;background:var(--bg);border-bottom:1px solid var(--border);transition:background .25s;}
+.view-toggle{display:flex;background:var(--toggle-bg);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+.view-btn{padding:7px 17px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--toggle-txt);transition:all .2s;font-family:'Noto Sans KR',sans-serif;display:flex;align-items:center;gap:6px;}
+.view-btn.on{background:var(--accent);color:#fff;}
+.view-btn:not(.on):hover{background:var(--row-hover);color:var(--text);}
+.search-box{flex:1;max-width:460px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 14px 8px 38px;color:var(--text);font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='%238896a8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;}
+.search-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+.search-box::placeholder{color:var(--text-muted);}
+.stats-wrap{display:flex;gap:20px;margin-left:auto;align-items:center;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);display:block;line-height:1.1;}
+.stat-lbl{font-size:10px;color:var(--text-muted);}
+#mainContent{padding:22px 28px 60px;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:18px;}
+.group-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,background .25s;scroll-margin-top:130px;}
+.group-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+.card-head{padding:13px 18px 12px;border-bottom:2px solid var(--gcbr);background:var(--gcbg);display:flex;align-items:center;gap:10px;transition:background .25s;}
+.card-emoji{font-size:22px;line-height:1;flex-shrink:0;}
+.card-id-badge{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:var(--gc);background:var(--bg2);border:2px solid var(--gc);padding:2px 10px;border-radius:7px;flex-shrink:0;min-width:46px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.card-tkr{font-size:13px;font-weight:700;color:var(--text);}
+.card-ten{font-size:10px;color:var(--text-muted);margin-top:1px;}
+.card-cnt{margin-left:auto;font-size:10px;font-weight:600;color:var(--gc);background:var(--bg2);border:1px solid var(--gcbr);padding:2px 8px;border-radius:10px;flex-shrink:0;}
+.card-body{padding:4px 0;}
+.fn-row{display:flex;align-items:center;gap:8px;padding:5px 14px;border-bottom:1px solid var(--border);transition:background .12s;min-height:44px;}
+.fn-row:last-child{border-bottom:none;}
+.fn-row:hover{background:var(--row-hover);}
+.fn-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--gc);background:var(--gcbg);border:1px solid var(--gcbr);min-width:20px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fn-thumb{width:44px;height:34px;flex-shrink:0;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--svg-bg);display:flex;align-items:center;justify-content:center;}
+.fn-thumb svg{width:40px;height:30px;}
+.fn-desc{font-size:11.5px;color:var(--text-sub);font-weight:500;min-width:100px;flex-shrink:0;}
+.fn-code-wrap{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--code-bg);border-radius:5px;padding:3px 8px;display:inline-flex;align-items:baseline;flex:1;overflow:hidden;min-width:0;white-space:nowrap;}
+.c-fn{color:var(--code-text);font-weight:700;}
+.c-par{color:var(--text-muted);}
+.c-arg{color:var(--args-text);}
+.c-obj{color:var(--mod-color);font-weight:700;}
+.c-dot{color:var(--text-muted);}
+.copy-btn{opacity:0;border:1px solid var(--border);background:var(--bg3);color:var(--text-muted);padding:2px 7px;border-radius:5px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .15s;flex-shrink:0;white-space:nowrap;}
+.fn-row:hover .copy-btn{opacity:1;}
+.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tbl-section{margin-bottom:28px;scroll-margin-top:130px;}
+.sec-head{display:flex;align-items:center;gap:12px;padding:13px 20px 12px;border-radius:12px 12px 0 0;border:1px solid var(--gcbr);border-bottom:none;background:var(--gcbg);transition:background .25s;}
+.sec-emoji{font-size:24px;}
+.sec-id-badge{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:800;color:var(--gc);background:var(--bg2);border:2px solid var(--gc);padding:3px 12px;border-radius:8px;}
+.sec-tkr{font-size:14px;font-weight:700;color:var(--text);}
+.sec-ten{font-size:10.5px;color:var(--text-muted);margin-top:1px;}
+.sec-cnt{margin-left:auto;font-size:11px;font-weight:600;color:var(--gc);background:var(--bg2);border:1px solid var(--gcbr);padding:3px 10px;border-radius:12px;}
+.fn-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;overflow:hidden;background:var(--bg2);}
+.fn-table thead th{background:var(--tb-head);padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.fn-table tbody tr{border-bottom:1px solid var(--border);transition:background .12s;}
+.fn-table tbody tr:last-child{border-bottom:none;}
+.fn-table tbody tr:hover{background:var(--row-hover);}
+.fn-table td{padding:7px 12px;vertical-align:middle;}
+.td-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--gc);text-align:center;width:32px;}
+.td-thumb{width:52px;}
+.td-thumb-wrap{width:46px;height:36px;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--svg-bg);display:flex;align-items:center;justify-content:center;}
+.td-thumb-wrap svg{width:42px;height:32px;}
+.td-desc{font-size:12px;font-weight:500;color:var(--text-sub);min-width:90px;}
+.td-code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--code-bg);padding:4px 10px;border-radius:6px;white-space:nowrap;display:inline-flex;align-items:baseline;}
+.td-copy{opacity:0;border:1px solid var(--border);background:var(--bg3);color:var(--text-muted);padding:2px 8px;border-radius:5px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .15s;white-space:nowrap;}
+tr:hover .td-copy{opacity:1;}
+.td-copy:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+@media(max-width:768px){.top-header,.nav-bar,.toolbar,#mainContent{padding-left:14px;padding-right:14px;}.stats-wrap{display:none;}.card-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="top-header">
+  <div class="logo-wrap">
+    <div class="logo-badge">Hy<br>Py</div>
+    <div><div class="logo-name">HyPy</div><div class="logo-sub">CodeBridge AI</div></div>
+  </div>
+  <div class="hdr-right">
+    <div class="theme-switch">
+      <button class="t-btn on" id="btnLight" onclick="setTheme('light')">☀️ White</button>
+      <button class="t-btn"   id="btnDark"  onclick="setTheme('dark')">🌙 Black</button>
+    </div>
+    <span class="pill">41 ~ 48 · Python 내장함수</span>
+  </div>
+</header>
+<nav class="nav-bar" id="navBar"></nav>
+<div class="toolbar">
+  <div class="view-toggle">
+    <button class="view-btn on" id="btnCard"  onclick="setView('card')">⊞ 카드뷰</button>
+    <button class="view-btn"   id="btnTable" onclick="setView('table')">☰ 테이블뷰</button>
+  </div>
+  <input class="search-box" id="searchInput" type="text" placeholder="🔍  기능명 · 함수명으로 검색 (예: append, split, union, round)">
+  <div class="stats-wrap">
+    <div class="stat-item"><span class="stat-num" id="cntAll">0</span><span class="stat-lbl">전체 함수</span></div>
+    <div class="stat-item"><span class="stat-num">8</span><span class="stat-lbl">그룹</span></div>
+    <div class="stat-item"><span class="stat-num" id="cntVis">0</span><span class="stat-lbl">표시 중</span></div>
+  </div>
+</div>
+<main id="mainContent"></main>
+
+<script>
+/* ════════════════════════════════════════
+   SVG THUMBNAILS
+════════════════════════════════════════ */
+const T = {};
+const BG = `<rect width="40" height="30" fill="var(--svg-bg)"/>`;
+const BOX = (x,y,w,h,fill,op=1,rx=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" opacity="${op}"/>`;
+const TXT = (x,y,txt,fill,sz=4,anchor='middle',bold=false)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${sz}" fill="${fill}"${bold?' font-weight="bold"':''}>${txt}</text>`;
+const ARROW = (x1,y1,x2,y2,col='var(--s1)')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="1.3" stroke-linecap="round"/><polygon points="${x2},${y2} ${x2-2},${y2-3} ${x2+2},${y2-3}" fill="${col}" transform="rotate(${Math.atan2(y2-y1,x2-x1)*180/Math.PI+90},${x2},${y2})"/>`;
+
+/* ── 41: 자료형 변환 ── */
+T.int = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(3,5,16,9,'var(--s3)',.6)} ${TXT(11,11,'"15"','white',4.5,'middle',true)}
+  ${TXT(22,12,'→','var(--s1)',6)}
+  ${BOX(25,5,12,9,'var(--s1)',.75)} ${TXT(31,11,'15','white',5,'middle',true)}
+  ${TXT(11,20,'"문자"','var(--s3)',3.5)} ${TXT(31,20,'정수','var(--s1)',3.5)}
+</svg>`;
+
+T.float = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,5,17,9,'var(--s3)',.6)} ${TXT(10.5,11,'"12.5"','white',4,'middle',true)}
+  ${TXT(22,12,'→','var(--s2)',6)}
+  ${BOX(25,5,13,9,'var(--s2)',.75)} ${TXT(31.5,11,'12.5','white',4.5,'middle',true)}
+  ${TXT(10.5,20,'"문자"','var(--s3)',3.5)} ${TXT(31.5,20,'실수','var(--s2)',3.5)}
+</svg>`;
+
+T.eval = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,4,18,8,'var(--s5)',.5)} ${TXT(11,10,'"2+5"','white',4,'middle',true)}
+  ${TXT(23,11,'→','var(--s5)',6)}
+  ${BOX(27,4,10,8,'var(--s5)',.8)} ${TXT(32,10,'7','white',6,'middle',true)}
+  ${TXT(11,19,'문자열 수식','var(--s5)',3.5)} ${TXT(32,19,'결과','var(--s5)',3.5)}
+  ${TXT(20,27,'eval("2+5") = 7','var(--text-muted)',3.5)}
+</svg>`;
+
+T.str = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(3,5,12,9,'var(--s1)',.7)} ${TXT(9,11,'15','white',5,'middle',true)}
+  ${TXT(18,12,'→','var(--s3)',6)}
+  ${BOX(23,5,14,9,'var(--s3)',.7)} ${TXT(30,11,'"15"','white',4.5,'middle',true)}
+  ${TXT(9,20,'숫자','var(--s1)',3.5)} ${TXT(30,20,'"문자열"','var(--s3)',3.5)}
+</svg>`;
+
+T.bool = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[['0','False','var(--s4)'],['"" ','False','var(--s4)'],['1','True','var(--s2)'],['5','True','var(--s2)']].map(([v,r,c],i)=>`
+  ${BOX(2,3+i*6.5,12,5.5,c,.5)} ${TXT(8,7+i*6.5,v,'white',4,'middle',true)}
+  ${TXT(16,7+i*6.5,'→','var(--text-muted)',4)}
+  ${BOX(20,3+i*6.5,18,5.5,c,.75)} ${TXT(29,7+i*6.5,r,'white',4,'middle',true)}`).join('')}
+</svg>`;
+
+T.list = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${TXT(20,6,'[ 1,  2.5,  "hi",  True ]','var(--s1)',3.5,'middle',true)}
+  <line x1="3" y1="8" x2="37" y2="8" stroke="var(--s1)" stroke-width=".7"/>
+  ${[['1','var(--s1)'],['2.5','var(--s2)'],['"hi"','var(--s3)'],['True','var(--s4)']].map(([v,c],i)=>
+    `${BOX(2+i*9.5,10,8.5,13,c,.65,1.5)} ${TXT(6.3+i*9.5,17.5,v,'white',3.5,'middle',true)} ${TXT(6.3+i*9.5,22,'idx '+i,'white',3,'middle')}`).join('')}
+  ${TXT(20,28,'list','var(--s1)',3.5,'middle',true)}
+</svg>`;
+
+T.dict = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[11,'A','var(--s1)'],[22,'C','var(--s2)'],[33,'B','var(--s3)']].map(([k,v,c],i)=>
+    `${BOX(2,3+i*8.5,15,7,c,.5)} ${TXT(9.5,8+i*8.5,k,'white',4.5,'middle',true)}
+     ${TXT(18,8+i*8.5,':','var(--text-muted)',5)}
+     ${BOX(21,3+i*8.5,17,7,c,.75)} ${TXT(29.5,8+i*8.5,'"'+v+'"','white',4.5,'middle',true)}`).join('')}
+  ${TXT(20,29,'{key: value}  dict','var(--text-muted)',3.5)}
+</svg>`;
+
+T.tuple = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${TXT(20,6,'( 1,  2.5,  "hi",  True )','var(--s5)',3.5,'middle',true)}
+  <line x1="3" y1="8" x2="37" y2="8" stroke="var(--s5)" stroke-width=".7"/>
+  ${[['1','var(--s1)'],['2.5','var(--s2)'],['"hi"','var(--s3)'],['True','var(--s4)']].map(([v,c],i)=>
+    `${BOX(2+i*9.5,10,8.5,11,c,.5,1.5)} ${TXT(6.3+i*9.5,16.5,v,'white',3.5,'middle',true)}`).join('')}
+  <line x1="3" y1="22" x2="37" y2="22" stroke="var(--s5)" stroke-width=".7"/>
+  ${TXT(20,27,'불변 (immutable) tuple','var(--s5)',3.5,'middle',true)}
+</svg>`;
+
+T.set = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${TXT(20,5,'[1, 1, 2, 3, 3]','var(--s3)',4,'middle',true)}
+  ${TXT(20,11,'↓ set (중복 제거)','var(--s6)',3.5,'middle')}
+  <ellipse cx="20" cy="20" rx="15" ry="8" fill="var(--s6)" opacity=".15" stroke="var(--s6)" stroke-width="1"/>
+  ${['{','1',',','2',',','3','}'].map((v,i)=>TXT(5+i*5,21,v,i===0||i===6?'var(--s6)':'var(--s1)',i===0||i===6?5:4.5,'middle',i!==0&&i!==6&&i%2===1)).join('')}
+</svg>`;
+
+/* ── 42: 수학 함수 ── */
+T.sum = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*7,18-v*2.2,6,v*2.2,'var(--s1)',.6+i*.07,1)}`).join('')}
+  <line x1="2" y1="18" x2="37" y2="18" stroke="var(--svg-axis)" stroke-width="1"/>
+  ${TXT(20,5,'Σ = 1+2+3+4+5','var(--s1)',4,'middle')}
+  ${TXT(20,10,'= 15','var(--s4)',5,'middle',true)}
+  ${TXT(20,27,'sum([1,2,3,4,5])','var(--text-muted)',3.5)}
+</svg>`;
+
+T.max = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[5,2,8,1,9,3].map((v,i)=>`${BOX(2+i*6,25-v*2.2,5,v*2.2,i===4?'var(--s4)':'var(--s1)',i===4?.9:.5,1)}`).join('')}
+  <line x1="2" y1="25" x2="38" y2="25" stroke="var(--svg-axis)" stroke-width="1"/>
+  ${TXT(26,3,'MAX=9','var(--s4)',4.5,'middle',true)}
+  <line x1="26" y1="5" x2="26" y2="25" stroke="var(--s4)" stroke-width=".8" stroke-dasharray="2,1.5"/>
+</svg>`;
+
+T.min = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[5,2,8,1,9,3].map((v,i)=>`${BOX(2+i*6,25-v*2.2,5,v*2.2,i===3?'var(--s2)':'var(--s1)',i===3?.9:.5,1)}`).join('')}
+  <line x1="2" y1="25" x2="38" y2="25" stroke="var(--svg-axis)" stroke-width="1"/>
+  ${TXT(20,3,'MIN=1','var(--s2)',4.5,'middle',true)}
+  <line x1="20" y1="5" x2="20" y2="25" stroke="var(--s2)" stroke-width=".8" stroke-dasharray="2,1.5"/>
+</svg>`;
+
+T.abs = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <line x1="4" y1="15" x2="36" y2="15" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="20" y1="4" x2="20" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <path d="M5,23 L13,7 L20,15 L27,7 L35,23" fill="none" stroke="var(--s4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  ${TXT(20,28,'|x| 절댓값','var(--text-muted)',3.5)}
+</svg>`;
+
+T.pow = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${TXT(14,16,'2','var(--s1)',10,'middle',true)}
+  ${TXT(23,9,'3','var(--s4)',7,'middle',true)}
+  ${TXT(32,17,'=','var(--text-muted)',5,'middle')}
+  ${TXT(38,16,'8','var(--s2)',8,'middle',true)}
+  ${TXT(20,27,'pow(2, 3) = 8','var(--text-muted)',3.5)}
+</svg>`;
+
+T.round = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[3.567,3.57],[2.714,2.71],[1.618,1.62]].map(([a,b],i)=>`
+  ${BOX(2,3+i*8.5,17,7,'var(--s1)',.45)} ${TXT(10.5,7.5+i*8.5,a,'var(--text-sub)',4)}
+  ${TXT(22,7.5+i*8.5,'→','var(--s3)',5)}
+  ${BOX(26,3+i*8.5,12,7,'var(--s3)',.7)} ${TXT(32,7.5+i*8.5,b,'white',4,'middle',true)}`).join('')}
+  ${TXT(20,28.5,'round(n, 2)','var(--text-muted)',3.5)}
+</svg>`;
+
+T.divmod = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,5,15,9,'var(--s1)',.6)} ${TXT(9.5,11,'10 ÷ 3','white',4,'middle',true)}
+  ${TXT(19,11,'→','var(--s4)',6)}
+  ${BOX(22,4,7,8,'var(--s2)',.75)} ${TXT(25.5,9.5,'몫','white',3.5,'middle')} ${TXT(25.5,12.5,'3','white',5,'middle',true)}
+  ${BOX(31,4,7,8,'var(--s3)',.75)} ${TXT(34.5,9.5,'나머지','white',3,'middle')} ${TXT(34.5,12.5,'1','white',5,'middle',true)}
+  ${TXT(20,20,'(10, 3) → (3, 1)','var(--text-muted)',3.5,'middle')}
+  ${TXT(20,26,'divmod(10, 3)','var(--text-muted)',3.5,'middle')}
+</svg>`;
+
+/* ── 43: 시퀀스 함수 ── */
+T.len = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*7.5,5,6.5,12,'var(--s1)',.6,1)} ${TXT(5.3+i*7.5,12.5,v,'white',4.5,'middle',true)}`).join('')}
+  <line x1="2" y1="18" x2="39.5" y2="18" stroke="var(--s4)" stroke-width="1.5"/>
+  <polygon points="2,17 2,19 0,18" fill="var(--s4)"/>
+  <polygon points="39.5,17 39.5,19 41,18" fill="var(--s4)"/>
+  ${TXT(20,24,'len = 5','var(--s4)',5,'middle',true)}
+</svg>`;
+
+T.range = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <line x1="3" y1="18" x2="37" y2="18" stroke="var(--svg-axis)" stroke-width="1"/>
+  ${[0,2,4,6,8,10].map((v,i)=>`
+  <circle cx="${3+i*6.8}" cy="18" r="2.5" fill="var(--s1)" opacity=".8"/>
+  ${TXT(3+i*6.8,24,v,'var(--s1)',3.5,'middle')}
+  ${i<5?`<text x="${6.4+i*6.8}" y="15" text-anchor="middle" font-size="3" fill="var(--svg-axis)">+2</text>`:''}`).join('')}
+  ${TXT(20,5,'range(0, 11, 2)','var(--s1)',4,'middle',true)}
+  ${TXT(20,29,'→ [0, 2, 4, 6, 8, 10]','var(--text-muted)',3.5)}
+</svg>`;
+
+T.enumerate = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[['A'],['B'],['C'],['D']].map(([v],i)=>
+    `${BOX(3,3+i*6.5,8,5.5,'var(--s3)',.6)} ${TXT(7,7+i*6.5,v,'white',4.5,'middle',true)}
+     ${TXT(14,7+i*6.5,'→','var(--text-muted)',4)}
+     ${BOX(18,3+i*6.5,6,5.5,'var(--s4)',.7)} ${TXT(21,7+i*6.5,i,'white',4,'middle',true)}
+     ${BOX(26,3+i*6.5,8,5.5,'var(--s3)',.6)} ${TXT(30,7+i*6.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(20,29,'(idx, val) 쌍','var(--text-muted)',3.5)}
+</svg>`;
+
+T.zip = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3].map((v,i)=>`${BOX(2,3+i*5.5,8,4.5,'var(--s1)',.65)} ${TXT(6,6.3+i*5.5,v,'white',4,'middle',true)}`).join('')}
+  ${['A','B','C'].map((v,i)=>`${BOX(12,3+i*5.5,8,4.5,'var(--s2)',.65)} ${TXT(16,6.3+i*5.5,'"'+v+'"','white',4,'middle',true)}`).join('')}
+  <!-- 지퍼 모양 연결선 -->
+  ${[0,1,2].map(i=>`<path d="M10,${5.3+i*5.5} Q18,${5.3+i*5.5} 22,${5.3+i*5.5}" fill="none" stroke="var(--s5)" stroke-width=".8" stroke-dasharray="2,1"/>`).join('')}
+  ${TXT(27,6,'(1,"A")','var(--s5)',3.5,'middle')}
+  ${TXT(27,12,'(2,"B")','var(--s5)',3.5,'middle')}
+  ${TXT(27,18,'(3,"C")','var(--s5)',3.5,'middle')}
+  ${TXT(20,27,'zip(list1, list2)','var(--text-muted)',3.5)}
+</svg>`;
+
+T.sorted = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[5,2,8,1,9].map((v,i)=>`${BOX(2+i*6,20-v*1.5,5,v*1.5,'var(--s3)',.6,1)}`).join('')}
+  ${TXT(20,14,'↓ sorted()','var(--s2)',3.5,'middle')}
+  ${[1,2,5,8,9].map((v,i)=>`${BOX(2+i*6,26-v*1.5,5,v*1.5,'var(--s2)',.75,1)}`).join('')}
+  ${TXT(20,29.5,'복사본 정렬 (원본 유지)','var(--text-muted)',3.2)}
+</svg>`;
+
+T.all = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[true,true,true,'✓ True','var(--s2)'],[true,false,true,'✗ False','var(--s4)']].map(([a,b,c,res,rc],i)=>`
+  ${[a,b,c].map((v,j)=>`${BOX(2+j*9,4+i*13,8,8,v?'var(--s2)':'var(--s4)',.7)} ${TXT(6+j*9,10+i*13,v?'T':'F','white',5,'middle',true)}`).join('')}
+  ${TXT(31,10+i*13,'→','var(--text-muted)',5)}
+  ${TXT(37,10+i*13,res.split(' ')[1],rc,4.5,'middle',true)}`).join('')}
+  ${TXT(20,29,'all() 모두 참?','var(--text-muted)',3.5)}
+</svg>`;
+
+T.any = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[true,false,false,'✓ True','var(--s2)'],[false,false,false,'✗ False','var(--s4)']].map(([a,b,c,res,rc],i)=>`
+  ${[a,b,c].map((v,j)=>`${BOX(2+j*9,4+i*13,8,8,v?'var(--s2)':'var(--s4)',.7)} ${TXT(6+j*9,10+i*13,v?'T':'F','white',5,'middle',true)}`).join('')}
+  ${TXT(31,10+i*13,'→','var(--text-muted)',5)}
+  ${TXT(37,10+i*13,res.split(' ')[1],rc,4.5,'middle',true)}`).join('')}
+  ${TXT(20,29,'any() 하나라도 참?','var(--text-muted)',3.5)}
+</svg>`;
+
+T.next = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,4,34,8,'var(--s5)',.2)} 
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(3+i*6.5,5,5.5,6,'var(--s5)',.5+i*.05)} ${TXT(5.8+i*6.5,9,v,'white',4,'middle',true)}`).join('')}
+  <!-- 커서 화살표 -->
+  <line x1="5.8" y1="14" x2="5.8" y2="18" stroke="var(--s4)" stroke-width="1.5" stroke-linecap="round"/>
+  <polygon points="5.8,20 3.5,17.5 8.1,17.5" fill="var(--s4)"/>
+  ${TXT(20,25,'next(iterator)','var(--s4)',4,'middle',true)}
+  ${TXT(20,29,'다음 값 1개 꺼냄','var(--text-muted)',3.5)}
+</svg>`;
+
+T.type = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[['42','int','var(--s1)'],['"hi"','str','var(--s3)'],['3.14','float','var(--s2)'],['True','bool','var(--s4)']].map(([v,t,c],i)=>`
+  ${BOX(2,3+i*6.5,13,5.5,c,.5)} ${TXT(8.5,7+i*6.5,v,'white',4,'middle',true)}
+  ${TXT(17,7+i*6.5,'→','var(--text-muted)',4)}
+  ${BOX(20,3+i*6.5,18,5.5,c,.8)} ${TXT(29,7+i*6.5,'<class "'+t+'">','white',3,'middle',true)}`).join('')}
+</svg>`;
+
+/* ── 44: 리스트 메서드 ── */
+T.append = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*6.5,5,5.5,10,'var(--s1)',.6)} ${TXT(4.8+i*6.5,11.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${BOX(2+5*6.5,5,5.5,10,'var(--s4)',.85)} ${TXT(35.5,11.5,'6','white',4.5,'middle',true)}
+  ${TXT(35.5,2.5,'↑ 추가','var(--s4)',3.5,'middle')}
+  ${TXT(20,22,'append(6)','var(--s4)',4,'middle',true)}
+  ${TXT(20,27,'리스트 끝에 추가','var(--text-muted)',3.5)}
+</svg>`;
+
+T.count_list = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,2,3,2,4].map((v,i)=>`${BOX(2+i*6,5,5.5,10,v===2?'var(--s4)':'var(--s1)',v===2?.85:.5)} ${TXT(4.8+i*6,11.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(20,22,'count(2)','var(--s4)',4,'middle',true)}
+  ${TXT(20,27,'[2]의 개수 = 3','var(--text-muted)',3.5)}
+</svg>`;
+
+T.insert = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(3+i*7,4,6,10,'var(--s1)',.5+i*.04)} ${TXT(6+i*7,10.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(20,17,'↓ insert(2, 99)','var(--s3)',3.5,'middle')}
+  ${[1,2,99,3,4,5].map((v,i)=>`${BOX(1+i*6.4,20,5.8,8,v===99?'var(--s3)':'var(--s1)',v===99?.9:.55)} ${TXT(3.9+i*6.4,25.5,v,'white',3.8,'middle',true)}`).join('')}
+</svg>`;
+
+T.reverse = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*7.5,3,6.5,10,'var(--s1)',.6)} ${TXT(5.3+i*7.5,9.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(20,17,'↓ reverse()','var(--s5)',3.5,'middle')}
+  ${[5,4,3,2,1].map((v,i)=>`${BOX(2+i*7.5,20,6.5,10,'var(--s5)',.65)} ${TXT(5.3+i*7.5,26.5,v,'white',4.5,'middle',true)}`).join('')}
+</svg>`;
+
+T.remove = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*7.5,3,6.5,10,v===3?'var(--s4)':'var(--s1)',v===3?.4:.65)} ${TXT(5.3+i*7.5,9.5,v,v===3?'var(--s4)':'white',4.5,'middle',v===3)} ${v===3?`<line x1="${2+i*7.5}" y1="3" x2="${8.5+i*7.5}" y2="13" stroke="var(--s4)" stroke-width="1.5"/><line x1="${8.5+i*7.5}" y1="3" x2="${2+i*7.5}" y2="13" stroke="var(--s4)" stroke-width="1.5"/>`:''}`).join('')}
+  ${TXT(20,17,'↓ remove(3)','var(--s4)',3.5,'middle')}
+  ${[1,2,4,5].map((v,i)=>`${BOX(2.5+i*9,20,8,10,'var(--s1)',.65)} ${TXT(6.5+i*9,26.5,v,'white',4.5,'middle',true)}`).join('')}
+</svg>`;
+
+T.sort = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[5,2,8,1,9].map((v,i)=>`${BOX(2+i*7.5,18-v*1.3,6.5,v*1.3,'var(--s3)',.6,1)}`).join('')}
+  ${TXT(20,14,'↓ sort()','var(--s2)',3.5,'middle')}
+  ${[1,2,5,8,9].map((v,i)=>`${BOX(2+i*7.5,26-v*1.3,6.5,v*1.3,'var(--s2)',.8,1)}`).join('')}
+  ${TXT(20,29.5,'원본 정렬 (in-place)','var(--text-muted)',3.2)}
+</svg>`;
+
+T.pop_list = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*7.5,5,6.5,10,i===2?'var(--s4)':'var(--s1)',i===2?.4:.65)} ${TXT(5.3+i*7.5,11.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(20,17,'↓ pop(2)','var(--s4)',3.5,'middle')}
+  ${TXT(17,22,'반환: 3','var(--s4)',4,'middle',true)}
+  ${[1,2,4,5].map((v,i)=>`${BOX(2.5+i*9,21,8,8,'var(--s1)',.65)} ${TXT(6.5+i*9,26.5,v,'white',4.5,'middle',true)}`).join('')}
+</svg>`;
+
+T.extend = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*5,4,4.5,9,'var(--s1)',.65)} ${TXT(4.3+i*5,9.5,v,'white',4,'middle',true)}`).join('')}
+  ${BOX(27,4,4.5,9,'var(--s4)',.8)} ${TXT(29.3,9.5,'7','white',4,'middle',true)}
+  ${BOX(32,4,4.5,9,'var(--s4)',.8)} ${TXT(34.3,9.5,'8','white',4,'middle',true)}
+  ${TXT(19,14,'↑ extend([7,8])','var(--s4)',3.5,'middle')}
+  ${TXT(20,19,'[1,2,3,4,5,7,8]','var(--s1)',4,'middle',true)}
+  ${TXT(20,26,'한번에 여러 개 추가','var(--text-muted)',3.5)}
+</svg>`;
+
+T.index = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*7.5,4,6.5,10,v===3?'var(--s2)':'var(--s1)',v===3?.9:.5)} ${TXT(5.3+i*7.5,10.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${[0,1,2,3,4].map((v,i)=>`${TXT(5.3+i*7.5,19,v,'var(--text-muted)',3.5,'middle')}`).join('')}
+  <line x1="2" y1="15" x2="37" y2="15" stroke="var(--svg-axis)" stroke-width=".7"/>
+  ${TXT(17.3,24,'↑ idx = 2','var(--s2)',4,'middle',true)}
+  ${TXT(20,29,'index(3) → 2','var(--text-muted)',3.5)}
+</svg>`;
+
+T.clear_list = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3,4,5].map((v,i)=>`${BOX(2+i*7.5,5,6.5,10,'var(--s1)',.55)} ${TXT(5.3+i*7.5,11.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(20,18,'↓ clear()','var(--s4)',3.5,'middle')}
+  ${BOX(5,21,30,8,'var(--s4)',.1,2)}
+  ${TXT(20,27,'[ ]  empty','var(--s4)',4.5,'middle',true)}
+</svg>`;
+
+T.copy_list = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[1,2,3].map((v,i)=>`${BOX(2+i*6,4,5.5,10,'var(--s1)',.7)} ${TXT(4.8+i*6,10.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(11,17,'원본','var(--s1)',3.5,'middle')}
+  <path d="M11,18 Q11,23 22,23" fill="none" stroke="var(--s3)" stroke-width="1.2" stroke-linecap="round"/>
+  <polygon points="22,22 22,24 24,23" fill="var(--s3)"/>
+  ${[1,2,3].map((v,i)=>`${BOX(23+i*6,19,5.5,10,'var(--s3)',.65)} ${TXT(25.8+i*6,25.5,v,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(30,16,'복사본','var(--s3)',3.5,'middle')}
+  ${TXT(20,6,'독립 복사 (shallow)','var(--text-muted)',3.5,'middle')}
+</svg>`;
+
+/* ── 45: 딕셔너리 메서드 ── */
+T.get = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[11,'A'],[22,'C'],[33,'B']].map(([k,v],i)=>`
+  ${BOX(2,3+i*8.5,12,7,'var(--s3)',.5)} ${TXT(8,7.5+i*8.5,k,'white',4,'middle',true)}
+  ${BOX(15,3+i*8.5,10,7,'var(--s2)',.65)} ${TXT(20,7.5+i*8.5,'"'+v+'"','white',4,'middle',true)}`).join('')}
+  ${TXT(32,8,'get(22)','var(--s3)',3.5,'middle',true)}
+  ${TXT(32,14,'→ "C"','var(--s2)',4,'middle',true)}
+  ${TXT(32,20,'없으면 None','var(--text-muted)',3)}
+</svg>`;
+
+T.items = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[11,'A'],[22,'C'],[33,'B']].map(([k,v],i)=>`
+  ${BOX(2,3+i*8.5,14,7,'var(--s3)',.55)} ${TXT(9,7.5+i*8.5,'('+k+', "'+v+'")',  'white',3.5,'middle')}`).join('')}
+  ${TXT(22,8,'→','var(--s3)',6)}
+  ${TXT(30,8,'(11,"A")','var(--s3)',3.5,'middle')}
+  ${TXT(30,14,'(22,"C")','var(--s3)',3.5,'middle')}
+  ${TXT(30,20,'(33,"B")','var(--s3)',3.5,'middle')}
+  ${TXT(20,27,'key-value 쌍 반환','var(--text-muted)',3.5)}
+</svg>`;
+
+T.keys = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[11,'A'],[22,'C'],[33,'B']].map(([k,v],i)=>`
+  ${BOX(2,3+i*8.5,12,7,'var(--s3)',.75)} ${TXT(8,7.5+i*8.5,k,'white',4.5,'middle',true)}
+  ${BOX(15,3+i*8.5,10,7,'var(--s1)',.3)} ${TXT(20,7.5+i*8.5,'"'+v+'"','var(--text-muted)',4,'middle')}`).join('')}
+  ${TXT(32,8,'keys()','var(--s3)',4,'middle',true)}
+  ${TXT(32,14,'↓','var(--text-muted)',5,'middle')}
+  ${TXT(32,21,'[11,22,33]','var(--s3)',3.5,'middle')}
+</svg>`;
+
+T.values = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[11,'A'],[22,'C'],[33,'B']].map(([k,v],i)=>`
+  ${BOX(2,3+i*8.5,12,7,'var(--s1)',.3)} ${TXT(8,7.5+i*8.5,k,'var(--text-muted)',4,'middle')}
+  ${BOX(15,3+i*8.5,10,7,'var(--s2)',.75)} ${TXT(20,7.5+i*8.5,'"'+v+'"','white',4,'middle',true)}`).join('')}
+  ${TXT(32,8,'values()','var(--s2)',4,'middle',true)}
+  ${TXT(32,14,'↓','var(--text-muted)',5,'middle')}
+  ${TXT(32,21,'[A,C,B]','var(--s2)',3.5,'middle')}
+</svg>`;
+
+T.update = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,3,16,10,'var(--s3)',.45)} ${TXT(10,9,'{11:"A"}','white',3.5,'middle')}
+  ${TXT(20,9,'+ update','var(--s4)',3.5,'middle')}
+  ${BOX(2,16,16,10,'var(--s4)',.7)} ${TXT(10,22,'{22:"X"}','white',3.5,'middle')}
+  ${TXT(22,18,'→','var(--s3)',6)}
+  ${BOX(27,3,12,22,'var(--s3)',.55)}
+  ${TXT(33,10,'{11:"A"','white',3,'middle')} ${TXT(33,15,' 22:"X"}','white',3,'middle')}
+  ${TXT(20,29,'기존 dict에 병합','var(--text-muted)',3.5)}
+</svg>`;
+
+T.fromkeys = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,4,14,9,'var(--s1)',.55)} ${TXT(9,10,'[a,b,c]','white',3.5,'middle',true)}
+  ${TXT(9,16,'keys','var(--text-muted)',3.5,'middle')}
+  ${TXT(19,10,'→','var(--s3)',6,'middle')}
+  ${BOX(23,4,15,9,'var(--s3)',.7)}
+  ${TXT(30.5,8,'{a:0','white',3.5,'middle')}
+  ${TXT(30.5,12,' b:0','white',3.5,'middle')}
+  ${TXT(30.5,15,' c:0}','white',3,'middle')}
+  ${TXT(20,27,'키 목록으로 dict 생성','var(--text-muted)',3.5)}
+</svg>`;
+
+T.pop_dict = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[11,'A'],[22,'C'],[33,'B']].map(([k,v],i)=>`
+  ${BOX(2,3+i*8.5,12,7,i===1?'var(--s4)':'var(--s3)',i===1?.4:.65)} ${TXT(8,7.5+i*8.5,k,'white',4,'middle',true)}
+  ${BOX(15,3+i*8.5,10,7,i===1?'var(--s4)':'var(--s2)',i===1?.4:.65)} ${TXT(20,7.5+i*8.5,'"'+v+'"','white',4,'middle',true)}`).join('')}
+  ${TXT(32,10,'pop(22)','var(--s4)',3.5,'middle',true)}
+  ${TXT(32,15,'→ "C"','var(--s4)',4,'middle',true)}
+  ${TXT(32,20,'제거+반환','var(--text-muted)',3.2)}
+</svg>`;
+
+T.setdefault = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,4,34,8,'var(--s3)',.35)} ${TXT(19,9,'{11:"A", 22:"C"}','var(--text-sub)',3.5,'middle')}
+  ${TXT(20,16,'setdefault(44,"D")','var(--s3)',3.5,'middle',true)}
+  ${BOX(2,19,34,9,'var(--s3)',.55)}
+  ${TXT(19,25,'{11:"A", 22:"C", 44:"D"}','white',3.5,'middle')}
+  ${TXT(20,29,'없으면 추가, 있으면 유지','var(--text-muted)',3.2)}
+</svg>`;
+
+T.popitem = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[11,'A'],[22,'C'],[33,'B']].map(([k,v],i)=>`
+  ${BOX(2,3+i*8.5,12,7,i===2?'var(--s4)':'var(--s3)',i===2?.4:.65)} ${TXT(8,7.5+i*8.5,k,'white',4,'middle',true)}
+  ${BOX(15,3+i*8.5,10,7,i===2?'var(--s4)':'var(--s2)',i===2?.4:.65)} ${TXT(20,7.5+i*8.5,'"'+v+'"','white',4,'middle',true)}`).join('')}
+  ${TXT(32,10,'popitem()','var(--s4)',3.5,'middle',true)}
+  ${TXT(32,15,'→(33,"B")','var(--s4)',3.5,'middle',true)}
+  ${TXT(32,20,'마지막 제거','var(--text-muted)',3.2)}
+</svg>`;
+
+T.clear_dict = T.clear_list;
+T.copy_dict  = T.copy_list;
+
+/* ── 46: 문자열 메서드 ── */
+T.find = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${TXT(20,6,'H  e  l  l  o','var(--s1)',4.5,'middle',true)}
+  ${[0,1,2,3,4].map(i=>TXT(3.5+i*7.5,13,i,'var(--text-muted)',3.5,'middle')).join('')}
+  <line x1="2" y1="8" x2="38" y2="8" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <line x1="2" y1="14" x2="38" y2="14" stroke="var(--svg-axis)" stroke-width=".7"/>
+  ${BOX(17,16,7,8,'var(--s4)',.7)} ${TXT(20.5,21.5,'"l"','white',4,'middle')}
+  ${TXT(32,21,'idx=2','var(--s4)',4,'middle',true)}
+  ${TXT(20,28,'find("l") → 2','var(--text-muted)',3.5)}
+</svg>`;
+
+T.count_str = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${TXT(20,6,'H  e  l  l  o','var(--s1)',4.5,'middle',true)}
+  <line x1="2" y1="8" x2="38" y2="8" stroke="var(--svg-axis)" stroke-width=".7"/>
+  ${[0,1,2,3,4].map((v,i)=>`${BOX(0.5+i*7.5,9,6.5,8,i===2||i===3?'var(--s4)':'var(--s1)',i===2||i===3?.75:.3)}`).join('')}
+  ${TXT(20,22,'count("l")','var(--s4)',4,'middle',true)}
+  ${TXT(20,27,'= 2','var(--s4)',5,'middle',true)}
+</svg>`;
+
+T.split = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,3,34,8,'var(--s1)',.4)} ${TXT(19,8.5,'"a.b.c.d"','var(--text-sub)',4,'middle')}
+  ${TXT(19,14,'↓ split(".")','var(--s3)',3.5,'middle')}
+  ${['a','b','c','d'].map((v,i)=>`${BOX(2+i*9.5,17,8.5,11,'var(--s3)',.6,1.5)} ${TXT(6.3+i*9.5,24,'"'+v+'"','white',4.5,'middle',true)}`).join('')}
+</svg>`;
+
+T.join = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${['a','b','c','d'].map((v,i)=>`${BOX(1+i*9,3,8,8,'var(--s3)',.6,1)} ${TXT(5+i*9,8.5,'"'+v+'"','white',4,'middle',true)}`).join('')}
+  ${TXT(19,14,'↓ ".".join(strs)','var(--s1)',3.5,'middle')}
+  ${BOX(3,18,32,10,'var(--s1)',.55,1.5)} ${TXT(19,25,'"a.b.c.d"','white',4.5,'middle',true)}
+</svg>`;
+
+T.strip = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,4,34,8,'var(--s3)',.35)} ${TXT(19,9.5,'"  Hello  "','var(--text-sub)',4,'middle')}
+  ${BOX(2,4,5,8,'var(--s4)',.5)} ${TXT(4.5,9.5,'  ','white',3.5,'middle')}
+  ${BOX(31,4,5,8,'var(--s4)',.5)} ${TXT(33.5,9.5,'  ','white',3.5,'middle')}
+  <!-- 가위 아이콘 -->
+  ${TXT(8,16,'✂','var(--s4)',8,'middle')} ${TXT(30,16,'✂','var(--s4)',8,'middle')}
+  ${BOX(6,19,26,9,'var(--s1)',.65,1.5)} ${TXT(19,25.5,'"Hello"','white',5,'middle',true)}
+  ${TXT(19,29,'양쪽 공백 제거','var(--text-muted)',3.5)}
+</svg>`;
+
+T.replace = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,3,34,8,'var(--s1)',.35)} ${TXT(19,8.5,'"Hello World"','var(--text-sub)',4,'middle')}
+  ${TXT(19,14,'replace("World","Python")','var(--s3)',3,'middle',true)}
+  ${BOX(2,17,34,10,'var(--s3)',.65,1.5)} ${TXT(19,24,'"Hello Python"','white',4.5,'middle',true)}
+</svg>`;
+
+T.contains = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,4,34,8,'var(--s1)',.4)} ${TXT(19,9.5,'"Hello World"','var(--text-sub)',4,'middle')}
+  ${TXT(19,15,'in / contains("World")','var(--s3)',3.5,'middle')}
+  ${BOX(5,19,12,9,'var(--s2)',.75)} ${TXT(11,25,'True','white',5,'middle',true)}
+  ${BOX(22,19,13,9,'var(--s4)',.6)} ${TXT(28.5,25,'False','white',4,'middle',true)}
+  ${TXT(11,29,'있으면','var(--s2)',3.5,'middle')} ${TXT(28.5,29,'없으면','var(--s4)',3.5,'middle')}
+</svg>`;
+
+T.endswith = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${TXT(20,7,'"file.txt"','var(--s1)',4.5,'middle',true)}
+  <line x1="2" y1="9" x2="38" y2="9" stroke="var(--svg-axis)" stroke-width=".7"/>
+  ${['f','i','l','e','.','t','x','t'].map((c,i)=>
+    `${BOX(1+i*4.8,11,4.5,9,i>=5?'var(--s3)':'var(--s1)',i>=5?.75:.35)} ${TXT(3.3+i*4.8,17,c,'white',4.5,'middle',true)}`).join('')}
+  ${TXT(20,25,'endswith(".txt")','var(--s3)',4,'middle',true)}
+  ${TXT(20,29,'→ True','var(--s2)',3.5,'middle',true)}
+</svg>`;
+
+T.startswith = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${TXT(20,7,'"apple.csv"','var(--s1)',4.5,'middle',true)}
+  <line x1="2" y1="9" x2="38" y2="9" stroke="var(--svg-axis)" stroke-width=".7"/>
+  ${['a','p','p','l','e','.','c','s','v'].map((c,i)=>
+    `${BOX(1+i*4.2,11,4,9,i<1?'var(--s4)':'var(--s1)',i<1?.8:.35)} ${TXT(3+i*4.2,17,c,'white',4,'middle',true)}`).join('')}
+  ${TXT(20,25,'startswith("a")','var(--s4)',4,'middle',true)}
+  ${TXT(20,29,'→ True','var(--s2)',3.5,'middle',true)}
+</svg>`;
+
+T.capitalize = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,4,34,8,'var(--s1)',.4)} ${TXT(19,9.5,'"hello world"','var(--text-sub)',4,'middle')}
+  ${TXT(19,15,'↓ capitalize()','var(--s3)',3.5,'middle')}
+  ${BOX(2,18,34,10,'var(--s3)',.65,1.5)}
+  ${TXT(7,25,'H','white',8,'middle',true)} ${TXT(20,25,'ello world','white',4.5,'middle')}
+  ${TXT(19,29,'첫 글자만 대문자','var(--text-muted)',3.5)}
+</svg>`;
+
+T.title = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,4,34,8,'var(--s1)',.4)} ${TXT(19,9.5,'"hello world"','var(--text-sub)',4,'middle')}
+  ${TXT(19,15,'↓ title()','var(--s5)',3.5,'middle')}
+  ${BOX(2,18,34,10,'var(--s5)',.65,1.5)}
+  ${TXT(7.5,25,'H','white',7,'middle',true)} ${TXT(14,25,'ello','white',4,'middle')}
+  ${TXT(21,25,'W','white',7,'middle',true)} ${TXT(27,25,'orld','white',4,'middle')}
+  ${TXT(19,29,'단어 첫 글자 대문자','var(--text-muted)',3.5)}
+</svg>`;
+
+T.upper = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(4,4,30,8,'var(--s1)',.4)} ${TXT(19,9.5,'"hello"','var(--text-sub)',4.5,'middle')}
+  ${TXT(19,15,'↑ upper()','var(--s4)',3.5,'middle')}
+  ${BOX(4,17,30,11,'var(--s4)',.75,1.5)} ${TXT(19,24,'"HELLO"','white',6,'middle',true)}
+</svg>`;
+
+T.lower = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(4,4,30,8,'var(--s4)',.55)} ${TXT(19,9.5,'"HELLO"','white',4.5,'middle',true)}
+  ${TXT(19,15,'↓ lower()','var(--s2)',3.5,'middle')}
+  ${BOX(4,17,30,11,'var(--s2)',.65,1.5)} ${TXT(19,24,'"hello"','white',6,'middle',true)}
+</svg>`;
+
+T.isdigit = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[['"123"','var(--s2)','True'],['"12a"','var(--s4)','False'],['"abc"','var(--s4)','False']].map(([v,c,r],i)=>`
+  ${BOX(2,3+i*9,17,7,c,.5)} ${TXT(10.5,7.5+i*9,v,'white',4,'middle',true)}
+  ${TXT(22,7.5+i*9,'→','var(--text-muted)',5)}
+  ${BOX(26,3+i*9,12,7,c,.75)} ${TXT(32,7.5+i*9,r,'white',4,'middle',true)}`).join('')}
+  ${TXT(20,29,'숫자만? True/False','var(--text-muted)',3.5)}
+</svg>`;
+
+/* ── 47: 집합 메서드 ── */
+T.add = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <ellipse cx="15" cy="13" rx="12" ry="10" fill="var(--s6)" opacity=".2" stroke="var(--s6)" stroke-width="1"/>
+  ${['{1',',2',',3','}'].map((v,i)=>TXT(9+i*4,14,v,'var(--s6)',4,'middle')).join('')}
+  ${TXT(20,23,'add(4)','var(--s6)',3.5,'middle',true)}
+  <circle cx="31" cy="13" r="7" fill="var(--s4)" opacity=".6" stroke="var(--s4)" stroke-width="1"/>
+  ${TXT(31,14,'4','white',6,'middle',true)}
+  ${TXT(31,23,'+추가','var(--s4)',3.5,'middle')}
+</svg>`;
+
+T.union = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <circle cx="14" cy="13" r="9" fill="var(--s1)" opacity=".5" stroke="var(--s1)" stroke-width="1"/>
+  <circle cx="24" cy="13" r="9" fill="var(--s2)" opacity=".45" stroke="var(--s2)" stroke-width="1"/>
+  ${TXT(10,14,'{1,2}','white',3.5,'middle')} ${TXT(28,14,'{2,3}','white',3.5,'middle')}
+  ${TXT(19,26,'→ {1,2,3}','var(--s6)',4,'middle',true)}
+  ${TXT(19,6,'합집합 union','var(--s6)',3.5,'middle')}
+</svg>`;
+
+T.intersection = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <circle cx="14" cy="13" r="9" fill="var(--s1)" opacity=".35" stroke="var(--s1)" stroke-width="1"/>
+  <circle cx="24" cy="13" r="9" fill="var(--s2)" opacity=".3" stroke="var(--s2)" stroke-width="1"/>
+  <!-- 교집합 강조 -->
+  <path d="M19,13 m-4,0 a4,9 0 0,0 8,0 a-4,9 0 0,0 -8,0" fill="var(--s4)" opacity=".7"/>
+  ${TXT(10,14,'1','var(--s1)',5,'middle',true)} ${TXT(19,14,'2','white',5,'middle',true)} ${TXT(28,14,'3','var(--s2)',5,'middle',true)}
+  ${TXT(19,26,'→ {2}','var(--s4)',4,'middle',true)}
+  ${TXT(19,6,'교집합 intersection','var(--s4)',3.5,'middle')}
+</svg>`;
+
+T.difference = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <circle cx="14" cy="13" r="9" fill="var(--s1)" opacity=".6" stroke="var(--s1)" stroke-width="1"/>
+  <circle cx="24" cy="13" r="9" fill="var(--s2)" opacity=".2" stroke="var(--s2)" stroke-width="1"/>
+  <path d="M19,13 m-4,0 a4,9 0 0,0 8,0 a-4,9 0 0,0 -8,0" fill="var(--svg-bg)" opacity=".8"/>
+  ${TXT(10,14,'1','white',5,'middle',true)} ${TXT(19,14,'2','var(--text-muted)',4,'middle')} ${TXT(28,14,'3','var(--s2)',5,'middle',true)}
+  ${TXT(19,26,'A-B → {1}','var(--s1)',4,'middle',true)}
+  ${TXT(19,6,'차집합 difference','var(--s1)',3.5,'middle')}
+</svg>`;
+
+T.pop_set = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <ellipse cx="19" cy="13" rx="16" ry="10" fill="var(--s6)" opacity=".2" stroke="var(--s6)" stroke-width="1"/>
+  ${[1,2,3,4].map((v,i)=>TXT(7+i*8,14,v,'var(--s6)',5,'middle',true)).join('')}
+  ${TXT(32,14,'→임의','var(--s4)',3.5,'middle')}
+  ${TXT(20,26,'pop() 임의 제거+반환','var(--text-muted)',3.5)}
+</svg>`;
+
+T.issuperset = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <circle cx="19" cy="13" rx="15" ry="11" fill="var(--s1)" opacity=".3" stroke="var(--s1)" stroke-width="1.2"/>
+  <circle cx="19" cy="14" r="7" fill="var(--s2)" opacity=".5" stroke="var(--s2)" stroke-width="1"/>
+  ${TXT(19,8,'A (상위)','var(--s1)',3.5,'middle')} ${TXT(19,15,'B','white',5,'middle',true)}
+  ${TXT(19,24,'A ⊇ B → True','var(--s1)',4,'middle',true)}
+  ${TXT(19,6.5,'issuperset','var(--text-muted)',3.5,'middle')}
+</svg>`;
+
+T.issubset = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <circle cx="19" cy="13" rx="15" ry="11" fill="var(--s1)" opacity=".2" stroke="var(--s1)" stroke-width="1"/>
+  <circle cx="19" cy="14" r="7" fill="var(--s2)" opacity=".6" stroke="var(--s2)" stroke-width="1.2"/>
+  ${TXT(19,8,'A (상위)','var(--s1)',3.5,'middle')} ${TXT(19,15,'B','white',5,'middle',true)}
+  ${TXT(19,24,'B ⊆ A → True','var(--s2)',4,'middle',true)}
+  ${TXT(19,6.5,'issubset','var(--text-muted)',3.5,'middle')}
+</svg>`;
+
+T.isdisjoint = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <circle cx="12" cy="13" r="9" fill="var(--s1)" opacity=".6" stroke="var(--s1)" stroke-width="1"/>
+  <circle cx="28" cy="13" r="9" fill="var(--s2)" opacity=".6" stroke="var(--s2)" stroke-width="1"/>
+  ${TXT(12,14,'{1,2}','white',3.5,'middle')} ${TXT(28,14,'{3,4}','white',3.5,'middle')}
+  ${TXT(20,14,'∅','var(--text-muted)',5,'middle')}
+  ${TXT(20,25,'교집합 없음 → True','var(--s6)',4,'middle',true)}
+</svg>`;
+
+T.discard = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <ellipse cx="19" cy="12" rx="16" ry="9" fill="var(--s6)" opacity=".2" stroke="var(--s6)" stroke-width="1"/>
+  ${[1,2,3,4].map((v,i)=>TXT(7+i*8,13,v,v===3?'var(--s4)':'var(--s6)',5,'middle',true)).join('')}
+  <line x1="19" y1="9" x2="19" y2="17" stroke="var(--s4)" stroke-width="2"/>
+  <line x1="22" y1="9" x2="16" y2="17" stroke="var(--s4)" stroke-width="2"/>
+  ${TXT(20,24,'discard(3)','var(--s4)',4,'middle',true)}
+  ${TXT(20,28.5,'오류 없이 제거','var(--text-muted)',3.5)}
+</svg>`;
+
+T.clear_set  = T.clear_list;
+
+/* ── 48: 파일 메서드 ── */
+const FILE_BG = `${BOX(3,3,34,24,'var(--s1)',.12,1.5)}<line x1="3" y1="8" x2="37" y2="8" stroke="var(--s1)" stroke-width=".7"/>`;
+T.read = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}${FILE_BG}
+  ${['line 1...','line 2...','line 3...'].map((v,i)=>TXT(20,13+i*5,v,'var(--s1)',3.5,'middle')).join('')}
+  ${TXT(20,5,'전체 읽기 read()','var(--s1)',3.5,'middle',true)}
+  <rect x="3" y="8" width="34" height="19" fill="var(--s1)" opacity=".05"/>
+  <text x="5" y="5.5" font-size="3" fill="var(--s1)">f</text>
+</svg>`;
+
+T.readline = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}${FILE_BG}
+  ${BOX(3,8,34,7,'var(--s2)',.2)}
+  ${TXT(20,13,'line 1...','var(--s2)',4,'middle',true)}
+  ${TXT(20,18,'line 2...','var(--text-muted)',3.5,'middle')}
+  ${TXT(20,22,'line 3...','var(--text-muted)',3.5,'middle')}
+  ${TXT(20,5,'readline() 한 줄만','var(--s2)',3.5,'middle',true)}
+</svg>`;
+
+T.readlines = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}${FILE_BG}
+  ${['line1','line2','line3'].map((v,i)=>
+    `${BOX(4,9+i*5.5,31,4.5,'var(--s3)',.4+i*.15)} ${TXT(20,12.5+i*5.5,v+'...','var(--s3)',3.5,'middle',true)}`).join('')}
+  ${TXT(20,5,'readlines() → list','var(--s3)',3.5,'middle',true)}
+</svg>`;
+
+T.write = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}${FILE_BG}
+  ${TXT(8,5,'f','var(--s4)',4)}
+  ${BOX(12,10,24,10,'var(--s4)',.2)}
+  <path d="M12,20 L16,10 L36,10 L36,20 Z" fill="var(--s4)" opacity=".15"/>
+  <!-- 펜 -->
+  <path d="M28,10 L34,16 L30,20 L24,14 Z" fill="var(--s4)" opacity=".6"/>
+  <line x1="24" y1="14" x2="22" y2="22" stroke="var(--s4)" stroke-width=".8" stroke-linecap="round"/>
+  ${TXT(20,27,'write("text") 쓰기','var(--text-muted)',3.5,'middle')}
+</svg>`;
+
+T.writelines = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}${FILE_BG}
+  ${['["line1\\n"','  "line2\\n"','  "line3"]'].map((v,i)=>
+    `${BOX(4,9+i*5.5,31,4.5,'var(--s5)',.35+i*.1)} ${TXT(20,12.5+i*5.5,v,'var(--s5)',3.5,'middle')}`).join('')}
+  ${TXT(20,5,'writelines(list)','var(--s5)',3.5,'middle',true)}
+  ${TXT(8,5,'f','var(--s5)',4)}
+</svg>`;
+
+T.writerow = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(2,3,34,7,'var(--s6)',.35)} ${TXT(19,7.5,'["Name","Age","City"]','var(--s6)',3.5,'middle')}
+  ${TXT(19,13,'writerow()','var(--s6)',4,'middle',true)}
+  ${BOX(2,15,34,7,'var(--s6)',.55)}
+  ${TXT(19,19.5,'Name,Age,City','white',4,'middle',true)}
+  ${TXT(19,25,'CSV 한 줄 쓰기','var(--text-muted)',3.5,'middle')}
+</svg>`;
+
+T.close = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <rect x="4" y="3" width="14" height="18" rx="1" fill="var(--s1)" opacity=".5" stroke="var(--s1)" stroke-width=".8"/>
+  <text x="11" y="14" text-anchor="middle" font-size="4" fill="white">f</text>
+  <line x1="20" y1="9" x2="26" y2="9" stroke="var(--text-muted)" stroke-width="1.5"/>
+  <rect x="26" y="4" width="10" height="16" rx="1" fill="var(--svg-axis)" opacity=".3" stroke="var(--svg-axis)" stroke-width=".8"/>
+  <line x1="27" y1="6" x2="35" y2="14" stroke="var(--s4)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="35" y1="6" x2="27" y2="14" stroke="var(--s4)" stroke-width="1.8" stroke-linecap="round"/>
+  ${TXT(20,27,'close() 파일 닫기','var(--text-muted)',3.5)}
+</svg>`;
+
+T.default = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${BOX(4,4,32,22,'var(--s1)',.08,2)}
+  ${TXT(20,17,'py','var(--s1)',7,'middle',true)}
+</svg>`;
+
+/* ════════════════════════════════════════
+   DATA
+════════════════════════════════════════ */
+const GROUPS = [
+  { id:'41', emoji:'🔤', kr:'자료형 변환', en:'Type Conversion (built-in)', gc:'g41', fns:[
+    {desc:'정수형 변환',  fn:'int',   args:'"15"',                    thumb:'int'},
+    {desc:'실수형 변환',  fn:'float', args:'"12.5"',                  thumb:'float'},
+    {desc:'식 평가',      fn:'eval',  args:'"2+5"',                   thumb:'eval'},
+    {desc:'문자열 변환',  fn:'str',   args:'15',                      thumb:'str'},
+    {desc:'부울형 변환',  fn:'bool',  args:'0',                       thumb:'bool'},
+    {desc:'리스트 변환',  fn:'list',  args:"[1, 2.5, 'hello', True]", thumb:'list'},
+    {desc:'딕셔너리 생성',fn:'dict',  args:"{11:'A', 22:'C', 33:'B'}",thumb:'dict'},
+    {desc:'튜플 변환',    fn:'tuple', args:"[1, 2.5, 'hello', True]", thumb:'tuple'},
+    {desc:'집합 변환',    fn:'set',   args:'[1,1,2,3,3]',             thumb:'set'},
+  ]},
+  { id:'42', emoji:'🔢', kr:'수학 함수', en:'Math Functions (built-in)', gc:'g42', fns:[
+    {desc:'합계',          fn:'sum',    args:'[1,2,3,4,5]', thumb:'sum'},
+    {desc:'최댓값',        fn:'max',    args:'[1,2,3,4,5]', thumb:'max'},
+    {desc:'최솟값',        fn:'min',    args:'[1,2,3,4,5]', thumb:'min'},
+    {desc:'절대값',        fn:'abs',    args:'-10.5',        thumb:'abs'},
+    {desc:'거듭제곱',      fn:'pow',    args:'2, 3',         thumb:'pow'},
+    {desc:'반올림',        fn:'round',  args:'3.1415, 2',    thumb:'round'},
+    {desc:'몫과 나머지',   fn:'divmod', args:'10, 3',        thumb:'divmod'},
+  ]},
+  { id:'43', emoji:'📋', kr:'시퀀스 & 반복 함수', en:'Sequence & Iteration (built-in)', gc:'g43', fns:[
+    {desc:'길이',          fn:'len',       args:'[1,2,3,4,5]',         thumb:'len'},
+    {desc:'범위 생성',     fn:'range',     args:'0, 11, 2',             thumb:'range'},
+    {desc:'인덱스 열거',   fn:'enumerate', args:'[1,2,3,4,5]',         thumb:'enumerate'},
+    {desc:'요소 묶음',     fn:'zip',       args:"[1,2,3], ['A','B','C']",thumb:'zip'},
+    {desc:'복사본 정렬',   fn:'sorted',    args:'[3,1,2], reverse=False',thumb:'sorted'},
+    {desc:'모두 참 검사',  fn:'all',       args:'[True, True, False]',  thumb:'all'},
+    {desc:'하나라도 참',   fn:'any',       args:'[True, True, False]',  thumb:'any'},
+    {desc:'다음 값 꺼냄',  fn:'next',      args:'var',                  thumb:'next'},
+    {desc:'타입 확인',     fn:'type',      args:'var',                  thumb:'type'},
+  ]},
+  { id:'44', emoji:'📝', kr:'리스트 메서드', en:'List Methods (my_list)', gc:'g44', obj:'my_list', fns:[
+    {desc:'마지막에 추가', fn:'append',  args:'6',     thumb:'append'},
+    {desc:'개수 세기',     fn:'count',   args:'2',     thumb:'count_list'},
+    {desc:'특정 위치 추가',fn:'insert',  args:'1, 0',  thumb:'insert'},
+    {desc:'역순 정렬',     fn:'reverse', args:'',      thumb:'reverse'},
+    {desc:'첫 요소 제거',  fn:'remove',  args:'3',     thumb:'remove'},
+    {desc:'원본 정렬',     fn:'sort',    args:'',      thumb:'sort'},
+    {desc:'인덱스 제거',   fn:'pop',     args:'2',     thumb:'pop_list'},
+    {desc:'일괄 추가',     fn:'extend',  args:'[7,8]', thumb:'extend'},
+    {desc:'인덱스 찾기',   fn:'index',   args:'3',     thumb:'index'},
+    {desc:'모든 요소 제거',fn:'clear',   args:'',      thumb:'clear_list'},
+    {desc:'복사본 생성',   fn:'copy',    args:'',      thumb:'copy_list'},
+  ]},
+  { id:'45', emoji:'📖', kr:'딕셔너리 메서드', en:'Dict Methods (my_dict)', gc:'g45', obj:'my_dict', fns:[
+    {desc:'키로 값 찾기',  fn:'get',        args:'var', thumb:'get'},
+    {desc:'키-값 쌍 반환', fn:'items',      args:'',    thumb:'items'},
+    {desc:'모든 키 반환',  fn:'keys',       args:'',    thumb:'keys'},
+    {desc:'모든 값 반환',  fn:'values',     args:'',    thumb:'values'},
+    {desc:'키-값 업데이트',fn:'update',     args:'var', thumb:'update'},
+    {desc:'키로 dict 생성',fn:'fromkeys',   args:'var', thumb:'fromkeys'},
+    {desc:'키로 제거',     fn:'pop',        args:'var', thumb:'pop_dict'},
+    {desc:'키로 값 검색',  fn:'setdefault', args:'var', thumb:'setdefault'},
+    {desc:'마지막 항목 제거',fn:'popitem',  args:'',    thumb:'popitem'},
+    {desc:'모든 요소 제거',fn:'clear',      args:'',    thumb:'clear_dict'},
+    {desc:'복사본 생성',   fn:'copy',       args:'',    thumb:'copy_dict'},
+  ]},
+  { id:'46', emoji:'🔡', kr:'문자열 메서드', en:'String Methods (my_str)', gc:'g46', obj:'my_str', fns:[
+    {desc:'인덱스 찾기',     fn:'find',       args:'substring', thumb:'find'},
+    {desc:'개수 세기',       fn:'count',      args:'substring', thumb:'count_str'},
+    {desc:'문자열 분할',     fn:'split',      args:'"."',        thumb:'split'},
+    {desc:'문자열 결합',     fn:'join',       args:'strs',       thumb:'join'},
+    {desc:'양쪽 공백 제거',  fn:'strip',      args:'',           thumb:'strip'},
+    {desc:'대치하기',        fn:'replace',    args:'old, new',   thumb:'replace'},
+    {desc:'포함 확인',       fn:'contains',   args:'substring',  thumb:'contains'},
+    {desc:'끝 문자 확인',    fn:'endswith',   args:'"."',         thumb:'endswith'},
+    {desc:'시작 문자 확인',  fn:'startswith', args:'"a"',         thumb:'startswith'},
+    {desc:'첫 글자 대문자',  fn:'capitalize', args:'',           thumb:'capitalize'},
+    {desc:'단어 첫 글자 대문자',fn:'title',   args:'',           thumb:'title'},
+    {desc:'대문자 변환',     fn:'upper',      args:'',           thumb:'upper'},
+    {desc:'소문자 변환',     fn:'lower',      args:'',           thumb:'lower'},
+    {desc:'숫자 확인',       fn:'isdigit',    args:'',           thumb:'isdigit'},
+  ]},
+  { id:'47', emoji:'🔵', kr:'집합 메서드', en:'Set Methods (my_set)', gc:'g47', obj:'my_set', fns:[
+    {desc:'요소 추가',     fn:'add',          args:'var', thumb:'add'},
+    {desc:'합집합',        fn:'union',        args:'',    thumb:'union'},
+    {desc:'교집합',        fn:'intersection', args:'',    thumb:'intersection'},
+    {desc:'차집합',        fn:'difference',   args:'',    thumb:'difference'},
+    {desc:'임의 제거',     fn:'pop',          args:'',    thumb:'pop_set'},
+    {desc:'상위집합 확인', fn:'issuperset',   args:'',    thumb:'issuperset'},
+    {desc:'하위집합 확인', fn:'issubset',     args:'',    thumb:'issubset'},
+    {desc:'교집합 없음 확인',fn:'isdisjoint', args:'',    thumb:'isdisjoint'},
+    {desc:'오류 없이 제거',fn:'discard',      args:'',    thumb:'discard'},
+    {desc:'모든 요소 제거',fn:'clear',        args:'',    thumb:'clear_set'},
+  ]},
+  { id:'48', emoji:'📄', kr:'파일 메서드', en:'File Methods (f)', gc:'g48', obj:'f', fns:[
+    {desc:'전체 읽기',    fn:'read',       args:'', thumb:'read'},
+    {desc:'한 줄 읽기',   fn:'readline',   args:'', thumb:'readline'},
+    {desc:'모든 줄 읽기', fn:'readlines',  args:'', thumb:'readlines'},
+    {desc:'쓰기',         fn:'write',      args:'', thumb:'write'},
+    {desc:'여러 줄 쓰기', fn:'writelines', args:'', thumb:'writelines'},
+    {desc:'CSV 한 줄 쓰기',fn:'writerow',  args:'', thumb:'writerow'},
+    {desc:'파일 닫기',    fn:'close',      args:'', thumb:'close'},
+  ]},
+];
+
+const NAV_COLORS = {
+  g41:'#38bdf8',g42:'#34d399',g43:'#a78bfa',g44:'#f87171',
+  g45:'#fbbf24',g46:'#f472b6',g47:'#2dd4bf',g48:'#818cf8',
+};
+
+/* helpers */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function plainCode(g, fn){
+  const obj = g.obj;
+  if(obj){
+    // 메서드: my_list.append(6)
+    return fn.args ? `${obj}.${fn.fn}(${fn.args})` : `${obj}.${fn.fn}()`;
+  }
+  // 내장함수: int("15")
+  return fn.args ? `${fn.fn}(${fn.args})` : `${fn.fn}()`;
+}
+
+function coloredCode(g, fn){
+  const obj = g.obj;
+  const f = esc(fn.fn);
+  const a = fn.args ? `<span class="c-arg">${esc(fn.args)}</span>` : '';
+  if(obj){
+    return `<span class="c-obj">${esc(obj)}</span><span class="c-dot">.</span><span class="c-fn">${f}</span><span class="c-par">(</span>${a}<span class="c-par">)</span>`;
+  }
+  return `<span class="c-fn">${f}</span><span class="c-par">(</span>${a}<span class="c-par">)</span>`;
+}
+
+function thumbHTML(fn,cls,thumb){
+  const k = thumb||(fn in T?fn:'default');
+  return `<span class="${cls}">${T[k]||T.default}</span>`;
+}
+function copyText(t,btn){
+  navigator.clipboard.writeText(t).catch(()=>{});
+  const o=btn.textContent;btn.textContent='✓ 복사됨';
+  setTimeout(()=>btn.textContent=o,1400);
+}
+
+let VIEW='card', QUERY='';
+
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('btnLight').classList.toggle('on',t==='light');
+  document.getElementById('btnDark').classList.toggle('on',t==='dark');
+}
+function setView(v){
+  VIEW=v;
+  document.getElementById('btnCard').classList.toggle('on',v==='card');
+  document.getElementById('btnTable').classList.toggle('on',v==='table');
+  renderContent(); applySearch();
+}
+function applySearch(){
+  const q=QUERY; let vis=0;
+  document.querySelectorAll('[data-sec]').forEach(sec=>{
+    const gid=(sec.dataset.sec||'').toLowerCase();
+    const gkr=(sec.dataset.kr||'').toLowerCase();
+    const rows=sec.querySelectorAll('[data-row]');
+    let any=false;
+    rows.forEach(row=>{
+      const m=!q||gid.includes(q)||gkr.includes(q)||
+        (row.dataset.desc||'').toLowerCase().includes(q)||
+        (row.dataset.fn||'').toLowerCase().includes(q)||
+        (row.dataset.code||'').toLowerCase().includes(q);
+      row.style.display=m?'':'none';
+      if(m){any=true;vis++;}
+    });
+    if(gid.includes(q)||gkr.includes(q)){rows.forEach(r=>r.style.display='');any=true;}
+    sec.style.display=(any||!q)?'':'none';
+  });
+  if(!q) vis=GROUPS.reduce((s,g)=>s+g.fns.length,0);
+  document.getElementById('cntVis').textContent=vis;
+}
+function renderContent(){
+  const main=document.getElementById('mainContent');
+  if(!main)return; main.innerHTML='';
+  VIEW==='card'?renderCards(main):renderTables(main);
+}
+function renderCards(main){
+  const grid=document.createElement('div'); grid.className='card-grid';
+  GROUPS.forEach(g=>{
+    const card=document.createElement('div');
+    card.className=`group-card ${g.gc}`; card.id=`sec-${g.id}`;
+    card.dataset.sec=g.id; card.dataset.kr=g.kr;
+    const objLabel = g.obj ? ` <span style="font-size:10px;opacity:.7;font-family:'JetBrains Mono',monospace">(${g.obj}. ...)</span>` : '';
+    card.innerHTML=`<div class="card-head">
+      <span class="card-emoji">${g.emoji}</span>
+      <span class="card-id-badge">${g.id}</span>
+      <div><div class="card-tkr">${g.kr}${objLabel}</div><div class="card-ten">${g.en}</div></div>
+      <span class="card-cnt">${g.fns.length}개</span>
+    </div><div class="card-body" id="body-${g.id}"></div>`;
+    grid.appendChild(card);
+    const body=card.querySelector(`#body-${g.id}`);
+    g.fns.forEach((fn,idx)=>{
+      const code=plainCode(g,fn);
+      const row=document.createElement('div');
+      row.className='fn-row'; row.dataset.row='';
+      row.dataset.desc=fn.desc; row.dataset.fn=fn.fn; row.dataset.code=code;
+      row.innerHTML=`<span class="fn-num">${idx+1}</span>${thumbHTML(fn.fn,'fn-thumb',fn.thumb)}<span class="fn-desc">${fn.desc}</span><span class="fn-code-wrap">${coloredCode(g,fn)}</span><button class="copy-btn">복사</button>`;
+      row.querySelector('.copy-btn').addEventListener('click',function(){copyText(code,this);});
+      body.appendChild(row);
+    });
+  });
+  main.appendChild(grid);
+}
+function renderTables(main){
+  GROUPS.forEach(g=>{
+    const sec=document.createElement('div');
+    sec.className=`tbl-section ${g.gc}`; sec.id=`sec-${g.id}`;
+    sec.dataset.sec=g.id; sec.dataset.kr=g.kr;
+    sec.innerHTML=`<div class="sec-head">
+      <span class="sec-emoji">${g.emoji}</span>
+      <span class="sec-id-badge">${g.id}</span>
+      <div><div class="sec-tkr">${g.kr}</div><div class="sec-ten">${g.en}</div></div>
+      <span class="sec-cnt">${g.fns.length}개 함수</span>
+    </div>
+    <table class="fn-table">
+      <thead><tr>
+        <th style="width:32px">#</th>
+        <th style="width:54px">미리보기</th>
+        <th style="width:120px">기능 설명</th>
+        <th>전체 코드</th>
+        <th style="width:68px"></th>
+      </tr></thead>
+      <tbody id="tbody-${g.id}"></tbody>
+    </table>`;
+    main.appendChild(sec);
+    const tbody=sec.querySelector(`#tbody-${g.id}`);
+    g.fns.forEach((fn,idx)=>{
+      const code=plainCode(g,fn);
+      const tr=document.createElement('tr');
+      tr.dataset.row=''; tr.dataset.desc=fn.desc; tr.dataset.fn=fn.fn; tr.dataset.code=code;
+      tr.innerHTML=`<td class="td-num">${idx+1}</td><td class="td-thumb">${thumbHTML(fn.fn,'td-thumb-wrap',fn.thumb)}</td><td class="td-desc">${fn.desc}</td><td><code class="td-code">${coloredCode(g,fn)}</code></td><td><button class="td-copy">복사</button></td>`;
+      tr.querySelector('.td-copy').addEventListener('click',function(){copyText(code,this);});
+      tbody.appendChild(tr);
+    });
+  });
+}
+function scrollToGroup(id){
+  const el=document.getElementById(`sec-${id}`); if(!el)return;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});
+}
+function buildNav(){
+  const nav=document.getElementById('navBar'); if(!nav)return;
+  GROUPS.forEach(g=>{
+    const btn=document.createElement('button'); btn.className='nav-tab'; btn.type='button';
+    btn.innerHTML=`<span class="ndot" style="background:${NAV_COLORS[g.gc]||'#888'}"></span>${g.emoji} ${g.id}`;
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('on'));
+      btn.classList.add('on'); scrollToGroup(g.id);
+    });
+    nav.appendChild(btn);
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  buildNav();
+  const total=GROUPS.reduce((s,g)=>s+g.fns.length,0);
+  document.getElementById('cntAll').textContent=total;
+  document.getElementById('cntVis').textContent=total;
+  renderContent();
+  document.getElementById('searchInput').addEventListener('input',function(){
+    QUERY=this.value.trim().toLowerCase(); applySearch();
+  });
+});
+</script>
+</body>
+</html>

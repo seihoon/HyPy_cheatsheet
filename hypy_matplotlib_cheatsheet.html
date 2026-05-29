@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyPy Matplotlib · Seaborn 함수 치트 시트</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{
+  --bg:#f2f5f9;--bg2:#ffffff;--bg3:#eaeff5;--border:#d0d7e3;
+  --text:#1a202c;--text-sub:#4a5568;--text-muted:#8896a8;
+  --shadow:0 2px 10px rgba(0,0,0,.07);--shadow-hover:0 6px 24px rgba(0,0,0,.11);
+  --accent:#0068d6;--accent-bg:rgba(0,104,214,.08);
+  --code-bg:#e8f0ff;--code-text:#004ab8;--args-text:#b45309;--mod-color:#15803d;
+  --nav-bg:#fff;--hdr-bg:#fff;--row-hover:#edf3ff;--tb-head:#f2f5f9;
+  --toggle-bg:#e2e8f0;--toggle-txt:#4a5568;
+  --svg-bg:#f8faff;--svg-stroke:#3b82f6;--svg-fill:rgba(59,130,246,.15);
+  --svg-axis:#cbd5e1;--svg-dot:#3b82f6;--svg-bar:#60a5fa;--svg-bar2:#34d399;
+  --svg-line:#f59e0b;--svg-pie1:#3b82f6;--svg-pie2:#34d399;--svg-pie3:#f59e0b;
+  --svg-heat1:#bfdbfe;--svg-heat2:#3b82f6;--svg-heat3:#1d4ed8;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--border:#30363d;
+  --text:#e6edf3;--text-sub:#adbac7;--text-muted:#8b949e;
+  --shadow:0 2px 10px rgba(0,0,0,.4);--shadow-hover:0 6px 24px rgba(0,0,0,.5);
+  --accent:#58a6ff;--accent-bg:rgba(88,166,255,.1);
+  --code-bg:rgba(88,166,255,.1);--code-text:#79c0ff;--args-text:#ffa657;--mod-color:#7ee787;
+  --nav-bg:#161b22;--hdr-bg:#0d1117;--row-hover:rgba(88,166,255,.06);--tb-head:#1c2330;
+  --toggle-bg:#21262d;--toggle-txt:#8b949e;
+  --svg-bg:#1c2330;--svg-stroke:#60a5fa;--svg-fill:rgba(96,165,250,.15);
+  --svg-axis:#374151;--svg-dot:#60a5fa;--svg-bar:#3b82f6;--svg-bar2:#10b981;
+  --svg-line:#f59e0b;--svg-pie1:#3b82f6;--svg-pie2:#10b981;--svg-pie3:#f59e0b;
+  --svg-heat1:#1e3a5f;--svg-heat2:#2563eb;--svg-heat3:#93c5fd;
+}
+[data-theme="light"] .gc-d1{--gc:#0284c7;--gcbg:#e0f2fe;--gcbr:#7dd3fc;}
+[data-theme="light"] .gc-d2{--gc:#059669;--gcbg:#d1fae5;--gcbr:#6ee7b7;}
+[data-theme="light"] .gc-d3{--gc:#7c3aed;--gcbg:#ede9fe;--gcbr:#c4b5fd;}
+[data-theme="light"] .gc-d4{--gc:#dc2626;--gcbg:#fee2e2;--gcbr:#fca5a5;}
+[data-theme="light"] .gc-d5{--gc:#d97706;--gcbg:#fef3c7;--gcbr:#fcd34d;}
+[data-theme="light"] .gc-d6{--gc:#db2777;--gcbg:#fce7f3;--gcbr:#f9a8d4;}
+[data-theme="light"] .gc-d7{--gc:#0369a1;--gcbg:#e0f2fe;--gcbr:#7dd3fc;}
+[data-theme="light"] .gc-d8{--gc:#16a34a;--gcbg:#dcfce7;--gcbr:#86efac;}
+[data-theme="light"] .gc-d9{--gc:#9333ea;--gcbg:#f3e8ff;--gcbr:#d8b4fe;}
+[data-theme="light"] .gc-da{--gc:#ea580c;--gcbg:#ffedd5;--gcbr:#fdba74;}
+[data-theme="light"] .gc-db{--gc:#0d9488;--gcbg:#ccfbf1;--gcbr:#5eead4;}
+[data-theme="dark"] .gc-d1{--gc:#38bdf8;--gcbg:#0c2336;--gcbr:rgba(56,189,248,.3);}
+[data-theme="dark"] .gc-d2{--gc:#34d399;--gcbg:#082218;--gcbr:rgba(52,211,153,.3);}
+[data-theme="dark"] .gc-d3{--gc:#a78bfa;--gcbg:#1a1030;--gcbr:rgba(167,139,250,.3);}
+[data-theme="dark"] .gc-d4{--gc:#f87171;--gcbg:#2a1010;--gcbr:rgba(248,113,113,.3);}
+[data-theme="dark"] .gc-d5{--gc:#fbbf24;--gcbg:#241c06;--gcbr:rgba(251,191,36,.3);}
+[data-theme="dark"] .gc-d6{--gc:#f472b6;--gcbg:#280d1c;--gcbr:rgba(244,114,182,.3);}
+[data-theme="dark"] .gc-d7{--gc:#60a5fa;--gcbg:#0a1e30;--gcbr:rgba(96,165,250,.3);}
+[data-theme="dark"] .gc-d8{--gc:#4ade80;--gcbg:#082018;--gcbr:rgba(74,222,128,.3);}
+[data-theme="dark"] .gc-d9{--gc:#c084fc;--gcbg:#1a0e2e;--gcbr:rgba(192,132,252,.3);}
+[data-theme="dark"] .gc-da{--gc:#fb923c;--gcbg:#261206;--gcbr:rgba(251,146,60,.3);}
+[data-theme="dark"] .gc-db{--gc:#2dd4bf;--gcbg:#061e1c;--gcbr:rgba(45,212,191,.3);}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.55;transition:background .25s,color .25s;}
+
+.top-header{background:var(--hdr-bg);border-bottom:1px solid var(--border);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:var(--shadow);transition:background .25s;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-badge{width:36px;height:36px;background:linear-gradient(135deg,#0068d6,#004aad);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:11px;color:#fff;line-height:1.1;text-align:center;flex-shrink:0;}
+.logo-name{font-size:17px;font-weight:900;color:var(--accent);letter-spacing:-.5px;}
+.logo-sub{font-size:10px;color:var(--text-muted);font-weight:300;}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.theme-switch{display:flex;background:var(--toggle-bg);border-radius:22px;padding:3px;gap:2px;border:1px solid var(--border);}
+.t-btn{border:none;background:none;cursor:pointer;padding:5px 14px;border-radius:18px;font-size:12px;font-weight:600;color:var(--toggle-txt);transition:all .2s;font-family:'Noto Sans KR',sans-serif;}
+.t-btn.on{background:var(--accent);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.18);}
+.pill{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;opacity:.75;}
+
+.nav-bar{background:var(--nav-bg);border-bottom:1px solid var(--border);padding:0 28px;display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:58px;z-index:200;box-shadow:0 1px 4px rgba(0,0,0,.04);transition:background .25s;}
+.nav-bar::-webkit-scrollbar{display:none;}
+.nav-tab{padding:9px 11px;font-size:11px;font-weight:600;color:var(--text-muted);cursor:pointer;border:none;border-bottom:2.5px solid transparent;background:none;white-space:nowrap;transition:all .18s;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:4px;}
+.nav-tab:hover{color:var(--text);background:var(--row-hover);}
+.nav-tab.on{color:var(--accent);border-bottom-color:var(--accent);}
+.ndot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0;}
+
+.toolbar{display:flex;align-items:center;gap:12px;padding:12px 28px;flex-wrap:wrap;background:var(--bg);border-bottom:1px solid var(--border);transition:background .25s;}
+.view-toggle{display:flex;background:var(--toggle-bg);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+.view-btn{padding:7px 17px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--toggle-txt);transition:all .2s;font-family:'Noto Sans KR',sans-serif;display:flex;align-items:center;gap:6px;}
+.view-btn.on{background:var(--accent);color:#fff;}
+.view-btn:not(.on):hover{background:var(--row-hover);color:var(--text);}
+.search-box{flex:1;max-width:460px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 14px 8px 38px;color:var(--text);font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s,background .25s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='%238896a8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;}
+.search-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+.search-box::placeholder{color:var(--text-muted);}
+.stats-wrap{display:flex;gap:20px;margin-left:auto;align-items:center;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);display:block;line-height:1.1;}
+.stat-lbl{font-size:10px;color:var(--text-muted);}
+
+#mainContent{padding:22px 28px 60px;}
+
+/* ── CARD ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(500px,1fr));gap:18px;}
+.group-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,background .25s;scroll-margin-top:130px;}
+.group-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+.card-head{padding:13px 18px 12px;border-bottom:2px solid var(--gcbr);background:var(--gcbg);display:flex;align-items:center;gap:10px;transition:background .25s;}
+.card-emoji{font-size:22px;line-height:1;flex-shrink:0;}
+.card-id-badge{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:var(--gc);background:var(--bg2);border:2px solid var(--gc);padding:2px 10px;border-radius:7px;flex-shrink:0;min-width:46px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.card-tkr{font-size:13px;font-weight:700;color:var(--text);}
+.card-ten{font-size:10px;color:var(--text-muted);margin-top:1px;}
+.card-cnt{margin-left:auto;font-size:10px;font-weight:600;color:var(--gc);background:var(--bg2);border:1px solid var(--gcbr);padding:2px 8px;border-radius:10px;flex-shrink:0;}
+.card-body{padding:4px 0;}
+
+/* ── ROW with SVG thumb ── */
+.fn-row{display:flex;align-items:center;gap:8px;padding:5px 14px;border-bottom:1px solid var(--border);transition:background .12s;min-height:46px;}
+.fn-row:last-child{border-bottom:none;}
+.fn-row:hover{background:var(--row-hover);}
+.fn-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--gc);background:var(--gcbg);border:1px solid var(--gcbr);min-width:20px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+/* SVG thumbnail */
+.fn-thumb{width:44px;height:34px;flex-shrink:0;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--svg-bg);display:flex;align-items:center;justify-content:center;}
+.fn-thumb svg{width:40px;height:30px;}
+.fn-desc{font-size:11.5px;color:var(--text-sub);font-weight:500;min-width:96px;flex-shrink:0;}
+.fn-code-wrap{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--code-bg);border-radius:5px;padding:3px 8px;display:inline-flex;align-items:baseline;flex:1;overflow:hidden;min-width:0;white-space:nowrap;}
+.c-mod{color:var(--mod-color);font-weight:700;}
+.c-dot{color:var(--text-muted);}
+.c-fn{color:var(--code-text);font-weight:600;}
+.c-par{color:var(--text-muted);}
+.c-arg{color:var(--args-text);}
+.copy-btn{opacity:0;border:1px solid var(--border);background:var(--bg3);color:var(--text-muted);padding:2px 7px;border-radius:5px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .15s;flex-shrink:0;white-space:nowrap;}
+.fn-row:hover .copy-btn{opacity:1;}
+.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* ── TABLE ── */
+.tbl-section{margin-bottom:28px;scroll-margin-top:130px;}
+.sec-head{display:flex;align-items:center;gap:12px;padding:13px 20px 12px;border-radius:12px 12px 0 0;border:1px solid var(--gcbr);border-bottom:none;background:var(--gcbg);transition:background .25s;}
+.sec-emoji{font-size:24px;line-height:1;}
+.sec-id-badge{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:800;color:var(--gc);background:var(--bg2);border:2px solid var(--gc);padding:3px 12px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.1);}
+.sec-tkr{font-size:14px;font-weight:700;color:var(--text);}
+.sec-ten{font-size:10.5px;color:var(--text-muted);margin-top:1px;}
+.sec-cnt{margin-left:auto;font-size:11px;font-weight:600;color:var(--gc);background:var(--bg2);border:1px solid var(--gcbr);padding:3px 10px;border-radius:12px;}
+.fn-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;overflow:hidden;background:var(--bg2);}
+.fn-table thead th{background:var(--tb-head);padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid var(--border);transition:background .25s;}
+.fn-table tbody tr{border-bottom:1px solid var(--border);transition:background .12s;}
+.fn-table tbody tr:last-child{border-bottom:none;}
+.fn-table tbody tr:hover{background:var(--row-hover);}
+.fn-table td{padding:7px 12px;vertical-align:middle;}
+.td-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--gc);text-align:center;width:32px;}
+.td-thumb{width:52px;}
+.td-thumb-wrap{width:46px;height:36px;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--svg-bg);display:flex;align-items:center;justify-content:center;}
+.td-thumb-wrap svg{width:42px;height:32px;}
+.td-desc{font-size:12px;font-weight:500;color:var(--text-sub);min-width:120px;}
+.td-code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--code-bg);padding:4px 10px;border-radius:6px;white-space:nowrap;display:inline-flex;align-items:baseline;}
+.td-copy{opacity:0;border:1px solid var(--border);background:var(--bg3);color:var(--text-muted);padding:2px 8px;border-radius:5px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .15s;white-space:nowrap;}
+tr:hover .td-copy{opacity:1;}
+.td-copy:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+@media(max-width:768px){
+  .top-header,.nav-bar,.toolbar,#mainContent{padding-left:14px;padding-right:14px;}
+  .stats-wrap{display:none;}
+  .card-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header class="top-header">
+  <div class="logo-wrap">
+    <div class="logo-badge">Hy<br>Py</div>
+    <div><div class="logo-name">HyPy</div><div class="logo-sub">CodeBridge AI</div></div>
+  </div>
+  <div class="hdr-right">
+    <div class="theme-switch">
+      <button class="t-btn on" id="btnLight" onclick="setTheme('light')">☀️ White</button>
+      <button class="t-btn"   id="btnDark"  onclick="setTheme('dark')">🌙 Black</button>
+    </div>
+    <span class="pill">D1 ~ Db · Matplotlib · Seaborn</span>
+  </div>
+</header>
+<nav class="nav-bar" id="navBar"></nav>
+<div class="toolbar">
+  <div class="view-toggle">
+    <button class="view-btn on" id="btnCard"  onclick="setView('card')">⊞ 카드뷰</button>
+    <button class="view-btn"   id="btnTable" onclick="setView('table')">☰ 테이블뷰</button>
+  </div>
+  <input class="search-box" id="searchInput" type="text" placeholder="🔍  기능명 · 함수명으로 검색 (예: scatter, 히스토그램, heatmap)">
+  <div class="stats-wrap">
+    <div class="stat-item"><span class="stat-num" id="cntAll">0</span><span class="stat-lbl">전체 함수</span></div>
+    <div class="stat-item"><span class="stat-num">11</span><span class="stat-lbl">그룹</span></div>
+    <div class="stat-item"><span class="stat-num" id="cntVis">0</span><span class="stat-lbl">표시 중</span></div>
+  </div>
+</div>
+<main id="mainContent"></main>
+
+<script>
+/* ════════════════════════════════════════
+   SVG MINI THUMBNAILS
+   Each returns an SVG string (40×30 viewBox)
+════════════════════════════════════════ */
+const THUMBS = {
+
+scatter:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3" stroke="var(--svg-axis)" stroke-width="1"/>
+  <circle cx="9"  cy="22" r="2.2" fill="var(--svg-dot)" opacity=".85"/>
+  <circle cx="14" cy="17" r="2.2" fill="var(--svg-dot)" opacity=".85"/>
+  <circle cx="18" cy="20" r="2.2" fill="#f59e0b" opacity=".85"/>
+  <circle cx="22" cy="13" r="2.2" fill="var(--svg-dot)" opacity=".85"/>
+  <circle cx="27" cy="10" r="2.2" fill="#f59e0b" opacity=".85"/>
+  <circle cx="31" cy="15" r="2.2" fill="var(--svg-dot)" opacity=".85"/>
+  <circle cx="35" cy="8"  r="2.2" fill="#f59e0b" opacity=".85"/>
+</svg>`,
+
+plot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3" stroke="var(--svg-axis)" stroke-width="1"/>
+  <polyline points="5,22 10,17 16,20 22,12 28,15 34,7" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="5"  cy="22" r="1.5" fill="var(--svg-stroke)"/>
+  <circle cx="10" cy="17" r="1.5" fill="var(--svg-stroke)"/>
+  <circle cx="16" cy="20" r="1.5" fill="var(--svg-stroke)"/>
+  <circle cx="22" cy="12" r="1.5" fill="var(--svg-stroke)"/>
+  <circle cx="28" cy="15" r="1.5" fill="var(--svg-stroke)"/>
+  <circle cx="34" cy="7"  r="1.5" fill="var(--svg-stroke)"/>
+</svg>`,
+
+bar:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3" stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="6"  y="16" width="5" height="10" fill="var(--svg-bar)" rx="1"/>
+  <rect x="13" y="10" width="5" height="16" fill="var(--svg-bar2)" rx="1"/>
+  <rect x="20" y="18" width="5" height="8"  fill="var(--svg-bar)" rx="1"/>
+  <rect x="27" y="8"  width="5" height="18" fill="var(--svg-bar2)" rx="1"/>
+</svg>`,
+
+barh:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="4" y2="3"  stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="4" y="5"  width="22" height="4" fill="var(--svg-bar)"  rx="1"/>
+  <rect x="4" y="11" width="14" height="4" fill="var(--svg-bar2)" rx="1"/>
+  <rect x="4" y="17" width="28" height="4" fill="var(--svg-bar)"  rx="1"/>
+  <rect x="4" y="23" width="10" height="4" fill="var(--svg-bar2)" rx="1"/>
+</svg>`,
+
+hist:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3"  stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="5"  y="20" width="5" height="6"  fill="var(--svg-bar)" opacity=".9" rx="1"/>
+  <rect x="10" y="14" width="5" height="12" fill="var(--svg-bar)" opacity=".9" rx="1"/>
+  <rect x="15" y="8"  width="5" height="18" fill="var(--svg-bar)" opacity=".9" rx="1"/>
+  <rect x="20" y="11" width="5" height="15" fill="var(--svg-bar)" opacity=".9" rx="1"/>
+  <rect x="25" y="17" width="5" height="9"  fill="var(--svg-bar)" opacity=".9" rx="1"/>
+  <rect x="30" y="22" width="5" height="4"  fill="var(--svg-bar)" opacity=".9" rx="1"/>
+</svg>`,
+
+hist2d:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="4" y="3" width="33" height="24" fill="none" stroke="var(--svg-axis)" stroke-width=".8"/>
+  <rect x="4"  y="3"  width="11" height="8"  fill="var(--svg-heat1)"/>
+  <rect x="15" y="3"  width="11" height="8"  fill="var(--svg-heat2)" opacity=".6"/>
+  <rect x="26" y="3"  width="11" height="8"  fill="var(--svg-heat1)"/>
+  <rect x="4"  y="11" width="11" height="8"  fill="var(--svg-heat2)" opacity=".7"/>
+  <rect x="15" y="11" width="11" height="8"  fill="var(--svg-heat3)" opacity=".9"/>
+  <rect x="26" y="11" width="11" height="8"  fill="var(--svg-heat2)" opacity=".5"/>
+  <rect x="4"  y="19" width="11" height="8"  fill="var(--svg-heat1)"/>
+  <rect x="15" y="19" width="11" height="8"  fill="var(--svg-heat2)" opacity=".4"/>
+  <rect x="26" y="19" width="11" height="8"  fill="var(--svg-heat1)"/>
+</svg>`,
+
+pie:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <circle cx="20" cy="15" r="12" fill="var(--svg-pie3)" opacity=".9"/>
+  <path d="M20,15 L20,3 A12,12 0 0,1 30.4,21 Z" fill="var(--svg-pie1)"/>
+  <path d="M20,15 L30.4,21 A12,12 0 0,1 9.6,21 Z" fill="var(--svg-pie2)"/>
+</svg>`,
+
+stackplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <polygon points="5,26 12,26 19,26 26,26 33,26 33,22 26,20 19,21 12,23 5,24" fill="var(--svg-pie1)" opacity=".8"/>
+  <polygon points="5,24 12,23 19,21 26,20 33,22 33,17 26,14 19,15 12,17 5,19" fill="var(--svg-pie2)" opacity=".8"/>
+  <polygon points="5,19 12,17 19,15 26,14 33,17 33,10 26,8 19,10 12,11 5,13" fill="var(--svg-pie3)" opacity=".8"/>
+</svg>`,
+
+boxplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="20" y1="4"  x2="20" y2="9"  stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <line x1="20" y1="21" x2="20" y2="26" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <rect x="11" y="9" width="18" height="12" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.5" rx="1"/>
+  <line x1="11" y1="15" x2="29" y2="15" stroke="var(--svg-stroke)" stroke-width="2"/>
+  <line x1="15" y1="4"  x2="25" y2="4"  stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="15" y1="26" x2="25" y2="26" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+</svg>`,
+
+violinplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <path d="M20,3 C25,3 28,8 28,15 C28,22 25,27 20,27 C15,27 12,22 12,15 C12,8 15,3 20,3 Z" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <path d="M20,3 C23,3 24,8 24,15 C24,22 23,27 20,27" fill="var(--svg-stroke)" opacity=".15"/>
+  <line x1="20" y1="10" x2="20" y2="20" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <circle cx="20" cy="15" r="2.5" fill="var(--bg2)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+</svg>`,
+
+contour:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <ellipse cx="20" cy="15" rx="14" ry="10" fill="none" stroke="var(--svg-pie3)" stroke-width="1.2" opacity=".6"/>
+  <ellipse cx="20" cy="15" rx="10" ry="7"  fill="none" stroke="var(--svg-pie2)" stroke-width="1.2" opacity=".7"/>
+  <ellipse cx="20" cy="15" rx="6"  ry="4"  fill="none" stroke="var(--svg-pie1)" stroke-width="1.2" opacity=".8"/>
+  <ellipse cx="20" cy="15" rx="2.5" ry="1.8" fill="var(--svg-pie1)" opacity=".9"/>
+</svg>`,
+
+xcorr:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="15" x2="36" y2="15" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="20" y1="3" x2="20" y2="27" stroke="var(--svg-axis)" stroke-width="1" stroke-dasharray="2,2"/>
+  <rect x="7"  y="12" width="2" height="3"  fill="var(--svg-bar)" rx=".5"/>
+  <rect x="11" y="9"  width="2" height="6"  fill="var(--svg-bar)" rx=".5"/>
+  <rect x="15" y="6"  width="2" height="9"  fill="var(--svg-bar)" rx=".5"/>
+  <rect x="19" y="4"  width="2" height="11" fill="var(--svg-stroke)" rx=".5"/>
+  <rect x="23" y="7"  width="2" height="8"  fill="var(--svg-bar)" rx=".5"/>
+  <rect x="27" y="11" width="2" height="4"  fill="var(--svg-bar)" rx=".5"/>
+  <rect x="31" y="13" width="2" height="2"  fill="var(--svg-bar)" rx=".5"/>
+</svg>`,
+
+plot_surface:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <polygon points="4,22 20,28 36,22 20,16" fill="var(--svg-heat1)" stroke="var(--svg-axis)" stroke-width=".6"/>
+  <polygon points="4,22 20,16 20,5 8,14" fill="var(--svg-heat2)" opacity=".7" stroke="var(--svg-axis)" stroke-width=".6"/>
+  <polygon points="20,16 36,22 32,11 20,5" fill="var(--svg-heat3)" opacity=".5" stroke="var(--svg-axis)" stroke-width=".6"/>
+  <polygon points="8,14 20,5 32,11 20,16" fill="var(--svg-pie2)" opacity=".6" stroke="var(--svg-axis)" stroke-width=".6"/>
+</svg>`,
+
+subplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3"  y="3" width="16" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <rect x="21" y="3" width="16" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <rect x="3"  y="16" width="16" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <rect x="21" y="16" width="16" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <text x="11" y="10" text-anchor="middle" font-size="5" fill="var(--svg-stroke)">ax1</text>
+  <text x="29" y="10" text-anchor="middle" font-size="5" fill="var(--svg-stroke)">ax2</text>
+  <text x="11" y="23" text-anchor="middle" font-size="5" fill="var(--svg-stroke)">ax3</text>
+  <text x="29" y="23" text-anchor="middle" font-size="5" fill="var(--svg-stroke)">ax4</text>
+</svg>`,
+
+tight_layout:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="12" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <rect x="21" y="2"  width="17" height="12" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <rect x="2"  y="16" width="17" height="12" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <rect x="21" y="16" width="17" height="12" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <path d="M38,1 L39,1 L39,29 L38,29" fill="none" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <path d="M1,1 L2,1" fill="none" stroke="var(--svg-stroke)" stroke-width=".8"/>
+</svg>`,
+
+figure:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="3" width="34" height="24" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.5" rx="2"/>
+  <text x="20" y="17" text-anchor="middle" font-size="6" fill="var(--svg-stroke)" font-weight="bold">figure</text>
+  <text x="20" y="23" text-anchor="middle" font-size="4.5" fill="var(--text-muted)">(7, 7)</text>
+</svg>`,
+
+xlabel:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="22" x2="36" y2="22" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <line x1="4" y1="22" x2="4" y2="5" stroke="var(--svg-axis)" stroke-width="1"/>
+  <text x="20" y="29" text-anchor="middle" font-size="5.5" fill="var(--svg-stroke)" font-weight="bold">X Label</text>
+  <polyline points="6,18 11,13 17,16 23,9 29,12 35,6" fill="none" stroke="var(--svg-axis)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`,
+
+ylabel:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="12" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="12" y1="26" x2="12" y2="4" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="7" y="17" text-anchor="middle" font-size="5" fill="var(--svg-stroke)" font-weight="bold" transform="rotate(-90,7,17)">Y Label</text>
+  <polyline points="14,22 19,16 24,19 30,11 36,14" fill="none" stroke="var(--svg-axis)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`,
+
+title:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <text x="20" y="8" text-anchor="middle" font-size="5.5" fill="var(--svg-stroke)" font-weight="bold">Graph Title</text>
+  <line x1="4" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="11" stroke="var(--svg-axis)" stroke-width="1"/>
+  <polyline points="6,22 11,17 17,20 23,13 29,16 35,9" fill="none" stroke="var(--svg-axis)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`,
+
+grid:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="4" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="18" x2="36" y2="18" stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="2,2" opacity=".6"/>
+  <line x1="4" y1="12" x2="36" y2="12" stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="2,2" opacity=".6"/>
+  <line x1="4" y1="6"  x2="36" y2="6"  stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="2,2" opacity=".6"/>
+  <line x1="15" y1="4" x2="15" y2="26" stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="2,2" opacity=".6"/>
+  <line x1="26" y1="4" x2="26" y2="26" stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="2,2" opacity=".6"/>
+  <polyline points="6,22 11,17 17,20 23,11 29,14 35,7" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>`,
+
+xlim:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="24" x2="36" y2="24" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="24" x2="4" y2="5" stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="10" y="5" width="22" height="19" fill="var(--svg-fill)" rx="1"/>
+  <line x1="10" y1="5" x2="10" y2="24" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <line x1="32" y1="5" x2="32" y2="24" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <text x="10" y="28" text-anchor="middle" font-size="4.5" fill="var(--svg-stroke)">min</text>
+  <text x="32" y="28" text-anchor="middle" font-size="4.5" fill="var(--svg-stroke)">max</text>
+</svg>`,
+
+ylim:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="6" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="6" y1="26" x2="6" y2="4" stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="6" y="8" width="30" height="13" fill="var(--svg-fill)" rx="1"/>
+  <line x1="6" y1="8"  x2="36" y2="8"  stroke="var(--svg-stroke)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <line x1="6" y1="21" x2="36" y2="21" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <text x="3" y="9"  text-anchor="middle" font-size="4" fill="var(--svg-stroke)">max</text>
+  <text x="3" y="22" text-anchor="middle" font-size="4" fill="var(--svg-stroke)">min</text>
+</svg>`,
+
+axhline:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="4" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="15" x2="36" y2="15" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="37" y="16" font-size="4.5" fill="#ef4444">y=0</text>
+  <circle cx="10" cy="20" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="18" cy="12" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="26" cy="18" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+</svg>`,
+
+axvline:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="4" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="20" y1="4" x2="20" y2="26" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="21" y="8" font-size="4.5" fill="#ef4444">x=0</text>
+  <circle cx="10" cy="20" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="30" cy="13" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+</svg>`,
+
+show:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="3" width="34" height="22" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="2"/>
+  <polyline points="7,20 13,14 19,17 25,10 31,13" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="15" y="27" width="10" height="3" fill="var(--svg-stroke)" rx="1" opacity=".5"/>
+</svg>`,
+
+imshow:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="4" y="3" width="32" height="24" rx="2" fill="var(--svg-heat1)"/>
+  <rect x="4" y="3" width="16" height="12" fill="var(--svg-heat2)" opacity=".7"/>
+  <rect x="20" y="15" width="16" height="12" fill="var(--svg-heat3)" opacity=".6"/>
+  <rect x="4" y="3" width="32" height="24" rx="2" fill="none" stroke="var(--svg-stroke)" stroke-width="1"/>
+</svg>`,
+
+imread:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="4" y="4" width="32" height="22" rx="2" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <circle cx="13" cy="12" r="3.5" fill="#fbbf24" opacity=".8"/>
+  <path d="M4,22 L12,16 L18,20 L26,12 L36,20 L36,26 L4,26 Z" fill="var(--svg-pie2)" opacity=".7"/>
+</svg>`,
+
+savefig:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="5" y="3" width="30" height="22" rx="2" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <line x1="20" y1="9" x2="20" y2="19" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+  <polyline points="15,16 20,21 25,16" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="12" y1="27" x2="28" y2="27" stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round"/>
+</svg>`,
+
+legend:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <polyline points="5,18 11,13 17,16 23,10 29,13 35,7" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="22" y="4" width="14" height="11" fill="var(--bg2)" stroke="var(--svg-axis)" stroke-width=".8" rx="1"/>
+  <line x1="24" y1="8"  x2="28" y2="8"  stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <text x="30" y="9" font-size="4" fill="var(--text-sub)">A</text>
+  <line x1="24" y1="12" x2="28" y2="12" stroke="var(--svg-bar2)" stroke-width="1.5"/>
+  <text x="30" y="13" font-size="4" fill="var(--text-sub)">B</text>
+</svg>`,
+
+annotate:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <circle cx="26" cy="18" r="2.5" fill="var(--svg-dot)"/>
+  <line x1="16" y1="10" x2="23.5" y2="16" stroke="var(--svg-stroke)" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="4" y="5" width="14" height="8" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width=".8" rx="1"/>
+  <text x="11" y="11" text-anchor="middle" font-size="4.5" fill="var(--svg-stroke)">Note!</text>
+  <defs><marker id="arr" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="var(--svg-stroke)"/></marker></defs>
+</svg>`,
+
+text:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="4" stroke="var(--svg-axis)" stroke-width="1"/>
+  <text x="20" y="17" text-anchor="middle" font-size="7" fill="var(--svg-stroke)" opacity=".35" transform="rotate(-30,20,17)">Text</text>
+  <circle cx="12" cy="20" r="1.8" fill="var(--svg-dot)" opacity=".7"/>
+  <circle cx="28" cy="13" r="1.8" fill="var(--svg-dot)" opacity=".7"/>
+</svg>`,
+
+arrow:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <defs><marker id="ah" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="var(--svg-stroke)"/></marker></defs>
+  <line x1="8" y1="22" x2="30" y2="10" stroke="var(--svg-stroke)" stroke-width="1.8" marker-end="url(#ah)"/>
+  <circle cx="8" cy="22" r="2" fill="var(--svg-pie3)"/>
+  <circle cx="30" cy="10" r="2" fill="var(--svg-dot)"/>
+</svg>`,
+
+table:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="4" width="34" height="22" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width=".8" rx="1"/>
+  <line x1="3" y1="10" x2="37" y2="10" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="3" y1="16" x2="37" y2="16" stroke="var(--svg-stroke)" stroke-width=".6" opacity=".6"/>
+  <line x1="3" y1="22" x2="37" y2="22" stroke="var(--svg-stroke)" stroke-width=".6" opacity=".6"/>
+  <line x1="15" y1="4"  x2="15" y2="26" stroke="var(--svg-stroke)" stroke-width=".6" opacity=".6"/>
+  <line x1="27" y1="4"  x2="27" y2="26" stroke="var(--svg-stroke)" stroke-width=".6" opacity=".6"/>
+</svg>`,
+
+subplots:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3"  y="3" width="16" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" rx="1"/>
+  <rect x="21" y="3" width="16" height="11" fill="var(--svg-fill)" stroke="var(--svg-bar2)" stroke-width="1" rx="1"/>
+  <rect x="3"  y="16" width="16" height="11" fill="var(--svg-fill)" stroke="var(--svg-pie3)" stroke-width="1" rx="1"/>
+  <rect x="21" y="16" width="16" height="11" fill="var(--svg-fill)" stroke="#f472b6" stroke-width="1" rx="1"/>
+</svg>`,
+
+set_xlabel:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="22" x2="36" y2="22" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <line x1="4" y1="22" x2="4"  y2="5"  stroke="var(--svg-axis)" stroke-width="1"/>
+  <text x="20" y="29" text-anchor="middle" font-size="5" fill="var(--svg-stroke)" font-weight="bold">axs X</text>
+  <polyline points="6,18 12,13 18,16 24,9 30,12 35,7" fill="none" stroke="var(--svg-axis)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`,
+
+set_title:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <text x="20" y="8" text-anchor="middle" font-size="5" fill="var(--svg-stroke)" font-weight="bold">axs Title</text>
+  <line x1="4" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4"  y2="11" stroke="var(--svg-axis)" stroke-width="1"/>
+  <polyline points="6,22 12,17 18,20 24,13 30,16 35,9" fill="none" stroke="var(--svg-axis)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`,
+
+set_xlim:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="24" x2="36" y2="24" stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="10" y="5" width="22" height="19" fill="var(--svg-fill)" rx="1"/>
+  <line x1="10" y1="5" x2="10" y2="24" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <line x1="32" y1="5" x2="32" y2="24" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <text x="10" y="28.5" text-anchor="middle" font-size="4" fill="var(--svg-stroke)">min</text>
+  <text x="32" y="28.5" text-anchor="middle" font-size="4" fill="var(--svg-stroke)">max</text>
+</svg>`,
+
+suptitle:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <text x="20" y="6" text-anchor="middle" font-size="5" fill="var(--svg-stroke)" font-weight="bold">Super Title</text>
+  <rect x="3"  y="9"  width="16" height="9" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width=".8" rx="1"/>
+  <rect x="21" y="9"  width="16" height="9" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width=".8" rx="1"/>
+  <rect x="3"  y="20" width="16" height="9" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width=".8" rx="1"/>
+  <rect x="21" y="20" width="16" height="9" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width=".8" rx="1"/>
+</svg>`,
+
+load_dataset:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="6" y="4" width="28" height="20" rx="2" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <line x1="6" y1="9"  x2="34" y2="9"  stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <rect x="8" y="5.5" width="6" height="2.5" rx=".5" fill="var(--svg-stroke)" opacity=".5"/>
+  <rect x="8" y="11" width="20" height="2" rx=".5" fill="var(--svg-stroke)" opacity=".3"/>
+  <rect x="8" y="14" width="16" height="2" rx=".5" fill="var(--svg-stroke)" opacity=".3"/>
+  <rect x="8" y="17" width="22" height="2" rx=".5" fill="var(--svg-stroke)" opacity=".3"/>
+  <line x1="20" y1="24" x2="20" y2="28" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <polyline points="16,26 20,29 24,26" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`,
+
+set_style:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="3" width="34" height="24" rx="2" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <line x1="3" y1="11" x2="37" y2="11" stroke="var(--svg-stroke)" stroke-width=".5" stroke-dasharray="2,2" opacity=".5"/>
+  <line x1="3" y1="18" x2="37" y2="18" stroke="var(--svg-stroke)" stroke-width=".5" stroke-dasharray="2,2" opacity=".5"/>
+  <polyline points="6,22 12,16 18,19 24,12 30,15 36,9" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>`,
+
+color_palette:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <circle cx="7"  cy="15" r="5" fill="#3b82f6"/>
+  <circle cx="14" cy="15" r="5" fill="#10b981"/>
+  <circle cx="21" cy="15" r="5" fill="#f59e0b"/>
+  <circle cx="28" cy="15" r="5" fill="#ef4444"/>
+  <circle cx="35" cy="15" r="5" fill="#8b5cf6"/>
+</svg>`,
+
+scatterplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3" stroke="var(--svg-axis)" stroke-width="1"/>
+  <circle cx="9"  cy="22" r="2.2" fill="#3b82f6" opacity=".85"/>
+  <circle cx="14" cy="17" r="2.2" fill="#3b82f6" opacity=".85"/>
+  <circle cx="18" cy="20" r="2.2" fill="#10b981" opacity=".85"/>
+  <circle cx="22" cy="13" r="2.2" fill="#3b82f6" opacity=".85"/>
+  <circle cx="27" cy="10" r="2.2" fill="#10b981" opacity=".85"/>
+  <circle cx="31" cy="15" r="2.2" fill="#3b82f6" opacity=".85"/>
+  <circle cx="35" cy="8"  r="2.2" fill="#10b981" opacity=".85"/>
+</svg>`,
+
+jointplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="3" width="24" height="20" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".8" rx="1"/>
+  <rect x="28" y="3" width="9" height="20" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".8" rx="1"/>
+  <rect x="3" y="24" width="24" height="5" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".8" rx="1"/>
+  <circle cx="8"  cy="18" r="1.5" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="12" cy="13" r="1.5" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="17" cy="16" r="1.5" fill="var(--svg-bar2)" opacity=".8"/>
+  <circle cx="21" cy="9"  r="1.5" fill="var(--svg-dot)" opacity=".8"/>
+</svg>`,
+
+lineplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3" stroke="var(--svg-axis)" stroke-width="1"/>
+  <polygon points="5,26 10,18 16,21 22,14 28,17 34,9 34,26" fill="var(--svg-fill)" opacity=".4"/>
+  <polyline points="5,26 10,18 16,21 22,14 28,17 34,9" fill="none" stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`,
+
+histplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3"  stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="5"  y="20" width="5" height="6"  fill="var(--svg-bar)" opacity=".85" rx="1"/>
+  <rect x="10" y="13" width="5" height="13" fill="var(--svg-bar)" opacity=".85" rx="1"/>
+  <rect x="15" y="7"  width="5" height="19" fill="var(--svg-bar)" opacity=".85" rx="1"/>
+  <rect x="20" y="10" width="5" height="16" fill="var(--svg-bar2)" opacity=".85" rx="1"/>
+  <rect x="25" y="16" width="5" height="10" fill="var(--svg-bar2)" opacity=".85" rx="1"/>
+  <rect x="30" y="22" width="5" height="4"  fill="var(--svg-bar2)" opacity=".85" rx="1"/>
+</svg>`,
+
+barplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4"  y2="3"  stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="6"  y="14" width="6" height="12" fill="var(--svg-bar)"  rx="1"/>
+  <rect x="14" y="9"  width="6" height="17" fill="var(--svg-bar2)" rx="1"/>
+  <rect x="22" y="17" width="6" height="9"  fill="var(--svg-bar)"  rx="1"/>
+  <rect x="30" y="6"  width="6" height="20" fill="var(--svg-bar2)" rx="1"/>
+  <line x1="6"  y1="12" x2="12" y2="12" stroke="var(--svg-axis)" stroke-width=".8"/>
+  <line x1="14" y1="7"  x2="20" y2="7"  stroke="var(--svg-axis)" stroke-width=".8"/>
+  <line x1="22" y1="15" x2="28" y2="15" stroke="var(--svg-axis)" stroke-width=".8"/>
+  <line x1="30" y1="4"  x2="36" y2="4"  stroke="var(--svg-axis)" stroke-width=".8"/>
+</svg>`,
+
+countplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="6"  y="8"  width="7" height="18" fill="var(--svg-bar)"  rx="1"/>
+  <rect x="15" y="14" width="7" height="12" fill="var(--svg-bar2)" rx="1"/>
+  <rect x="24" y="18" width="7" height="8"  fill="var(--svg-bar)"  rx="1"/>
+  <text x="9.5"  y="7"  text-anchor="middle" font-size="4" fill="var(--svg-stroke)">25</text>
+  <text x="18.5" y="13" text-anchor="middle" font-size="4" fill="var(--svg-bar2)">15</text>
+  <text x="27.5" y="17" text-anchor="middle" font-size="4" fill="var(--svg-stroke)">9</text>
+</svg>`,
+
+lmplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="5" y1="24" x2="35" y2="7" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+  <path d="M5,24 Q20,10 35,7 L35,9 Q20,12 5,26 Z" fill="var(--svg-fill)" opacity=".4"/>
+  <circle cx="8"  cy="22" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="14" cy="18" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="20" cy="15" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="26" cy="11" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="32" cy="9"  r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+</svg>`,
+
+heatmap:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="4" y="3" width="32" height="24" rx="1" fill="var(--svg-heat1)"/>
+  <rect x="4"  y="3"  width="10" height="8"  fill="var(--svg-heat1)"/>
+  <rect x="14" y="3"  width="11" height="8"  fill="var(--svg-heat2)" opacity=".5"/>
+  <rect x="25" y="3"  width="11" height="8"  fill="var(--svg-heat3)" opacity=".8"/>
+  <rect x="4"  y="11" width="10" height="8"  fill="var(--svg-heat2)" opacity=".7"/>
+  <rect x="14" y="11" width="11" height="8"  fill="var(--svg-heat3)" opacity=".9"/>
+  <rect x="25" y="11" width="11" height="8"  fill="var(--svg-heat2)" opacity=".4"/>
+  <rect x="4"  y="19" width="10" height="8"  fill="var(--svg-heat3)" opacity=".6"/>
+  <rect x="14" y="19" width="11" height="8"  fill="var(--svg-heat2)" opacity=".3"/>
+  <rect x="25" y="19" width="11" height="8"  fill="var(--svg-heat1)"/>
+  <text x="9"  y="8.5"  text-anchor="middle" font-size="3.5" fill="white" opacity=".8">0.3</text>
+  <text x="19" y="8.5"  text-anchor="middle" font-size="3.5" fill="white" opacity=".8">0.7</text>
+  <text x="30" y="8.5"  text-anchor="middle" font-size="3.5" fill="white" opacity=".9">1.0</text>
+  <text x="9"  y="16.5" text-anchor="middle" font-size="3.5" fill="white" opacity=".8">0.6</text>
+  <text x="19" y="16.5" text-anchor="middle" font-size="3.5" fill="white" opacity=".9">0.9</text>
+  <text x="30" y="16.5" text-anchor="middle" font-size="3.5" fill="white" opacity=".7">0.5</text>
+</svg>`,
+
+pairplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3"  y="3"  width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <rect x="15" y="3"  width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <rect x="27" y="3"  width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <rect x="3"  y="12" width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <rect x="15" y="12" width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <rect x="27" y="12" width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <rect x="3"  y="21" width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <rect x="15" y="21" width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <rect x="27" y="21" width="11" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".6" rx=".5"/>
+  <circle cx="7"  cy="6"  r="1.2" fill="var(--svg-dot)" opacity=".7"/>
+  <circle cx="20" cy="5"  r="1.2" fill="var(--svg-bar2)" opacity=".7"/>
+  <circle cx="30" cy="8"  r="1.2" fill="var(--svg-dot)" opacity=".7"/>
+  <circle cx="8"  cy="16" r="1.2" fill="var(--svg-bar2)" opacity=".7"/>
+  <circle cx="19" cy="15" r="1.2" fill="var(--svg-dot)" opacity=".7"/>
+  <circle cx="32" cy="17" r="1.2" fill="var(--svg-bar2)" opacity=".7"/>
+</svg>`,
+
+violinplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <path d="M12,4 C17,4 19,9 19,15 C19,21 17,26 12,26 C7,26 5,21 5,15 C5,9 7,4 12,4 Z" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="12" y1="10" x2="12" y2="20" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <circle cx="12" cy="15" r="2" fill="var(--bg2)" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <path d="M28,5 C33,5 35,10 35,15 C35,20 33,25 28,25 C23,25 21,20 21,15 C21,10 23,5 28,5 Z" fill="var(--svg-fill)" stroke="var(--svg-bar2)" stroke-width="1.2"/>
+  <line x1="28" y1="11" x2="28" y2="19" stroke="var(--svg-bar2)" stroke-width="1.5"/>
+  <circle cx="28" cy="15" r="2" fill="var(--bg2)" stroke="var(--svg-bar2)" stroke-width="1.2"/>
+</svg>`,
+
+kdeplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <path d="M5,25 Q8,25 12,20 Q16,14 20,10 Q24,6 28,10 Q32,14 35,22 Q36,24 37,25" fill="var(--svg-fill)" stroke="none"/>
+  <path d="M5,25 Q8,25 12,20 Q16,14 20,10 Q24,6 28,10 Q32,14 35,22 Q36,24 37,25" fill="none" stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5,25 Q9,25 14,21 Q18,17 22,14 Q25,12 28,14 Q32,17 36,24 Q37,25 37,25" fill="none" stroke="var(--svg-bar2)" stroke-width="1.5" stroke-dasharray="3,2" stroke-linecap="round"/>
+</svg>`,
+
+displot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="5"  y="21" width="5" height="5"  fill="var(--svg-bar)" opacity=".8" rx="1"/>
+  <rect x="10" y="15" width="5" height="11" fill="var(--svg-bar)" opacity=".8" rx="1"/>
+  <rect x="15" y="9"  width="5" height="17" fill="var(--svg-bar)" opacity=".8" rx="1"/>
+  <rect x="20" y="12" width="5" height="14" fill="var(--svg-bar)" opacity=".8" rx="1"/>
+  <rect x="25" y="18" width="5" height="8"  fill="var(--svg-bar)" opacity=".8" rx="1"/>
+  <rect x="30" y="23" width="5" height="3"  fill="var(--svg-bar)" opacity=".8" rx="1"/>
+  <path d="M5,25 Q12,15 20,9 Q28,4 37,22" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>`,
+
+regplot:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="3" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="5" y1="23" x2="35" y2="8" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="8"  cy="21" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="13" cy="19" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="18" cy="15" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="24" cy="13" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="30" cy="10" r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+  <circle cx="34" cy="9"  r="1.8" fill="var(--svg-dot)" opacity=".8"/>
+</svg>`,
+
+colorbar:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <defs><linearGradient id="cbg" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#bfdbfe"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a5f"/></linearGradient></defs>
+  <rect x="6" y="3" width="28" height="18" rx="1" fill="var(--svg-heat2)" opacity=".4"/>
+  <rect x="32" y="3" width="5" height="18" rx="1" fill="url(#cbg)" stroke="var(--svg-axis)" stroke-width=".5"/>
+  <text x="33.5" y="2.5" font-size="3.5" fill="var(--text-muted)">1</text>
+  <text x="33.5" y="23" font-size="3.5" fill="var(--text-muted)">0</text>
+</svg>`,
+
+matshow:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="3" width="34" height="24" rx="1" fill="none" stroke="var(--svg-axis)" stroke-width=".6"/>
+  <rect x="3"  y="3"  width="8" height="6" fill="var(--svg-heat3)" opacity=".9"/>
+  <rect x="11" y="3"  width="9" height="6" fill="var(--svg-heat1)"/>
+  <rect x="20" y="3"  width="9" height="6" fill="var(--svg-heat2)" opacity=".6"/>
+  <rect x="29" y="3"  width="8" height="6" fill="var(--svg-heat1)"/>
+  <rect x="3"  y="9"  width="8" height="6" fill="var(--svg-heat1)"/>
+  <rect x="11" y="9"  width="9" height="6" fill="var(--svg-heat3)" opacity=".8"/>
+  <rect x="20" y="9"  width="9" height="6" fill="var(--svg-heat1)"/>
+  <rect x="29" y="9"  width="8" height="6" fill="var(--svg-heat2)" opacity=".5"/>
+  <rect x="3"  y="15" width="8" height="6" fill="var(--svg-heat2)" opacity=".4"/>
+  <rect x="11" y="15" width="9" height="6" fill="var(--svg-heat1)"/>
+  <rect x="20" y="15" width="9" height="6" fill="var(--svg-heat3)" opacity=".7"/>
+  <rect x="29" y="15" width="8" height="6" fill="var(--svg-heat1)"/>
+  <rect x="3"  y="21" width="8" height="6" fill="var(--svg-heat1)"/>
+  <rect x="11" y="21" width="9" height="6" fill="var(--svg-heat2)" opacity=".5"/>
+  <rect x="20" y="21" width="9" height="6" fill="var(--svg-heat1)"/>
+  <rect x="29" y="21" width="8" height="6" fill="var(--svg-heat3)" opacity=".6"/>
+</svg>`,
+
+autoscale:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="4" stroke="var(--svg-axis)" stroke-width="1"/>
+  <path d="M8,2 L8,5 M6,3.5 L10,3.5" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M36,2 L36,5 M34,3.5 L38,3.5" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <polyline points="6,22 12,16 18,20 24,12 30,15 36,6" fill="none" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>`,
+
+bar_label:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <rect x="6"  y="14" width="7" height="12" fill="var(--svg-bar)"  rx="1"/>
+  <rect x="16" y="9"  width="7" height="17" fill="var(--svg-bar2)" rx="1"/>
+  <rect x="26" y="17" width="7" height="9"  fill="var(--svg-bar)"  rx="1"/>
+  <text x="9.5"  y="13" text-anchor="middle" font-size="4" fill="var(--svg-stroke)">A</text>
+  <text x="19.5" y="8"  text-anchor="middle" font-size="4" fill="var(--svg-bar2)">B</text>
+  <text x="29.5" y="16" text-anchor="middle" font-size="4" fill="var(--svg-stroke)">C</text>
+</svg>`,
+
+xticks:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="22" x2="37" y2="22" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="4"  y1="22" x2="4"  y2="24" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="13" y1="22" x2="13" y2="24" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="22" y1="22" x2="22" y2="24" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="31" y1="22" x2="31" y2="24" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <text x="4"  y="28" text-anchor="middle" font-size="4" fill="var(--text-sub)">Jan</text>
+  <text x="13" y="28" text-anchor="middle" font-size="4" fill="var(--text-sub)">Feb</text>
+  <text x="22" y="28" text-anchor="middle" font-size="4" fill="var(--text-sub)">Mar</text>
+  <text x="31" y="28" text-anchor="middle" font-size="4" fill="var(--text-sub)">Apr</text>
+  <polyline points="4,18 13,14 22,16 31,10" fill="none" stroke="var(--svg-axis)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`,
+
+yticks:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="12" y1="26" x2="36" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="12" y1="26" x2="12" y2="4" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="10" y1="8"  x2="12" y2="8"  stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="10" y1="14" x2="12" y2="14" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <line x1="10" y1="20" x2="12" y2="20" stroke="var(--svg-stroke)" stroke-width="1.2"/>
+  <text x="9" y="9"  text-anchor="end" font-size="4" fill="var(--text-sub)">30</text>
+  <text x="9" y="15" text-anchor="end" font-size="4" fill="var(--text-sub)">20</text>
+  <text x="9" y="21" text-anchor="end" font-size="4" fill="var(--text-sub)">10</text>
+  <polyline points="14,22 20,15 26,18 32,10" fill="none" stroke="var(--svg-axis)" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`,
+
+xscale:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="4" stroke="var(--svg-axis)" stroke-width="1"/>
+  <polyline points="5,24 8,20 12,16 18,12 26,9 35,7" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="6" y="29" font-size="4" fill="var(--text-sub)">log</text>
+</svg>`,
+
+yscale:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <line x1="4" y1="26" x2="37" y2="26" stroke="var(--svg-axis)" stroke-width="1"/>
+  <line x1="4" y1="26" x2="4" y2="4" stroke="var(--svg-axis)" stroke-width="1"/>
+  <polyline points="5,25 10,22 15,18 20,14 25,9 30,6 35,4" fill="none" stroke="var(--svg-stroke)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="2" y="6" font-size="4" fill="var(--text-sub)">log</text>
+</svg>`,
+
+figtext:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="3" width="34" height="22" rx="1" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <text x="20" y="16" text-anchor="middle" font-size="6" fill="var(--svg-stroke)" opacity=".4" transform="rotate(-20,20,16)">figtext</text>
+</svg>`,
+
+close:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="4" y="3" width="32" height="22" rx="2" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <line x1="14" y1="10" x2="26" y2="18" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+  <line x1="26" y1="10" x2="14" y2="18" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+</svg>`,
+
+set_context:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="3" width="34" height="24" rx="2" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <text x="20" y="13" text-anchor="middle" font-size="4.5" fill="var(--svg-stroke)" font-weight="bold">notebook</text>
+  <text x="20" y="20" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">paper | talk | poster</text>
+</svg>`,
+
+set:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="3" y="3" width="34" height="24" rx="2" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <text x="20" y="13" text-anchor="middle" font-size="4.5" fill="var(--svg-stroke)" font-weight="bold">figsize</text>
+  <text x="20" y="20" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">(8, 6)</text>
+</svg>`,
+
+default_thumb:`<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="4" y="4" width="32" height="22" rx="2" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="20" y="17" text-anchor="middle" font-size="6" fill="var(--svg-stroke)" opacity=".5">~</text>
+</svg>`,
+};
+
+/* key aliases */
+THUMBS['plot_surface'] = THUMBS['plot_surface'];
+THUMBS['bar_label']    = THUMBS['bar_label'];
+/* ── Da: Seaborn 데이터셋 전용 아이콘 SVG ── */
+
+/* iris: 붓꽃 */
+THUMBS['ds_iris'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 꽃잎 3장 (위, 좌하, 우하) -->
+  <ellipse cx="20" cy="11" rx="4" ry="7" fill="#a855f7" opacity=".85"/>
+  <ellipse cx="20" cy="11" rx="4" ry="7" fill="#a855f7" opacity=".85" transform="rotate(120,20,18)"/>
+  <ellipse cx="20" cy="11" rx="4" ry="7" fill="#c084fc" opacity=".7" transform="rotate(240,20,18)"/>
+  <!-- 꽃술 -->
+  <circle cx="20" cy="18" r="2.5" fill="#fbbf24"/>
+  <!-- 줄기 -->
+  <line x1="20" y1="20.5" x2="20" y2="28" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 잎 -->
+  <ellipse cx="16" cy="25" rx="3.5" ry="1.5" fill="#16a34a" opacity=".8" transform="rotate(-30,16,25)"/>
+</svg>`;
+
+/* mpg: 자동차 */
+THUMBS['ds_mpg'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 차체 -->
+  <rect x="4" y="14" width="32" height="10" rx="2" fill="#3b82f6"/>
+  <!-- 지붕 (캐빈) -->
+  <path d="M11,14 Q14,7 26,7 Q30,7 32,14 Z" fill="#60a5fa"/>
+  <!-- 앞유리 -->
+  <path d="M22,8 Q25,7.5 30,14 L22,14 Z" fill="#bfdbfe" opacity=".7"/>
+  <!-- 창문 -->
+  <rect x="13" y="9" width="8" height="5" rx="1" fill="#bfdbfe" opacity=".7"/>
+  <!-- 바퀴 -->
+  <circle cx="11" cy="24" r="4" fill="#1e293b"/>
+  <circle cx="11" cy="24" r="2" fill="#94a3b8"/>
+  <circle cx="29" cy="24" r="4" fill="#1e293b"/>
+  <circle cx="29" cy="24" r="2" fill="#94a3b8"/>
+  <!-- 헤드라이트 -->
+  <rect x="33" y="16" width="3" height="2" rx=".5" fill="#fef08a"/>
+  <!-- 배기구 -->
+  <rect x="3" y="20" width="3" height="1.5" rx=".5" fill="#94a3b8"/>
+</svg>`;
+
+/* penguins: 펭귄 */
+THUMBS['ds_penguins'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 몸통 -->
+  <ellipse cx="20" cy="20" rx="8" ry="9" fill="#1e293b"/>
+  <!-- 배 (흰색) -->
+  <ellipse cx="20" cy="21" rx="4.5" ry="6" fill="#f1f5f9"/>
+  <!-- 머리 -->
+  <circle cx="20" cy="10" r="6" fill="#1e293b"/>
+  <!-- 눈 -->
+  <circle cx="18" cy="9" r="1.2" fill="white"/>
+  <circle cx="22" cy="9" r="1.2" fill="white"/>
+  <circle cx="18.4" cy="9.2" r=".6" fill="#1e293b"/>
+  <circle cx="22.4" cy="9.2" r=".6" fill="#1e293b"/>
+  <!-- 부리 -->
+  <path d="M19,12 L20,14 L21,12 Z" fill="#f59e0b"/>
+  <!-- 날개 -->
+  <ellipse cx="11" cy="19" rx="3" ry="6" fill="#1e293b" transform="rotate(-15,11,19)"/>
+  <ellipse cx="29" cy="19" rx="3" ry="6" fill="#1e293b" transform="rotate(15,29,19)"/>
+  <!-- 발 -->
+  <path d="M16,29 L14,29 L13,28 M16,29 L16,28 M16,29 L18,28" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M24,29 L22,28 M24,29 L24,28 M24,29 L26,29 L27,28" stroke="#f59e0b" stroke-width="1.2" stroke-linecap="round"/>
+</svg>`;
+
+/* tips: 팁/식사/동전 */
+THUMBS['ds_tips'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 접시 -->
+  <ellipse cx="17" cy="18" rx="12" ry="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <ellipse cx="17" cy="18" rx="8" ry="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width=".6"/>
+  <!-- 포크 -->
+  <line x1="9" y1="8" x2="9" y2="20" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="7.5" y1="8" x2="7.5" y2="13" stroke="#64748b" stroke-width="1" stroke-linecap="round"/>
+  <line x1="10.5" y1="8" x2="10.5" y2="13" stroke="#64748b" stroke-width="1" stroke-linecap="round"/>
+  <!-- 나이프 -->
+  <line x1="25" y1="8" x2="25" y2="20" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M25,8 Q27,10 25,14" fill="#94a3b8" stroke="none"/>
+  <!-- 동전 (팁) -->
+  <circle cx="33" cy="12" r="5" fill="#fbbf24" stroke="#d97706" stroke-width=".8"/>
+  <text x="33" y="14" text-anchor="middle" font-size="6" fill="#92400e" font-weight="bold">$</text>
+</svg>`;
+
+/* titanic: 배/파도 */
+THUMBS['ds_titanic'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 하늘 -->
+  <rect width="40" height="18" fill="#e0f2fe" opacity=".4"/>
+  <!-- 별 -->
+  <circle cx="8" cy="5" r=".8" fill="#fbbf24"/>
+  <circle cx="15" cy="3" r=".8" fill="#fbbf24"/>
+  <circle cx="30" cy="6" r=".8" fill="#fbbf24"/>
+  <!-- 달 -->
+  <path d="M35,3 A4,4 0 1,1 35,11 A3,3 0 1,0 35,3" fill="#fbbf24"/>
+  <!-- 배 선체 -->
+  <path d="M5,18 L8,14 L32,14 L35,18 Q20,22 5,18 Z" fill="#334155"/>
+  <!-- 갑판/상부구조 -->
+  <rect x="12" y="10" width="16" height="4" rx="1" fill="#475569"/>
+  <rect x="16" y="7" width="8" height="3" rx="1" fill="#475569"/>
+  <!-- 굴뚝 -->
+  <rect x="18" y="4" width="3" height="4" rx=".5" fill="#1e293b"/>
+  <rect x="23" y="5" width="2.5" height="3" rx=".5" fill="#1e293b"/>
+  <!-- 연기 -->
+  <circle cx="19" cy="3.5" r="1.2" fill="#94a3b8" opacity=".5"/>
+  <circle cx="21" cy="2.5" r=".9" fill="#94a3b8" opacity=".3"/>
+  <!-- 파도 (물) -->
+  <path d="M0,21 Q5,19 10,21 Q15,23 20,21 Q25,19 30,21 Q35,23 40,21 L40,30 L0,30 Z" fill="#3b82f6" opacity=".6"/>
+  <path d="M0,24 Q8,22 16,24 Q24,26 32,24 Q36,23 40,24 L40,30 L0,30 Z" fill="#2563eb" opacity=".5"/>
+</svg>`;
+
+/* taxis: 택시 */
+THUMBS['ds_taxis'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 차체 -->
+  <rect x="4" y="14" width="32" height="10" rx="2" fill="#fbbf24"/>
+  <!-- 지붕 -->
+  <path d="M10,14 Q13,7 27,7 Q31,7 32,14 Z" fill="#fcd34d"/>
+  <!-- 택시 표지판 -->
+  <rect x="16" y="4" width="8" height="3.5" rx="1" fill="#1e293b"/>
+  <text x="20" y="7" text-anchor="middle" font-size="3" fill="#fbbf24" font-weight="bold">TAXI</text>
+  <!-- 창문 -->
+  <rect x="12" y="9" width="7" height="5" rx="1" fill="#bfdbfe" opacity=".8"/>
+  <rect x="21" y="9" width="7" height="5" rx="1" fill="#bfdbfe" opacity=".8"/>
+  <!-- 바퀴 -->
+  <circle cx="11" cy="24" r="4" fill="#1e293b"/>
+  <circle cx="11" cy="24" r="2" fill="#94a3b8"/>
+  <circle cx="29" cy="24" r="4" fill="#1e293b"/>
+  <circle cx="29" cy="24" r="2" fill="#94a3b8"/>
+  <!-- 줄무늬 -->
+  <rect x="4" y="18" width="32" height="2" rx="0" fill="#1e293b" opacity=".2"/>
+  <!-- 헤드라이트 -->
+  <rect x="33" y="16" width="3" height="2" rx=".5" fill="#fef08a"/>
+</svg>`;
+
+/* car_crashes: 충돌/사고 */
+THUMBS['ds_car'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 도로 -->
+  <rect x="0" y="22" width="40" height="8" fill="#475569"/>
+  <line x1="0" y1="26" x2="40" y2="26" stroke="#fbbf24" stroke-width=".8" stroke-dasharray="4,3"/>
+  <!-- 차1 (왼쪽, 파손됨) -->
+  <rect x="2" y="13" width="16" height="9" rx="2" fill="#ef4444"/>
+  <path d="M6,13 Q9,8 14,8 Q17,8 18,13 Z" fill="#f87171"/>
+  <circle cx="6"  cy="22" r="3" fill="#1e293b"/>
+  <circle cx="14" cy="22" r="3" fill="#1e293b"/>
+  <!-- 차2 (오른쪽) -->
+  <rect x="22" y="13" width="16" height="9" rx="2" fill="#3b82f6"/>
+  <path d="M25,13 Q27,8 33,8 Q36,8 37,13 Z" fill="#60a5fa"/>
+  <circle cx="26" cy="22" r="3" fill="#1e293b"/>
+  <circle cx="34" cy="22" r="3" fill="#1e293b"/>
+  <!-- 충돌 불꽃 -->
+  <path d="M19,10 L21,7 L22,11 L24,8 L23,12 L25,10 L22,15 L20,12 L18,14 Z" fill="#f59e0b"/>
+  <!-- 파편 -->
+  <line x1="17" y1="9" x2="15" y2="7" stroke="#94a3b8" stroke-width=".8"/>
+  <line x1="23" y1="7" x2="25" y2="5" stroke="#94a3b8" stroke-width=".8"/>
+  <circle cx="14" cy="7" r=".8" fill="#94a3b8"/>
+  <circle cx="26" cy="5" r=".8" fill="#94a3b8"/>
+</svg>`;
+
+/* diamonds: 다이아몬드 */
+THUMBS['ds_diamonds'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 광채 빛살 -->
+  <line x1="20" y1="2" x2="20" y2="5"   stroke="#a5f3fc" stroke-width=".8" opacity=".7"/>
+  <line x1="29" y1="5" x2="27" y2="7"   stroke="#a5f3fc" stroke-width=".8" opacity=".7"/>
+  <line x1="11" y1="5" x2="13" y2="7"   stroke="#a5f3fc" stroke-width=".8" opacity=".7"/>
+  <line x1="32" y1="12" x2="29" y2="13" stroke="#a5f3fc" stroke-width=".8" opacity=".7"/>
+  <line x1="8"  y1="12" x2="11" y2="13" stroke="#a5f3fc" stroke-width=".8" opacity=".7"/>
+  <!-- 다이아몬드 본체 -->
+  <!-- 윗면 (크라운) -->
+  <polygon points="20,7 12,13 28,13" fill="#67e8f9" opacity=".9"/>
+  <!-- 좌상 파셋 -->
+  <polygon points="20,7 12,13 15,7" fill="#a5f3fc" opacity=".85"/>
+  <!-- 우상 파셋 -->
+  <polygon points="20,7 28,13 25,7" fill="#06b6d4" opacity=".8"/>
+  <!-- 중앙 파셋 -->
+  <polygon points="15,7 25,7 28,13 12,13" fill="#22d3ee" opacity=".7"/>
+  <!-- 아래 (파빌리온) -->
+  <polygon points="12,13 28,13 20,27" fill="#0891b2" opacity=".9"/>
+  <!-- 좌하 파셋 -->
+  <polygon points="12,13 18,13 20,27" fill="#06b6d4" opacity=".8"/>
+  <!-- 우하 파셋 -->
+  <polygon points="28,13 22,13 20,27" fill="#0e7490" opacity=".9"/>
+  <!-- 테두리 -->
+  <polygon points="20,7 12,13 20,27 28,13" fill="none" stroke="#0891b2" stroke-width=".6"/>
+  <line x1="12" y1="13" x2="28" y2="13" stroke="#0891b2" stroke-width=".5"/>
+</svg>`;
+
+/* healthexp: 기대수명/의료비 */
+THUMBS['ds_health'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 심장 십자가 배경 -->
+  <circle cx="20" cy="15" r="12" fill="#fce7f3" opacity=".6"/>
+  <!-- 의료 십자가 -->
+  <rect x="17" y="8" width="6" height="14" rx="1.5" fill="#ef4444"/>
+  <rect x="12" y="13" width="16" height="4" rx="1.5" fill="#ef4444"/>
+  <!-- 심전도 선 -->
+  <polyline points="4,22 8,22 10,18 12,26 14,22 16,22" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 인물 아이콘 (오른쪽) -->
+  <circle cx="33" cy="11" r="3" fill="#3b82f6" opacity=".7"/>
+  <path d="M29,22 Q30,16 33,16 Q36,16 37,22" fill="#3b82f6" opacity=".7"/>
+  <!-- 막대 그래프 (수명) -->
+  <rect x="5"  y="15" width="3" height="7" fill="#10b981" opacity=".7" rx=".5"/>
+  <rect x="5"  y="14" width="3" height="1" fill="#059669" rx=".5"/>
+</svg>`;
+
+/* planets: 외계행성/우주 */
+
+/* ══ D8: 다중 그래프 축 설정 전용 SVG 16종 ══ */
+
+/* set_xlabel: 다중 패널 중 하단 X축 레이블 강조 */
+THUMBS['d8_set_xlabel'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.4" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- 강조 패널 X축 레이블 -->
+  <text x="10.5" y="29" text-anchor="middle" font-size="4.5" fill="var(--svg-stroke)" font-weight="bold">X Label</text>
+  <line x1="3" y1="25" x2="18" y2="25" stroke="var(--svg-stroke)" stroke-width=".8"/>
+</svg>`;
+
+/* set_ylabel: 다중 패널 좌측 Y축 레이블 강조 */
+THUMBS['d8_set_ylabel'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="8"  y="2"  width="14" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.4" rx="1"/>
+  <rect x="24" y="2"  width="14" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="8"  y="15" width="14" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="24" y="15" width="14" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- Y축 레이블 (세로 텍스트) -->
+  <text x="5" y="10" text-anchor="middle" font-size="4.5" fill="var(--svg-stroke)" font-weight="bold" transform="rotate(-90,5,10)">Y</text>
+  <line x1="8" y1="3" x2="8" y2="12" stroke="var(--svg-stroke)" stroke-width=".8"/>
+</svg>`;
+
+/* set_zlabel: 3D 축 Z레이블 - 3D 박스 강조 */
+THUMBS['d8_set_zlabel'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 3D 큐브 -->
+  <polygon points="8,22 20,26 32,22 32,10 20,14 8,10" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <polygon points="8,10 20,14 32,10 20,6" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <polygon points="8,10 8,22 20,26 20,14" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <!-- Z축 (수직 강조) -->
+  <line x1="8" y1="10" x2="8" y2="22" stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="8" y1="10" x2="5" y2="7"  stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round" marker-end="url(#za)"/>
+  <text x="3" y="6" font-size="5" fill="var(--svg-stroke)" font-weight="bold">Z</text>
+  <defs><marker id="za" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4Z" fill="var(--svg-stroke)"/></marker></defs>
+</svg>`;
+
+/* set_title: 다중 패널 중 하나에 제목 강조 */
+THUMBS['d8_set_title'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.4" rx="1"/>
+  <rect x="2"  y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- 강조 패널 제목 -->
+  <text x="29.5" y="8" text-anchor="middle" font-size="4" fill="var(--svg-stroke)" font-weight="bold">Title</text>
+  <line x1="22" y1="9" x2="37" y2="9" stroke="var(--svg-stroke)" stroke-width=".7" stroke-dasharray="1.5,1"/>
+</svg>`;
+
+/* autoscale (d8): 다중 패널에서 자동 스케일 - 화살표가 패널 경계를 꽉 채움 */
+THUMBS['d8_autoscale'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- 강조 패널: 네 모서리 바깥 화살표 -->
+  <line x1="3"  y1="3"  x2="5"  y2="5"  stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="18" y1="3"  x2="16" y2="5"  stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="3"  y1="12" x2="5"  y2="10" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="18" y1="12" x2="16" y2="10" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- 내부 데이터선 -->
+  <polyline points="4,10 8,8 12,9 16,5" fill="none" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="10" y="15" text-anchor="middle" font-size="3.5" fill="var(--svg-stroke)">auto</text>
+</svg>`;
+
+/* grid (d8): 다중 패널 중 하나에 격자 강조 */
+THUMBS['d8_grid'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- 강조 패널 내부 격자 -->
+  <line x1="8"  y1="3"  x2="8"  y2="12" stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="1.5,1.5" opacity=".8"/>
+  <line x1="13" y1="3"  x2="13" y2="12" stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="1.5,1.5" opacity=".8"/>
+  <line x1="3"  y1="6"  x2="18" y2="6"  stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="1.5,1.5" opacity=".8"/>
+  <line x1="3"  y1="9"  x2="18" y2="9"  stroke="var(--svg-stroke)" stroke-width=".6" stroke-dasharray="1.5,1.5" opacity=".8"/>
+</svg>`;
+
+/* set_xlim (d8): 다중 패널 X축 범위 - 범위 브래킷 강조 */
+THUMBS['d8_set_xlim'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- X범위 선 (강조 패널) -->
+  <line x1="5"  y1="12" x2="5"  y2="8"  stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="16" y1="12" x2="16" y2="8"  stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="5"  y1="12" x2="16" y2="12" stroke="var(--svg-stroke)" stroke-width=".8" stroke-dasharray="2,1"/>
+  <text x="5"  y="7.5" text-anchor="middle" font-size="3.5" fill="var(--svg-stroke)">min</text>
+  <text x="16" y="7.5" text-anchor="middle" font-size="3.5" fill="var(--svg-stroke)">max</text>
+  <!-- 화살표 양방향 -->
+  <line x1="6" y1="11" x2="15" y2="11" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <polygon points="5.5,11 7.5,10 7.5,12" fill="var(--svg-stroke)"/>
+  <polygon points="15.5,11 13.5,10 13.5,12" fill="var(--svg-stroke)"/>
+</svg>`;
+
+/* set_ylim (d8): 다중 패널 Y축 범위 */
+THUMBS['d8_set_ylim'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- Y범위 선 (강조 패널) -->
+  <line x1="3" y1="4"  x2="8"  y2="4"  stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="3" y1="11" x2="8"  y2="11" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="3" y1="4"  x2="3"  y2="11" stroke="var(--svg-stroke)" stroke-width=".8" stroke-dasharray="2,1"/>
+  <text x="9"  y="5"   font-size="3.5" fill="var(--svg-stroke)">max</text>
+  <text x="9"  y="12"  font-size="3.5" fill="var(--svg-stroke)">min</text>
+  <!-- 화살표 양방향 (세로) -->
+  <line x1="6" y1="5.5" x2="6" y2="9.5" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <polygon points="6,4.5 5,6.5 7,6.5"   fill="var(--svg-stroke)"/>
+  <polygon points="6,10.5 5,8.5 7,8.5"  fill="var(--svg-stroke)"/>
+</svg>`;
+
+/* set_zlim (d8): 3D Z축 범위 */
+THUMBS['d8_set_zlim'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 3D 박스 -->
+  <polygon points="8,24 22,28 34,24 34,12 22,16 8,12" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <polygon points="8,12 22,16 34,12 22,8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <polygon points="8,12 8,24 22,28 22,16" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <!-- Z축 강조 (수직 범위) -->
+  <line x1="34" y1="12" x2="34" y2="24" stroke="var(--svg-stroke)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="31" y1="12" x2="37" y2="12" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="31" y1="24" x2="37" y2="24" stroke="var(--svg-stroke)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="36" y="11" font-size="4" fill="var(--svg-stroke)" font-weight="bold">Z</text>
+  <text x="36" y="25" font-size="3.5" fill="var(--svg-stroke)">0</text>
+</svg>`;
+
+/* set_xticks (d8): 다중 패널 X축 눈금 강조 */
+THUMBS['d8_set_xticks'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="13" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="1"/>
+  <rect x="21" y="2"  width="17" height="13" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="17" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="17" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- X축 눈금 (강조 패널 하단) -->
+  <line x1="3"  y1="14" x2="18" y2="14" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <line x1="6"  y1="14" x2="6"  y2="16" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="10" y1="14" x2="10" y2="16" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="14" y1="14" x2="14" y2="16" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="6"  y="16.5" text-anchor="middle" font-size="3" fill="var(--text-sub)">A</text>
+  <text x="10" y="16.5" text-anchor="middle" font-size="3" fill="var(--text-sub)">B</text>
+  <text x="14" y="16.5" text-anchor="middle" font-size="3" fill="var(--text-sub)">C</text>
+</svg>`;
+
+/* set_yticks (d8): 다중 패널 Y축 눈금 강조 */
+THUMBS['d8_set_yticks'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="7"  y="2"  width="12" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="7"  y="15" width="12" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- Y축 눈금 (강조 패널 좌측) -->
+  <line x1="7" y1="3"  x2="7"  y2="12" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <line x1="5" y1="5"  x2="7"  y2="5"  stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="5" y1="8"  x2="7"  y2="8"  stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="5" y1="11" x2="7"  y2="11" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="4" y="5.8"  text-anchor="end" font-size="3" fill="var(--text-sub)">30</text>
+  <text x="4" y="8.8"  text-anchor="end" font-size="3" fill="var(--text-sub)">20</text>
+  <text x="4" y="11.8" text-anchor="end" font-size="3" fill="var(--text-sub)">10</text>
+</svg>`;
+
+/* set_zticks (d8): 3D Z축 눈금 */
+THUMBS['d8_set_zticks'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 3D 박스 -->
+  <polygon points="10,24 22,28 34,24 34,12 22,16 10,12" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <polygon points="10,12 22,16 34,12 22,8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <polygon points="10,12 10,24 22,28 22,16" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <!-- Z축 눈금 표시 (좌측 수직) -->
+  <line x1="10" y1="12" x2="10" y2="24" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <line x1="8"  y1="14" x2="10" y2="14" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="8"  y1="18" x2="10" y2="18" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <line x1="8"  y1="22" x2="10" y2="22" stroke="var(--svg-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+  <text x="7" y="14.8" text-anchor="end" font-size="3.5" fill="var(--svg-stroke)">3</text>
+  <text x="7" y="18.8" text-anchor="end" font-size="3.5" fill="var(--svg-stroke)">2</text>
+  <text x="7" y="22.8" text-anchor="end" font-size="3.5" fill="var(--svg-stroke)">1</text>
+</svg>`;
+
+/* set_xscale (d8): X축 로그 스케일 - 다중 패널 컨텍스트 */
+THUMBS['d8_set_xscale'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- 강조 패널: 로그 곡선 -->
+  <path d="M3,11 Q6,10 9,8 Q13,6 18,3.5" fill="none" stroke="var(--svg-stroke)" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- X 아래 log 표기 -->
+  <text x="10" y="14.5" text-anchor="middle" font-size="3.5" fill="var(--svg-stroke)">log x</text>
+  <!-- 눈금 간격이 좁아지는 표현 -->
+  <line x1="5"  y1="12" x2="5"  y2="13" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="9"  y1="12" x2="9"  y2="13" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="12" y1="12" x2="12" y2="13" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="14" y1="12" x2="14" y2="13" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="16" y1="12" x2="16" y2="13" stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="17" y1="12" x2="17" y2="13" stroke="var(--svg-stroke)" stroke-width=".8"/>
+</svg>`;
+
+/* set_yscale (d8): Y축 로그 스케일 */
+THUMBS['d8_set_yscale'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <rect x="2"  y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-stroke)" stroke-width="1.2" rx="1"/>
+  <rect x="21" y="2"  width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="15" width="17" height="11" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- 강조 패널: 로그 곡선 (세로) -->
+  <path d="M18,11 Q16,10 14,9 Q10,7 3,3.5" fill="none" stroke="var(--svg-stroke)" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Y 좌측 log 표기 -->
+  <text x="10" y="14.5" text-anchor="middle" font-size="3.5" fill="var(--svg-stroke)">log y</text>
+  <!-- 눈금 간격이 좁아지는 표현 -->
+  <line x1="2" y1="5"  x2="3" y2="5"  stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="2" y1="7"  x2="3" y2="7"  stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="2" y1="8.5"x2="3" y2="8.5"stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="2" y1="9.5"x2="3" y2="9.5"stroke="var(--svg-stroke)" stroke-width=".8"/>
+  <line x1="2" y1="10.5"x2="3"y2="10.5"stroke="var(--svg-stroke)"stroke-width=".8"/>
+  <line x1="2" y1="11.5"x2="3"y2="11.5"stroke="var(--svg-stroke)"stroke-width=".8"/>
+</svg>`;
+
+/* set_zscale (d8): 3D Z축 스케일 */
+THUMBS['d8_set_zscale'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 3D 박스 -->
+  <polygon points="10,24 22,28 34,24 34,12 22,16 10,12" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <polygon points="10,12 22,16 34,12 22,8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <polygon points="10,12 10,24 22,28 22,16" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <!-- Z축 로그 눈금 -->
+  <line x1="10" y1="12" x2="10" y2="24" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+  <line x1="8" y1="13.5" x2="10" y2="13.5" stroke="var(--svg-stroke)" stroke-width="1"/>
+  <line x1="8" y1="16"   x2="10" y2="16"   stroke="var(--svg-stroke)" stroke-width="1"/>
+  <line x1="8" y1="20"   x2="10" y2="20"   stroke="var(--svg-stroke)" stroke-width="1"/>
+  <text x="7" y="14" text-anchor="end" font-size="3" fill="var(--svg-stroke)">³</text>
+  <text x="7" y="17" text-anchor="end" font-size="3" fill="var(--svg-stroke)">²</text>
+  <text x="7" y="21" text-anchor="end" font-size="3" fill="var(--svg-stroke)">¹</text>
+  <text x="9" y="28" font-size="3.5" fill="var(--svg-stroke)">log z</text>
+</svg>`;
+
+/* suptitle (d8): 다중 그래프 전체 공통 제목 */
+THUMBS['d8_suptitle'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 전체 공통 제목 강조 -->
+  <text x="20" y="6" text-anchor="middle" font-size="5" fill="var(--svg-stroke)" font-weight="bold">Super Title</text>
+  <line x1="2" y1="7.5" x2="38" y2="7.5" stroke="var(--svg-stroke)" stroke-width="1" stroke-dasharray="2,1.5"/>
+  <!-- 4개 서브플롯 -->
+  <rect x="2"  y="9"  width="17" height="9" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="9"  width="17" height="9" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="2"  y="20" width="17" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <rect x="21" y="20" width="17" height="8" fill="var(--svg-fill)" stroke="var(--svg-axis)" stroke-width=".7" rx="1"/>
+  <!-- 각 패널에 미니 그래프 -->
+  <polyline points="4,16 7,13 10,15 14,11 18,12" fill="none" stroke="var(--svg-stroke)" stroke-width=".8" stroke-linecap="round"/>
+  <polyline points="23,17 26,12 29,15 33,10 37,13" fill="none" stroke="var(--svg-bar2)" stroke-width=".8" stroke-linecap="round"/>
+</svg>`;
+
+THUMBS['ds_planets'] = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="30" fill="var(--svg-bg)"/>
+  <!-- 우주 배경 -->
+  <rect width="40" height="30" fill="#0f172a" rx="3" opacity=".7"/>
+  <!-- 별들 -->
+  <circle cx="5"  cy="4"  r=".7" fill="white" opacity=".9"/>
+  <circle cx="12" cy="8"  r=".5" fill="white" opacity=".7"/>
+  <circle cx="22" cy="3"  r=".8" fill="white" opacity=".9"/>
+  <circle cx="30" cy="7"  r=".5" fill="white" opacity=".7"/>
+  <circle cx="37" cy="4"  r=".7" fill="white" opacity=".8"/>
+  <circle cx="35" cy="14" r=".5" fill="white" opacity=".6"/>
+  <circle cx="3"  cy="18" r=".6" fill="white" opacity=".7"/>
+  <circle cx="8"  cy="25" r=".5" fill="white" opacity=".5"/>
+  <circle cx="38" cy="22" r=".6" fill="white" opacity=".6"/>
+  <!-- 토성형 행성 (고리) -->
+  <ellipse cx="20" cy="17" rx="18" ry="4" fill="none" stroke="#94a3b8" stroke-width=".8" opacity=".5"/>
+  <!-- 행성 본체 -->
+  <circle cx="20" cy="17" r="8" fill="#7c3aed"/>
+  <!-- 행성 표면 무늬 -->
+  <path d="M13,15 Q17,13 27,15" fill="none" stroke="#a78bfa" stroke-width=".8" opacity=".6"/>
+  <path d="M13,18 Q17,20 27,18" fill="none" stroke="#a78bfa" stroke-width=".8" opacity=".6"/>
+  <!-- 고리 (행성 앞쪽) -->
+  <path d="M4,17 Q12,21 20,17" fill="none" stroke="#94a3b8" stroke-width="1" opacity=".6"/>
+  <!-- 위성 -->
+  <circle cx="34" cy="9" r="2.5" fill="#60a5fa"/>
+  <!-- 혜성 -->
+  <circle cx="7" cy="11" r="1.5" fill="#fbbf24"/>
+  <path d="M7,11 Q12,9 17,10" fill="none" stroke="#fbbf24" stroke-width=".8" opacity=".4"/>
+</svg>`;
+
+/* ── D8 axis aliases: reuse D3 thumbs ── */
+THUMBS['set_ylabel'] = THUMBS['ylabel'];
+THUMBS['set_zlabel'] = THUMBS['ylabel'];
+THUMBS['set_ylim']   = THUMBS['ylim'];
+THUMBS['set_zlim']   = THUMBS['ylim'];
+THUMBS['set_yticks'] = THUMBS['yticks'];
+THUMBS['set_zticks'] = THUMBS['yticks'];
+THUMBS['set_xscale'] = THUMBS['xscale'];
+THUMBS['set_yscale'] = THUMBS['yscale'];
+THUMBS['set_zscale'] = THUMBS['yscale'];
+
+
+function getThumb(fn) {
+  return THUMBS[fn] || THUMBS['default_thumb'];
+}
+
+/* ════════════════════════════════════════
+   DATA
+════════════════════════════════════════ */
+const GROUPS = [
+  { id:'D1', emoji:'🖼️', kr:'단일 그래프 생성', en:'Single Plot Setup (plt)', gc:'gc-d1', mod:'plt', fns:[
+    {desc:'단일 다중그래프 지정', fn:'subplot',       args:'1, 2, 1'},
+    {desc:'자동 여백 조정',       fn:'tight_layout',  args:''},
+  ]},
+  { id:'D2', emoji:'📊', kr:'그래프 종류 (plt)', en:'Chart Types — plt module', gc:'gc-d2', mod:'plt', fns:[
+    {desc:'산점도',           fn:'scatter',      args:"X, y, label='Label', c='b', marker='o', s=20"},
+    {desc:'선 그래프',        fn:'plot',         args:"X, y, label='label', c='b', linestyle='solid', marker='.', markersize=10"},
+    {desc:'막대 그래프',      fn:'bar',          args:"X, y, label='Label', color='b', width=0.8"},
+    {desc:'수평 막대 그래프', fn:'barh',         args:"X, y, label='Label', color='b', height=0.8"},
+    {desc:'막대 레이블',      fn:'bar_label',    args:'container, labels=None'},
+    {desc:'히스토그램',       fn:'hist',         args:"X, bins=10, alpha=0.5, stacked=False, orientation='vertical', cumulative=False"},
+    {desc:'2D 히스토그램',    fn:'hist2d',       args:'X, y, bins=30'},
+    {desc:'파이 차트',        fn:'pie',          args:"X, labels=None, autopct='%.1f%%', explode=None, shadow=False"},
+    {desc:'영역 쌓아 표시',   fn:'stackplot',    args:"X, y, labels=['label1','label2','label3']"},
+    {desc:'박스 그래프',      fn:'boxplot',      args:'X, notch=False, whis=1.5'},
+    {desc:'바이올린 플롯',    fn:'violinplot',   args:"X, labels=['label1','label2','label3']"},
+    {desc:'등고선 그래프',    fn:'contour',      args:'X, y, levels=10'},
+    {desc:'상호상관 그래프',  fn:'xcorr',        args:'X, y, maxlags=10'},
+    {desc:'3D 평면 그래프',   fn:'plot_surface', args:"X, y, cmap='viridis'"},
+  ]},
+  { id:'D3', emoji:'🏷️', kr:'축 · 레이블 · 타이틀', en:'Axis / Labels / Title (plt)', gc:'gc-d3', mod:'plt', fns:[
+    {desc:'X축 레이블',       fn:'xlabel',    args:"'x_labelname', fontproperties=fontprop"},
+    {desc:'Y축 레이블',       fn:'ylabel',    args:"'y_labelname', fontproperties=fontprop"},
+    {desc:'그래프 생성',      fn:'figure',    args:'figsize=(7, 7)'},
+    {desc:'그래프 제목',      fn:'title',     args:"'titlename', fontproperties=fontprop"},
+    {desc:'자동 스케일',      fn:'autoscale', args:''},
+    {desc:'격자 표시',        fn:'grid',      args:"axis='both'"},
+    {desc:'X축 범위 설정',    fn:'xlim',      args:'min(x_data), max(x_data)'},
+    {desc:'Y축 범위 설정',    fn:'ylim',      args:'min(y_data), max(y_data)'},
+    {desc:'X축 눈금 설정',    fn:'xticks',    args:'range(len(x_data)), labels=x_data, fontproperties=fontprop'},
+    {desc:'Y축 눈금 설정',    fn:'yticks',    args:'y_data, fontproperties=fontprop'},
+    {desc:'X축 스케일 설정',  fn:'xscale',    args:"value='linear'"},
+    {desc:'Y축 스케일 설정',  fn:'yscale',    args:"value='linear'"},
+    {desc:'수평선 추가',      fn:'axhline',   args:"y=0, color='r', linestyle='--', linewidth=1"},
+    {desc:'수직선 추가',      fn:'axvline',   args:"x=0, color='r', linestyle='--', linewidth=1"},
+  ]},
+  { id:'D4', emoji:'💾', kr:'출력 · 저장 · 이미지', en:'Show / Save / Image (plt)', gc:'gc-d4', mod:'plt', fns:[
+    {desc:'그래프 출력',       fn:'show',     args:''},
+    {desc:'이미지 배열로 읽기',fn:'imread',   args:"'filename.png'"},
+    {desc:'이미지 표시',       fn:'imshow',   args:'img'},
+    {desc:'행렬 형태 표시',    fn:'matshow',  args:'matrix'},
+    {desc:'그래프 저장',       fn:'savefig',  args:"'filename.png', dpi=150, bbox_inches='tight'"},
+    {desc:'컬러바 추가',       fn:'colorbar', args:'mappable'},
+    {desc:'그래프 닫기',       fn:'close',    args:''},
+  ]},
+  { id:'D5', emoji:'✍️', kr:'범례 · 텍스트 · 주석', en:'Legend / Text / Annotation (plt)', gc:'gc-d5', mod:'plt', fns:[
+    {desc:'범례 표시',    fn:'legend',   args:"loc='best', fontsize=10, prop=fontprop"},
+    {desc:'주석 추가',    fn:'annotate', args:"'text', xy=(5,5), xytext=(2,2), arrowprops=dict(facecolor='black', arrowstyle='->')"},
+    {desc:'텍스트 추가',  fn:'text',     args:"0.5, 0.5, 'text', alpha=0.3, fontsize=30, rotation=45"},
+    {desc:'그림 텍스트',  fn:'figtext',  args:"0.5, 0.5, 'text', alpha=0.3, fontsize=30, rotation=45"},
+    {desc:'화살표 추가',  fn:'arrow',    args:'3, 3, 2, 2'},
+    {desc:'테이블 추가',  fn:'table',    args:"cellText='cellValue', rowLabels='rowLabel', colLabels='columnLabel'"},
+  ]},
+  { id:'D6', emoji:'🗂️', kr:'다중 그래프 생성 (plt)', en:'Multiple Subplots — Figure/Axes', gc:'gc-d6', mod:'plt', fns:[
+    {desc:'객체 다중 그래프 생성', fn:'subplots', args:'nrows=2, ncols=2'},
+    {desc:'3차원 그래프 생성',     fn:'subplots', args:"1, 1, subplot_kw={'projection': '3d'}"},
+  ]},
+  { id:'D7', emoji:'📐', kr:'다중 그래프 종류 (axs)', en:'Chart Types — axs object', gc:'gc-d7', mod:'axs', fns:[
+    {desc:'산점도',           fn:'scatter',      args:"X.iloc[:,0], X.iloc[:,1], label='Label', c='b', marker='o', s=20"},
+    {desc:'선 그래프',        fn:'plot',         args:"X.iloc[:,0], X.iloc[:,1], label='label', c='b', linestyle='solid'"},
+    {desc:'막대 그래프',      fn:'bar',          args:"X.iloc[:,0], X.iloc[:,1], label='Label', color='b', width=0.8"},
+    {desc:'수평 막대 그래프', fn:'barh',         args:"X.iloc[:,0], X.iloc[:,1], label='Label', color='b', height=0.8"},
+    {desc:'막대 레이블',      fn:'bar_label',    args:'container, labels=None'},
+    {desc:'히스토그램',       fn:'hist',         args:"X.iloc[:,0], bins=10, alpha=0.5, stacked=False"},
+    {desc:'2D 히스토그램',    fn:'hist2d',       args:'X.iloc[:,0], X.iloc[:,1], bins=30'},
+    {desc:'파이 차트',        fn:'pie',          args:"X.iloc[:,0], labels=None, autopct='%.1f%%'"},
+    {desc:'영역 쌓아 표시',   fn:'stackplot',    args:"X.iloc[:,0], X.iloc[:,1], labels=['label1','label2']"},
+    {desc:'박스 그래프',      fn:'boxplot',      args:'X.iloc[:,0], notch=False, whis=1.5'},
+    {desc:'바이올린 플롯',    fn:'violinplot',   args:"X.iloc[:,0], labels=['label1','label2']"},
+    {desc:'등고선 그래프',    fn:'contour',      args:'X.iloc[:,0], X.iloc[:,1], levels=10'},
+    {desc:'상호상관 그래프',  fn:'xcorr',        args:'X.iloc[:,0], X.iloc[:,1], maxlags=10'},
+    {desc:'3D 평면 그래프',   fn:'plot_surface', args:"X.iloc[:,0], X.iloc[:,1], cmap='viridis'"},
+  ]},
+  { id:'D8', emoji:'📏', kr:'다중 그래프 축 설정 (axs)', en:'Axes Config — axs[0] object', gc:'gc-d8', mod:'axs[0]', fns:[
+    {desc:'다중 X축 레이블',   fn:'set_xlabel', args:"'x_labelname', fontproperties=fontprop", thumb:'d8_set_xlabel'},
+    {desc:'다중 Y축 레이블',   fn:'set_ylabel', args:"'y_labelname', fontproperties=fontprop", thumb:'d8_set_ylabel'},
+    {desc:'다중 Z축 레이블',   fn:'set_zlabel', args:"'z_labelname', fontproperties=fontprop", thumb:'d8_set_zlabel'},
+    {desc:'다중 제목',         fn:'set_title',  args:"'titleName', fontproperties=fontprop",   thumb:'d8_set_title'},
+    {desc:'자동 스케일',       fn:'autoscale',  args:'',                                        thumb:'d8_autoscale'},
+    {desc:'격자 표시',         fn:'grid',       args:"axis='both'",                             thumb:'d8_grid'},
+    {desc:'다중 X축 범위',     fn:'set_xlim',   args:'min(x_data), max(x_data)',                thumb:'d8_set_xlim'},
+    {desc:'다중 Y축 범위',     fn:'set_ylim',   args:'min(y_data), max(y_data)',                thumb:'d8_set_ylim'},
+    {desc:'다중 Z축 범위',     fn:'set_zlim',   args:'min(z_data), max(z_data)',                thumb:'d8_set_zlim'},
+    {desc:'다중 X축 눈금',     fn:'set_xticks', args:'range(len(x_data)), labels=x_data',       thumb:'d8_set_xticks'},
+    {desc:'다중 Y축 눈금',     fn:'set_yticks', args:'range(len(y_data)), labels=y_data',       thumb:'d8_set_yticks'},
+    {desc:'다중 Z축 눈금',     fn:'set_zticks', args:'range(len(z_data)), labels=z_data',       thumb:'d8_set_zticks'},
+    {desc:'다중 X축 스케일',   fn:'set_xscale', args:"value='linear'",                          thumb:'d8_set_xscale'},
+    {desc:'다중 Y축 스케일',   fn:'set_yscale', args:"value='linear'",                          thumb:'d8_set_yscale'},
+    {desc:'다중 Z축 스케일',   fn:'set_zscale', args:"value='linear'",                          thumb:'d8_set_zscale'},
+    {desc:'다중 공통 제목',    fn:'suptitle',   args:"'title', fontsize=14",                    thumb:'d8_suptitle'},
+  ]},
+  { id:'D9', emoji:'🎨', kr:'Seaborn — 스타일 & 팔레트', en:'Seaborn Style & Palette (sns)', gc:'gc-d9', mod:'sns', fns:[
+    {desc:'그래프 스타일 설정', fn:'set_style',    args:"'whitegrid'"},
+    {desc:'컨텍스트 설정',      fn:'set_context',  args:"'notebook'"},
+    {desc:'색상 팔레트 설정',   fn:'set_palette',  args:"'deep'"},
+    {desc:'색상 팔레트 보기',   fn:'color_palette',args:"'husl', n_colors=8"},
+    {desc:'그림 크기 설정',     fn:'set',          args:'rc={"figure.figsize": (8, 6)}'},
+  ]},
+  { id:'Da', emoji:'📦', kr:'Seaborn — 샘플 데이터셋', en:'Seaborn Built-in Datasets (sns)', gc:'gc-da', mod:'sns', fns:[
+    {desc:'붓꽃 분류 (iris)',         fn:'load_dataset', args:"'iris'",        thumb:'ds_iris'},
+    {desc:'자동차 연비 (mpg)',         fn:'load_dataset', args:"'mpg'",         thumb:'ds_mpg'},
+    {desc:'펭귄 종류 (penguins)',      fn:'load_dataset', args:"'penguins'",    thumb:'ds_penguins'},
+    {desc:'팁 정보 (tips)',            fn:'load_dataset', args:"'tips'",        thumb:'ds_tips'},
+    {desc:'타이타닉 생존 (titanic)',   fn:'load_dataset', args:"'titanic'",     thumb:'ds_titanic'},
+    {desc:'택시 요금 (taxis)',         fn:'load_dataset', args:"'taxis'",       thumb:'ds_taxis'},
+    {desc:'책임운전자 (car_crashes)',  fn:'load_dataset', args:"'car_crashes'", thumb:'ds_car'},
+    {desc:'다이아몬드 (diamonds)',     fn:'load_dataset', args:"'diamonds'",    thumb:'ds_diamonds'},
+    {desc:'기대수명 (healthexp)',      fn:'load_dataset', args:"'healthexp'",   thumb:'ds_health'},
+    {desc:'외계행성 (planets)',        fn:'load_dataset', args:"'planets'",     thumb:'ds_planets'},
+  ]},
+  { id:'Db', emoji:'📈', kr:'Seaborn — 그래프 종류', en:'Seaborn Chart Types (sns)', gc:'gc-db', mod:'sns', fns:[
+    {desc:'산점도',           fn:'scatterplot', args:"data=df, x='x col', y='y col', hue=None, sizes=None, markers=True"},
+    {desc:'산점도와 분포',    fn:'jointplot',   args:"data=df, x='x col', y='y col', hue=None, kind='scatter'"},
+    {desc:'선 그래프',        fn:'lineplot',    args:"data=df, x='x col', y='y col', errorbar=None, hue=None, sort=True"},
+    {desc:'히스토그램',       fn:'histplot',    args:"data=df, x='x col', hue=None, bins='auto', stat='count'"},
+    {desc:'박스 그래프',      fn:'boxplot',     args:"data=df, x='x col', y='y col', hue=None, orient=None, whis=1.5"},
+    {desc:'막대 그래프',      fn:'barplot',     args:"data=df, x='x col', y='y col', hue=None, estimator='mean'"},
+    {desc:'빈도 막대 그래프', fn:'countplot',   args:"data=df, x='x col', order=None, hue=None, orient=None"},
+    {desc:'산점도와 회귀선',  fn:'lmplot',      args:"data=df, x='x col', y='y col', order=1, hue=None, markers='o'"},
+    {desc:'회귀선 플롯',      fn:'regplot',     args:"data=df, x='x col', y='y col', marker='o', logistic=False"},
+    {desc:'히트맵',           fn:'heatmap',     args:"data=df, annot=True, cmap='RdBu', fmt='.1f', linewidth=0.5, square=True"},
+    {desc:'상관관계 행렬',    fn:'pairplot',    args:"data=df, hue=None, palette='RdBu', corner=True, kind='scatter'"},
+    {desc:'바이올린 플롯',    fn:'violinplot',  args:"data=df, x='x col', y='y col', hue=None, split=False, inner='box'"},
+    {desc:'KDE 밀도 그래프',  fn:'kdeplot',     args:"data=df, x='x col', hue=None, fill=False, bw_adjust=1"},
+    {desc:'분포 그래프',      fn:'displot',     args:"data=df, x='x col', hue=None, kind='hist', rug=False"},
+  ]},
+];
+
+/* thumb key mapping (desc → THUMBS key) */
+const THUMB_MAP = {
+  scatter:true, plot:true, bar:true, barh:true, hist:true, hist2d:true,
+  pie:true, stackplot:true, boxplot:true, violinplot:true, contour:true,
+  xcorr:true, plot_surface:true, subplot:true, tight_layout:true, figure:true,
+  xlabel:true, ylabel:true, title:true, autoscale:true, grid:true,
+  xlim:true, ylim:true, xticks:true, yticks:true, xscale:true, yscale:true,
+  axhline:true, axvline:true, show:true, imread:true, imshow:true,
+  matshow:true, savefig:true, colorbar:true, close:true, legend:true,
+  annotate:true, text:true, figtext:true, arrow:true, table:true,
+  subplots:true, set_xlabel:true, set_title:true, set_xlim:true, suptitle:true,
+  load_dataset:true, set_style:true, color_palette:true,
+  set_context:true, set:true,
+  scatterplot:true, jointplot:true, lineplot:true, histplot:true,
+  barplot:true, countplot:true, lmplot:true, regplot:true,
+  heatmap:true, pairplot:true, kdeplot:true, displot:true, bar_label:true,
+};
+
+const NAV_COLORS = {
+  'gc-d1':'#38bdf8','gc-d2':'#34d399','gc-d3':'#a78bfa','gc-d4':'#f87171',
+  'gc-d5':'#fbbf24','gc-d6':'#f472b6','gc-d7':'#60a5fa','gc-d8':'#4ade80',
+  'gc-d9':'#c084fc','gc-da':'#fb923c','gc-db':'#2dd4bf',
+};
+
+/* ── helpers ── */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function plainCode(g,fn){if(fn.attr)return`${g.mod}.${fn.fn}`;return fn.args?`${g.mod}.${fn.fn}(${fn.args})`:`${g.mod}.${fn.fn}()`;}
+function coloredCode(g,fn){
+  const mod=esc(g.mod),fnName=esc(fn.fn);
+  if(fn.attr)return`<span class="c-mod">${mod}</span><span class="c-dot">.</span><span class="c-fn">${fnName}</span>`;
+  const a=fn.args?`<span class="c-arg">${esc(fn.args)}</span>`:'';
+  return`<span class="c-mod">${mod}</span><span class="c-dot">.</span><span class="c-fn">${fnName}</span><span class="c-par">(</span>${a}<span class="c-par">)</span>`;
+}
+function thumbHTML(fn,cls,thumb){
+  const key=thumb||(fn in THUMB_MAP?fn:'default_thumb');
+  return`<span class="${cls}">${THUMBS[key]||THUMBS['default_thumb']}</span>`;
+}
+function copyText(text,btn){
+  navigator.clipboard.writeText(text).catch(()=>{});
+  const o=btn.textContent;btn.textContent='✓ 복사됨';
+  setTimeout(()=>btn.textContent=o,1400);
+}
+
+let VIEW='card',QUERY='';
+
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('btnLight').classList.toggle('on',t==='light');
+  document.getElementById('btnDark').classList.toggle('on',t==='dark');
+}
+function setView(v){
+  VIEW=v;
+  document.getElementById('btnCard').classList.toggle('on',v==='card');
+  document.getElementById('btnTable').classList.toggle('on',v==='table');
+  renderContent();applySearch();
+}
+function applySearch(){
+  const q=QUERY;let vis=0;
+  document.querySelectorAll('[data-sec]').forEach(sec=>{
+    const gid=(sec.dataset.sec||'').toLowerCase();
+    const gkr=(sec.dataset.kr||'').toLowerCase();
+    const rows=sec.querySelectorAll('[data-row]');
+    let any=false;
+    rows.forEach(row=>{
+      const m=!q||gid.includes(q)||gkr.includes(q)||(row.dataset.desc||'').toLowerCase().includes(q)||(row.dataset.fn||'').toLowerCase().includes(q)||(row.dataset.code||'').toLowerCase().includes(q);
+      row.style.display=m?'':'none';if(m){any=true;vis++;}
+    });
+    if(gid.includes(q)||gkr.includes(q)){rows.forEach(r=>r.style.display='');any=true;}
+    sec.style.display=(any||!q)?'':'none';
+  });
+  if(!q)vis=GROUPS.reduce((s,g)=>s+g.fns.length,0);
+  document.getElementById('cntVis').textContent=vis;
+}
+function renderContent(){
+  const main=document.getElementById('mainContent');
+  if(!main)return;main.innerHTML='';
+  VIEW==='card'?renderCards(main):renderTables(main);
+}
+
+function renderCards(main){
+  const grid=document.createElement('div');grid.className='card-grid';
+  GROUPS.forEach(g=>{
+    const card=document.createElement('div');
+    card.className=`group-card ${g.gc}`;card.id=`sec-${g.id}`;
+    card.dataset.sec=g.id;card.dataset.kr=g.kr;
+    card.innerHTML=`
+      <div class="card-head">
+        <span class="card-emoji">${g.emoji}</span>
+        <span class="card-id-badge">${g.id}</span>
+        <div><div class="card-tkr">${g.kr}</div><div class="card-ten">${g.en}</div></div>
+        <span class="card-cnt">${g.fns.length}개</span>
+      </div>
+      <div class="card-body" id="body-${g.id}"></div>`;
+    grid.appendChild(card);
+    const body=card.querySelector(`#body-${g.id}`);
+    g.fns.forEach((fn,idx)=>{
+      const code=plainCode(g,fn);
+      const row=document.createElement('div');
+      row.className='fn-row';row.dataset.row='';
+      row.dataset.desc=fn.desc;row.dataset.fn=fn.fn;row.dataset.code=code;
+      row.innerHTML=`
+        <span class="fn-num">${idx+1}</span>
+        ${thumbHTML(fn.fn,'fn-thumb',fn.thumb)}
+        <span class="fn-desc">${fn.desc}</span>
+        <span class="fn-code-wrap">${coloredCode(g,fn)}</span>
+        <button class="copy-btn">복사</button>`;
+      row.querySelector('.copy-btn').addEventListener('click',function(){copyText(code,this);});
+      body.appendChild(row);
+    });
+  });
+  main.appendChild(grid);
+}
+
+function renderTables(main){
+  GROUPS.forEach(g=>{
+    const sec=document.createElement('div');
+    sec.className=`tbl-section ${g.gc}`;sec.id=`sec-${g.id}`;
+    sec.dataset.sec=g.id;sec.dataset.kr=g.kr;
+    sec.innerHTML=`
+      <div class="sec-head">
+        <span class="sec-emoji">${g.emoji}</span>
+        <span class="sec-id-badge">${g.id}</span>
+        <div><div class="sec-tkr">${g.kr}</div><div class="sec-ten">${g.en}</div></div>
+        <span class="sec-cnt">${g.fns.length}개 함수</span>
+      </div>
+      <table class="fn-table">
+        <thead><tr>
+          <th style="width:32px">#</th>
+          <th style="width:54px">미리보기</th>
+          <th style="width:140px">기능 설명</th>
+          <th>전체 코드 (모듈 · 함수명 · 인자)</th>
+          <th style="width:68px"></th>
+        </tr></thead>
+        <tbody id="tbody-${g.id}"></tbody>
+      </table>`;
+    main.appendChild(sec);
+    const tbody=sec.querySelector(`#tbody-${g.id}`);
+    g.fns.forEach((fn,idx)=>{
+      const code=plainCode(g,fn);
+      const tr=document.createElement('tr');
+      tr.dataset.row='';tr.dataset.desc=fn.desc;tr.dataset.fn=fn.fn;tr.dataset.code=code;
+      tr.innerHTML=`
+        <td class="td-num">${idx+1}</td>
+        <td class="td-thumb">${thumbHTML(fn.fn,'td-thumb-wrap',fn.thumb)}</td>
+        <td class="td-desc">${fn.desc}</td>
+        <td><code class="td-code">${coloredCode(g,fn)}</code></td>
+        <td><button class="td-copy">복사</button></td>`;
+      tr.querySelector('.td-copy').addEventListener('click',function(){copyText(code,this);});
+      tbody.appendChild(tr);
+    });
+  });
+}
+
+function scrollToGroup(id){
+  const el=document.getElementById(`sec-${id}`);if(!el)return;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});
+}
+function buildNav(){
+  const nav=document.getElementById('navBar');if(!nav)return;
+  GROUPS.forEach(g=>{
+    const btn=document.createElement('button');btn.className='nav-tab';btn.type='button';
+    btn.innerHTML=`<span class="ndot" style="background:${NAV_COLORS[g.gc]||'#888'}"></span>${g.emoji} ${g.id}`;
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('on'));
+      btn.classList.add('on');scrollToGroup(g.id);
+    });
+    nav.appendChild(btn);
+  });
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  buildNav();
+  const total=GROUPS.reduce((s,g)=>s+g.fns.length,0);
+  document.getElementById('cntAll').textContent=total;
+  document.getElementById('cntVis').textContent=total;
+  renderContent();
+  document.getElementById('searchInput').addEventListener('input',function(){
+    QUERY=this.value.trim().toLowerCase();applySearch();
+  });
+});
+</script>
+</body>
+</html>

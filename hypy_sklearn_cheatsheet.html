@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyPy Scikit-learn 치트 시트</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{
+  --bg:#f2f5f9;--bg2:#fff;--bg3:#eaeff5;--border:#d0d7e3;
+  --text:#1a202c;--text-sub:#4a5568;--text-muted:#8896a8;
+  --shadow:0 2px 10px rgba(0,0,0,.07);--shadow-hover:0 6px 24px rgba(0,0,0,.12);
+  --accent:#0068d6;--accent-bg:rgba(0,104,214,.08);
+  --code-bg:#e8f0ff;--code-text:#004ab8;--args-text:#b45309;--mod-color:#15803d;
+  --nav-bg:#fff;--hdr-bg:#fff;--row-hover:#edf3ff;--tb-head:#f2f5f9;
+  --toggle-bg:#e2e8f0;--toggle-txt:#4a5568;
+  --svg-bg:#f8faff;--svg-axis:#cbd5e1;
+  --s1:#3b82f6;--s2:#10b981;--s3:#f59e0b;--s4:#ef4444;--s5:#8b5cf6;--s6:#0d9488;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--border:#30363d;
+  --text:#e6edf3;--text-sub:#adbac7;--text-muted:#8b949e;
+  --shadow:0 2px 10px rgba(0,0,0,.4);--shadow-hover:0 6px 24px rgba(0,0,0,.5);
+  --accent:#58a6ff;--accent-bg:rgba(88,166,255,.1);
+  --code-bg:rgba(88,166,255,.1);--code-text:#79c0ff;--args-text:#ffa657;--mod-color:#7ee787;
+  --nav-bg:#161b22;--hdr-bg:#0d1117;--row-hover:rgba(88,166,255,.06);--tb-head:#1c2330;
+  --toggle-bg:#21262d;--toggle-txt:#8b949e;
+  --svg-bg:#1c2330;--svg-axis:#374151;
+  --s1:#60a5fa;--s2:#34d399;--s3:#fbbf24;--s4:#f87171;--s5:#a78bfa;--s6:#2dd4bf;
+}
+
+/* ── 대분류 탭 색상 ── */
+:root {
+  --ca:#0ea5e9; --ca-bg:#e0f2fe; --ca-dark:#0369a1;
+  --cb:#10b981; --cb-bg:#d1fae5; --cb-dark:#065f46;
+  --cc:#8b5cf6; --cc-bg:#ede9fe; --cc-dark:#5b21b6;
+  --cd:#f59e0b; --cd-bg:#fef3c7; --cd-dark:#92400e;
+}
+
+/* ── 서브그룹 색상 (그룹ID → css var) ── */
+[data-theme="light"] .gEa1{--gc:#0284c7;--gcbg:#e0f2fe;--gcbr:#7dd3fc;}
+[data-theme="light"] .gEa2{--gc:#0369a1;--gcbg:#dbeafe;--gcbr:#93c5fd;}
+[data-theme="light"] .gEa3{--gc:#7c3aed;--gcbg:#ede9fe;--gcbr:#c4b5fd;}
+[data-theme="light"] .gEa4{--gc:#059669;--gcbg:#d1fae5;--gcbr:#6ee7b7;}
+[data-theme="light"] .gEa6{--gc:#db2777;--gcbg:#fce7f3;--gcbr:#f9a8d4;}
+[data-theme="light"] .gEa7{--gc:#d97706;--gcbg:#fef3c7;--gcbr:#fcd34d;}
+[data-theme="light"] .gEb1{--gc:#059669;--gcbg:#d1fae5;--gcbr:#6ee7b7;}
+[data-theme="light"] .gEb2{--gc:#0284c7;--gcbg:#e0f2fe;--gcbr:#7dd3fc;}
+[data-theme="light"] .gEb3{--gc:#7c3aed;--gcbg:#ede9fe;--gcbr:#c4b5fd;}
+[data-theme="light"] .gEb4{--gc:#dc2626;--gcbg:#fee2e2;--gcbr:#fca5a5;}
+[data-theme="light"] .gEb5{--gc:#0d9488;--gcbg:#ccfbf1;--gcbr:#5eead4;}
+[data-theme="light"] .gEb6{--gc:#ea580c;--gcbg:#ffedd5;--gcbr:#fdba74;}
+[data-theme="light"] .gEb7{--gc:#9333ea;--gcbg:#f3e8ff;--gcbr:#d8b4fe;}
+[data-theme="light"] .gEc1{--gc:#7c3aed;--gcbg:#ede9fe;--gcbr:#c4b5fd;}
+[data-theme="light"] .gEc2{--gc:#dc2626;--gcbg:#fee2e2;--gcbr:#fca5a5;}
+[data-theme="light"] .gEc3{--gc:#0d9488;--gcbg:#ccfbf1;--gcbr:#5eead4;}
+[data-theme="light"] .gEc4{--gc:#db2777;--gcbg:#fce7f3;--gcbr:#f9a8d4;}
+[data-theme="light"] .gEd1{--gc:#d97706;--gcbg:#fef3c7;--gcbr:#fcd34d;}
+[data-theme="light"] .gEd2{--gc:#059669;--gcbg:#d1fae5;--gcbr:#6ee7b7;}
+[data-theme="light"] .gEd3{--gc:#0284c7;--gcbg:#e0f2fe;--gcbr:#7dd3fc;}
+[data-theme="dark"] .gEa1{--gc:#38bdf8;--gcbg:#0c2336;--gcbr:rgba(56,189,248,.3);}
+[data-theme="dark"] .gEa2{--gc:#818cf8;--gcbg:#0a1030;--gcbr:rgba(129,140,248,.3);}
+[data-theme="dark"] .gEa3{--gc:#a78bfa;--gcbg:#1a1030;--gcbr:rgba(167,139,250,.3);}
+[data-theme="dark"] .gEa4{--gc:#34d399;--gcbg:#082218;--gcbr:rgba(52,211,153,.3);}
+[data-theme="dark"] .gEa6{--gc:#f472b6;--gcbg:#280d1c;--gcbr:rgba(244,114,182,.3);}
+[data-theme="dark"] .gEa7{--gc:#fbbf24;--gcbg:#241c06;--gcbr:rgba(251,191,36,.3);}
+[data-theme="dark"] .gEb1{--gc:#34d399;--gcbg:#082218;--gcbr:rgba(52,211,153,.3);}
+[data-theme="dark"] .gEb2{--gc:#38bdf8;--gcbg:#0c2336;--gcbr:rgba(56,189,248,.3);}
+[data-theme="dark"] .gEb3{--gc:#a78bfa;--gcbg:#1a1030;--gcbr:rgba(167,139,250,.3);}
+[data-theme="dark"] .gEb4{--gc:#f87171;--gcbg:#2a1010;--gcbr:rgba(248,113,113,.3);}
+[data-theme="dark"] .gEb5{--gc:#2dd4bf;--gcbg:#061e1c;--gcbr:rgba(45,212,191,.3);}
+[data-theme="dark"] .gEb6{--gc:#fb923c;--gcbg:#261206;--gcbr:rgba(251,146,60,.3);}
+[data-theme="dark"] .gEb7{--gc:#c084fc;--gcbg:#1a0e2e;--gcbr:rgba(192,132,252,.3);}
+[data-theme="dark"] .gEc1{--gc:#a78bfa;--gcbg:#1a1030;--gcbr:rgba(167,139,250,.3);}
+[data-theme="dark"] .gEc2{--gc:#f87171;--gcbg:#2a1010;--gcbr:rgba(248,113,113,.3);}
+[data-theme="dark"] .gEc3{--gc:#2dd4bf;--gcbg:#061e1c;--gcbr:rgba(45,212,191,.3);}
+[data-theme="dark"] .gEc4{--gc:#f472b6;--gcbg:#280d1c;--gcbr:rgba(244,114,182,.3);}
+[data-theme="dark"] .gEd1{--gc:#fbbf24;--gcbg:#241c06;--gcbr:rgba(251,191,36,.3);}
+[data-theme="dark"] .gEd2{--gc:#34d399;--gcbg:#082218;--gcbr:rgba(52,211,153,.3);}
+[data-theme="dark"] .gEd3{--gc:#38bdf8;--gcbg:#0c2336;--gcbr:rgba(56,189,248,.3);}
+
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.55;transition:background .25s,color .25s;}
+
+/* ── 헤더 ── */
+.top-header{background:var(--hdr-bg);border-bottom:1px solid var(--border);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:400;box-shadow:var(--shadow);}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-badge{width:36px;height:36px;background:linear-gradient(135deg,#0068d6,#004aad);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:11px;color:#fff;line-height:1.1;text-align:center;flex-shrink:0;}
+.logo-name{font-size:17px;font-weight:900;color:var(--accent);letter-spacing:-.5px;}
+.logo-sub{font-size:10px;color:var(--text-muted);font-weight:300;}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.theme-switch{display:flex;background:var(--toggle-bg);border-radius:22px;padding:3px;gap:2px;border:1px solid var(--border);}
+.t-btn{border:none;background:none;cursor:pointer;padding:5px 14px;border-radius:18px;font-size:12px;font-weight:600;color:var(--toggle-txt);transition:all .2s;font-family:'Noto Sans KR',sans-serif;}
+.t-btn.on{background:var(--accent);color:#fff;}
+
+/* ── 대분류 탭 바 ── */
+.main-tab-bar{position:sticky;top:58px;z-index:300;background:var(--hdr-bg);border-bottom:2px solid var(--border);display:flex;padding:0 28px;gap:0;box-shadow:0 1px 6px rgba(0,0,0,.05);}
+.main-tab{padding:12px 22px;font-size:13px;font-weight:700;cursor:pointer;border:none;border-bottom:3px solid transparent;background:none;color:var(--text-muted);transition:all .18s;font-family:'Noto Sans KR',sans-serif;display:flex;align-items:center;gap:7px;white-space:nowrap;margin-bottom:-2px;}
+.main-tab:hover{color:var(--text);background:var(--row-hover);}
+.main-tab.on-a{color:var(--ca);border-bottom-color:var(--ca);background:rgba(14,165,233,.06);}
+.main-tab.on-b{color:var(--cb);border-bottom-color:var(--cb);background:rgba(16,185,129,.06);}
+.main-tab.on-c{color:var(--cc);border-bottom-color:var(--cc);background:rgba(139,92,246,.06);}
+.main-tab.on-d{color:var(--cd);border-bottom-color:var(--cd);background:rgba(245,158,11,.06);}
+.tab-badge{width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;}
+.tab-badge.a{background:var(--ca);}
+.tab-badge.b{background:var(--cb);}
+.tab-badge.c{background:var(--cc);}
+.tab-badge.d{background:var(--cd);}
+.tab-badge.all{background:#6b7280;font-size:9px;width:32px;}
+.main-tab.on-all{color:#6b7280;border-bottom-color:#6b7280;background:rgba(107,114,128,.07);}
+
+/* ── 툴바 ── */
+.toolbar{display:flex;align-items:center;gap:12px;padding:11px 28px;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:108px;z-index:200;}
+.view-toggle{display:flex;background:var(--toggle-bg);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+.view-btn{padding:6px 16px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--toggle-txt);transition:all .2s;font-family:'Noto Sans KR',sans-serif;}
+.view-btn.on{background:var(--accent);color:#fff;}
+.view-btn:not(.on):hover{background:var(--row-hover);color:var(--text);}
+.search-box{flex:1;max-width:460px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 14px 7px 38px;color:var(--text);font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='%238896a8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;}
+.search-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+.search-box::placeholder{color:var(--text-muted);}
+.stats-badge{margin-left:auto;display:flex;gap:16px;align-items:center;}
+.stat-chip{background:var(--accent-bg);border:1px solid var(--accent);color:var(--accent);padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;}
+
+/* ── 페이지 패널 ── */
+.tab-panel{display:block;padding:0 28px 8px;}
+
+/* ── 서브그룹 헤더 ── */
+.sub-section{margin-bottom:24px;scroll-margin-top:170px;}
+.tab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:18px;margin-bottom:24px;}
+.sub-head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px 10px 0 0;border-left:4px solid var(--gc);background:var(--gcbg);border-bottom:1px solid var(--gcbr);}
+.sub-id{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:800;color:var(--gc);background:var(--bg2);border:2px solid var(--gc);padding:1px 8px;border-radius:6px;flex-shrink:0;}
+.sub-kr{font-size:13px;font-weight:700;color:var(--text);}
+.sub-mod{font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text-muted);background:var(--bg2);border:1px solid var(--gcbr);padding:1px 7px;border-radius:5px;margin-left:4px;}
+.tab-label-badge{font-size:9px;font-weight:800;padding:1px 7px;border-radius:5px;color:#fff;font-family:'JetBrains Mono',monospace;flex-shrink:0;}
+.sub-cnt{margin-left:auto;font-size:10px;font-weight:700;color:var(--gc);background:var(--bg2);border:1px solid var(--gcbr);padding:1px 8px;border-radius:10px;flex-shrink:0;}
+
+/* ── 카드뷰 ── */
+.fn-table-wrap{background:var(--bg2);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;overflow:hidden;}
+.sub-section:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);transition:transform .2s,box-shadow .2s;}
+.fn-row{display:flex;align-items:center;gap:8px;padding:5px 14px;border-bottom:1px solid var(--border);transition:background .12s;min-height:43px;}
+.fn-row:last-child{border-bottom:none;}
+.fn-row:hover{background:var(--row-hover);}
+.fn-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--gc);background:var(--gcbg);border:1px solid var(--gcbr);min-width:20px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fn-thumb{width:44px;height:34px;flex-shrink:0;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--svg-bg);display:flex;align-items:center;justify-content:center;}
+.fn-thumb svg{width:40px;height:30px;}
+.fn-desc{font-size:11.5px;color:var(--text-sub);font-weight:500;min-width:105px;flex-shrink:0;}
+.fn-code-wrap{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--code-bg);border-radius:5px;padding:4px 8px;display:flex;flex-direction:column;justify-content:center;flex:1;overflow:hidden;min-width:0;gap:1px;}
+.fn-code-mod{font-size:9.5px;color:var(--mod-color);font-weight:500;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;font-family:'JetBrains Mono',monospace;}
+.fn-code-fn{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;display:flex;align-items:baseline;}
+.fn-code-single{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:baseline;}
+.c-mod{color:var(--mod-color);font-weight:700;}
+.c-dot{color:var(--text-muted);}
+.c-fn{color:var(--code-text);font-weight:600;}
+.c-par{color:var(--text-muted);}
+.c-arg{color:var(--args-text);}
+.copy-btn{opacity:0;border:1px solid var(--border);background:var(--bg3);color:var(--text-muted);padding:2px 7px;border-radius:5px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .15s;flex-shrink:0;white-space:nowrap;}
+.fn-row:hover .copy-btn{opacity:1;}
+.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* ── 테이블뷰 ── */
+.tbl-wrap{background:var(--bg2);border:1px solid var(--border);border-top:none;border-radius:0 0 10px 10px;overflow:hidden;}
+.fn-tbl{width:100%;border-collapse:collapse;}
+.fn-tbl thead th{background:var(--tb-head);padding:7px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.fn-tbl tbody tr{border-bottom:1px solid var(--border);transition:background .12s;}
+.fn-tbl tbody tr:last-child{border-bottom:none;}
+.fn-tbl tbody tr:hover{background:var(--row-hover);}
+.fn-tbl td{padding:6px 12px;vertical-align:middle;}
+.td-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--gc);text-align:center;width:32px;}
+.td-thumb{width:52px;}
+.td-thumb-wrap{width:46px;height:36px;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--svg-bg);display:flex;align-items:center;justify-content:center;}
+.td-thumb-wrap svg{width:42px;height:32px;}
+.td-desc{font-size:12px;font-weight:500;color:var(--text-sub);min-width:110px;}
+.td-code{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--code-bg);padding:4px 10px;border-radius:6px;display:flex;flex-direction:column;gap:1px;}
+.td-copy{opacity:0;border:1px solid var(--border);background:var(--bg3);color:var(--text-muted);padding:2px 8px;border-radius:5px;font-size:10px;cursor:pointer;transition:all .15s;white-space:nowrap;}
+tr:hover .td-copy{opacity:1;}
+.td-copy:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+@media(max-width:768px){.top-header,.main-tab-bar,.toolbar,.tab-panel{padding-left:14px;padding-right:14px;}.stats-badge{display:none;}.main-tab{padding:12px 12px;font-size:12px;}}
+</style>
+</head>
+<body>
+<header class="top-header">
+  <div class="logo-wrap">
+    <div class="logo-badge">Hy<br>Py</div>
+    <div><div class="logo-name">HyPy</div><div class="logo-sub">CodeBridge AI</div></div>
+  </div>
+  <div class="hdr-right">
+    <div class="theme-switch">
+      <button class="t-btn on" id="btnLight" onclick="setTheme('light')">☀️ White</button>
+      <button class="t-btn"   id="btnDark"  onclick="setTheme('dark')">🌙 Black</button>
+    </div>
+  </div>
+</header>
+
+<!-- 대분류 탭 -->
+<div class="main-tab-bar">
+  <button class="main-tab on-all" id="tab-all" onclick="switchTab('all')"><span class="tab-badge all">전체</span>전체 보기</button>
+  <button class="main-tab" id="tab-a" onclick="switchTab('a')">
+    <span class="tab-badge a">a</span>데이터 · 전처리
+  </button>
+  <button class="main-tab" id="tab-b" onclick="switchTab('b')">
+    <span class="tab-badge b">b</span>지도학습 · 회귀
+  </button>
+  <button class="main-tab" id="tab-c" onclick="switchTab('c')">
+    <span class="tab-badge c">c</span>지도학습 · 분류
+  </button>
+  <button class="main-tab" id="tab-d" onclick="switchTab('d')">
+    <span class="tab-badge d">d</span>비지도학습 · 군집/이상치
+  </button>
+</div>
+
+<!-- 툴바 -->
+<div class="toolbar">
+  <div class="view-toggle">
+    <button class="view-btn on" id="btnCard"  onclick="setView('card')">⊞ 카드뷰</button>
+    <button class="view-btn"   id="btnTable" onclick="setView('table')">☰ 테이블뷰</button>
+  </div>
+  <input class="search-box" id="searchInput" type="text" placeholder="🔍  기능·함수명 검색 (예: KMeans, r2_score, StandardScaler)">
+  <div class="stats-badge">
+    <span class="stat-chip" id="statChip">전체 100개 함수</span>
+  </div>
+</div>
+
+<div id="allContent" style="padding:20px 28px 60px"></div>
+
+<script>
+/* ════════════════════════════════════════
+   SVG 헬퍼 (백틱 중첩 없이 문자열 연결만)
+════════════════════════════════════════ */
+function sw(b){ return '<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="30" fill="var(--svg-bg)"/>'+b+'</svg>'; }
+function R(x,y,w,h,c,op,rx){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx===undefined?1:rx)+'" fill="'+c+'" opacity="'+(op===undefined?1:op)+'"/>'; }
+function TX(x,y,t,c,sz,a,b){ return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" font-size="'+(sz||4)+'" fill="'+c+'"'+(b?' font-weight="bold"':'')+'>'+t+'</text>'; }
+function CIR(cx,cy,r,c,op){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+c+'" opacity="'+(op===undefined?1:op)+'"/>'; }
+function LN(x1,y1,x2,y2,c,w,da){ return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||'var(--svg-axis)')+'" stroke-width="'+(w||1)+'"'+(da?' stroke-dasharray="'+da+'"':'')+' stroke-linecap="round"/>'; }
+function PF(d,c,op){ return '<path d="'+d+'" fill="'+c+'" opacity="'+(op===undefined?1:op)+'"/>'; }
+function PL(d,c,w){ return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(w||1.5)+'" stroke-linecap="round"/>'; }
+
+/* ── 분포 곡선 공통 ── */
+var NORM_PATH = 'M4,26 Q8,26 12,18 Q16,10 20,7 Q24,10 28,18 Q32,26 36,26';
+function normCurve(col,op){ return PF(NORM_PATH,col,op||.15)+PL(NORM_PATH,col,1.8); }
+
+/* ════════════════════════════════════════
+   SVG 썸네일
+════════════════════════════════════════ */
+var T = {};
+
+/* ── Ea1: 데이터셋 ── */
+T['load_diabetes'] = sw(
+  R(3,4,34,18,'var(--s1)',.12,2) +
+  R(3,4,34,5,'var(--s1)',.55,2) + TX(20,8,'당뇨병 Diabetes','white',3.5) +
+  TX(4,16,'442 samples','var(--s1)',3.5,'left') + TX(4,20,'10 features','var(--s1)',3.5,'left') +
+  TX(4,24,'target: 혈당수치','var(--text-muted)',3,'left') +
+  CIR(33,16,4,'var(--s3)',.5) + TX(33,16.8,'reg','white',2.8)
+);
+T['load_iris'] = sw(
+  R(3,4,34,18,'var(--s2)',.12,2) +
+  R(3,4,34,5,'var(--s2)',.55,2) + TX(20,8,'붓꽃 Iris','white',3.5) +
+  TX(4,16,'150 samples','var(--s2)',3.5,'left') + TX(4,20,'4 features','var(--s2)',3.5,'left') +
+  TX(4,24,'3 classes','var(--text-muted)',3,'left') +
+  CIR(33,16,4,'var(--s5)',.5) + TX(33,16.8,'cls','white',2.8)
+);
+T['load_wine'] = sw(
+  R(3,4,34,18,'var(--s5)',.12,2) +
+  R(3,4,34,5,'var(--s5)',.55,2) + TX(20,8,'와인 Wine','white',3.5) +
+  TX(4,16,'178 samples','var(--s5)',3.5,'left') + TX(4,20,'13 features','var(--s5)',3.5,'left') +
+  TX(4,24,'3 classes','var(--text-muted)',3,'left') +
+  CIR(33,16,4,'var(--s5)',.5) + TX(33,16.8,'cls','white',2.8)
+);
+T['load_breast_cancer'] = sw(
+  R(3,4,34,18,'var(--s4)',.12,2) +
+  R(3,4,34,5,'var(--s4)',.55,2) + TX(20,8,'유방암 Cancer','white',3.5) +
+  TX(4,16,'569 samples','var(--s4)',3.5,'left') + TX(4,20,'30 features','var(--s4)',3.5,'left') +
+  TX(4,24,'2 classes','var(--text-muted)',3,'left') +
+  CIR(33,16,4,'var(--s5)',.5) + TX(33,16.8,'cls','white',2.8)
+);
+T['load_digits'] = sw(
+  R(3,4,34,18,'var(--s3)',.12,2) +
+  R(3,4,34,5,'var(--s3)',.55,2) + TX(20,8,'숫자 Digits','white',3.5) +
+  [0,1,2,3].map(function(r){ return [0,1,2,3].map(function(c){
+    return R(5+c*5,10+r*3,4.5,2.8,'var(--s3)',.2+Math.abs(r-c)*.2,0);
+  }).join('');}).join('') +
+  TX(30,16,'1797','var(--s3)',3.5) + TX(30,20,'samples','var(--text-muted)',3) +
+  CIR(33,24,3,'var(--s5)',.5) + TX(33,24.5,'10','white',2.8)
+);
+T['make_regression'] = sw(
+  LN(4,26,36,26,'var(--svg-axis)',1) + LN(4,26,4,4,'var(--svg-axis)',1) +
+  [5,9,13,17,21,25,29,33].map(function(x,i){return CIR(x,26-i*2.8-Math.sin(i)*1.5,1.8,'var(--s1)',.8);}).join('') +
+  LN(4,25,35,7,'var(--s4)',1.5) +
+  TX(20,5,'make_regression','var(--s1)',3.5) + TX(20,28,'회귀용 합성 데이터','var(--text-muted)',3.5)
+);
+T['make_classification'] = sw(
+  LN(4,26,36,26,'var(--svg-axis)',1) + LN(4,26,4,4,'var(--svg-axis)',1) +
+  [5,9,13,17].map(function(x,i){return CIR(x,10+i*2,2,'var(--s1)',.8);}).join('') +
+  [22,26,30,34].map(function(x,i){return CIR(x,22-i*2,2,'var(--s2)',.8);}).join('') +
+  TX(20,5,'make_classification','var(--s5)',3.5) + TX(20,28,'분류용 합성 데이터','var(--text-muted)',3.5)
+);
+T['make_blobs'] = sw(
+  LN(4,26,36,26,'var(--svg-axis)',1) + LN(4,26,4,4,'var(--svg-axis)',1) +
+  [7,9,6,8,10].map(function(x,i){return CIR(x,8+i*1.5,1.8,'var(--s1)',.75);}).join('') +
+  [20,22,19,21,23].map(function(x,i){return CIR(x,20+i,1.8,'var(--s2)',.75);}).join('') +
+  [29,31,28,30].map(function(x,i){return CIR(x,12+i*1.5,1.8,'var(--s3)',.75);}).join('') +
+  TX(20,5,'make_blobs (3 clusters)','var(--s6)',3.5) + TX(20,28,'군집화용 합성 데이터','var(--text-muted)',3.5)
+);
+T['make_moons'] = sw(
+  LN(4,26,36,26,'var(--svg-axis)',1) + LN(4,26,4,4,'var(--svg-axis)',1) +
+  PL('M6,20 Q10,12 14,10 Q18,9 22,12 Q26,15 28,14','var(--s1)',1.8) +
+  PL('M14,22 Q18,20 22,22 Q26,24 30,20 Q34,16 36,18','var(--s2)',1.8) +
+  TX(20,5,'make_moons','var(--s4)',3.5) + TX(20,28,'초승달 모양 데이터','var(--text-muted)',3.5)
+);
+T['make_circles'] = sw(
+  LN(4,26,36,26,'var(--svg-axis)',1) + LN(4,26,4,4,'var(--svg-axis)',1) +
+  '<circle cx="20" cy="15" r="10" fill="none" stroke="var(--s1)" stroke-width="1.5"/>'+
+  '<circle cx="20" cy="15" r="5" fill="none" stroke="var(--s2)" stroke-width="1.5"/>'+
+  TX(20,28,'원형 분포 데이터','var(--text-muted)',3.5)
+);
+T['make_multilabel_classification'] = sw(
+  R(3,4,34,22,'var(--s5)',.1,2) +
+  [0,1,2,3,4].map(function(i){return R(3,4+i*4.5,34,4,'var(--s5)',i%2?.12:.08,0)+TX(20,7.3+i*4.5,'label '+i,['var(--s5)','var(--s1)','var(--s2)','var(--s3)','var(--s4)'][i],3.5);}).join('') +
+  TX(20,27,'다중레이블 분류 데이터','var(--text-muted)',3.5)
+);
+
+/* ── Ea2: 데이터 분할 ── */
+T['train_test_split'] = sw(
+  R(2,5,36,8,'var(--s1)',.25,1) +
+  R(2,5,28,8,'var(--s2)',.7,1) + TX(16,10,'Train  80%','white',3.5) +
+  R(30,5,8,8,'var(--s4)',.8,1) + TX(34,10,'Test','white',3.2) +
+  TX(20,18,'X_train, X_test','var(--s2)',3.5) +
+  TX(20,22,'y_train, y_test','var(--s4)',3.5) +
+  TX(20,27,'test_size=0.2','var(--text-muted)',3.5)
+);
+
+/* ── Ea3: 전처리 ── */
+T['StandardScaler'] = sw(
+  LN(4,25,36,25,'var(--svg-axis)',1) +
+  normCurve('var(--s4)',.12) + normCurve('var(--s2)',.12) +
+  PL('M4,25 Q8,25 11,18 Q14,12 17,9 Q20,7 23,9 Q26,12 29,18 Q32,25 36,25','var(--s2)',2) +
+  LN(20,4,20,25,'var(--s2)',1,'2,1') +
+  TX(4,5,'before','var(--s4)',3.5,'left') + TX(30,5,'μ=0  σ=1','var(--s2)',3.5) +
+  TX(20,28,'표준화 (Z-score)','var(--text-muted)',3.5)
+);
+T['MinMaxScaler'] = sw(
+  LN(4,25,36,25,'var(--svg-axis)',1) + LN(4,25,4,5,'var(--svg-axis)',1) +
+  R(4,5,32,20,'var(--s1)',.06,1) +
+  LN(4,5,36,5,'var(--s1)',1,'3,2') + LN(4,25,36,25,'var(--s1)',1,'3,2') +
+  [5,10,15,20,25,30,35].map(function(x,i){var y=25-(i/6)*20; return CIR(x,y,2,'var(--s1)',.8);}).join('') +
+  TX(37,5,'1','var(--s1)',3.5,'left') + TX(37,25,'0','var(--s1)',3.5,'left') +
+  TX(20,28,'최솟값·최댓값 정규화','var(--text-muted)',3.5)
+);
+T['RobustScaler'] = sw(
+  LN(4,25,36,25,'var(--svg-axis)',1) +
+  [5,8,11,14,17,20,23,26,29,36].map(function(x,i){var y=[20,15,10,8,7,8,10,15,20,4][i]; return CIR(x,y,i===9?3.5:1.8,i===9?'var(--s4)':'var(--s1)',i===9?.9:.7);}).join('') +
+  CIR(36,4,3.5,'var(--s4)',.9) +
+  TX(33,2.5,'이상치','var(--s4)',3) +
+  TX(20,28,'사분위수 기반 (이상치 강인)','var(--text-muted)',3.2)
+);
+T['LabelEncoder'] = sw(
+  [['cat','var(--s3)'],['dog','var(--s1)'],['bird','var(--s2)'],['cat','var(--s3)']].map(function(pair,i){
+    return R(2,3+i*6,14,5,pair[1],.5)+TX(9,7+i*6,pair[0],'white',4)+TX(19,7+i*6,'→','var(--text-muted)',5)+R(23,3+i*6,7,5,pair[1],.7)+TX(26.5,7+i*6,[1,2,0,1][i],'white',4.5,'middle',true);
+  }).join('') +
+  TX(20,28,'cat→1 dog→2 bird→0','var(--text-muted)',3.5)
+);
+T['OneHotEncoder'] = sw(
+  [['A'],['B'],['C']].map(function(pair,i){
+    return R(2,3+i*8,6,7,['var(--s1)','var(--s2)','var(--s3)'][i],.6)+TX(5,8+i*8,pair[0],'white',5,'middle',true)+
+    TX(11,8+i*8,'→','var(--text-muted)',5)+
+    [0,1,2].map(function(j){return R(15+j*8,3+i*8,7,7,j===i?['var(--s1)','var(--s2)','var(--s3)'][j]:'var(--svg-axis)',j===i?.8:.2)+TX(18.5+j*8,8+i*8,j===i?'1':'0','white',3.5,'middle',j===i);}).join('');
+  }).join('') +
+  TX(20,28,'범주형 → 원핫 인코딩','var(--text-muted)',3.5)
+);
+T['PolynomialFeatures'] = sw(
+  TX(7,8,'x','var(--s1)',8,'middle',true) +
+  TX(20,8,'→','var(--text-muted)',7) +
+  TX(33,6,'1','var(--s2)',4,'middle',true)+TX(33,10,'x','var(--s2)',4,'middle',true)+TX(33,14,'x²','var(--s3)',4,'middle',true)+TX(33,18,'x³','var(--s4)',4,'middle',true) +
+  TX(20,24,'degree=2','var(--text-muted)',3.5) + TX(20,28,'다항식 특성 생성','var(--text-muted)',3.5)
+);
+T['SimpleImputer'] = sw(
+  [1,'NaN',3,'NaN',5].map(function(v,i){
+    return R(2+i*7.5,5,7,8,v==='NaN'?'var(--s4)':'var(--s1)',v==='NaN'?.3:.6)+
+    (v==='NaN'?TX(5.5+i*7.5,10,'NaN','var(--s4)',3):TX(5.5+i*7.5,10,''+v,'white',4.5,'middle',true));
+  }).join('') +
+  TX(20,17,'→ fill mean=3','var(--s2)',3.5) +
+  [1,3,3,3,5].map(function(v,i){return R(2+i*7.5,19,7,8,'var(--s2)',.6)+TX(5.5+i*7.5,24,''+v,'white',4.5,'middle',true);}).join('')
+);
+T['KFold'] = sw(
+  [0,1,2,3,4].map(function(fold){
+    return [0,1,2,3,4].map(function(i){
+      return R(3+i*7.5,3+fold*5,7,4.5,fold===i?'var(--s4)':'var(--s1)',fold===i?.85:.25,0.5);
+    }).join('');
+  }).join('') +
+  TX(20,28,'KFold n_splits=5','var(--text-muted)',3.5) +
+  TX(38,5,'🔴','var(--s4)',3.5,'left') + TX(38,9,'val','var(--text-muted)',3,'left')
+);
+T['StratifiedKFold'] = sw(
+  [0,1,2,3,4].map(function(fold){
+    return [0,1,2,3,4].map(function(i){
+      var col = i<3?'var(--s1)':'var(--s2)';
+      return R(3+i*7.5,3+fold*5,7,4.5,fold===i?'var(--s4)':col,fold===i?.85:.3,0.5);
+    }).join('');
+  }).join('') +
+  TX(20,28,'StratifiedKFold (계층화)','var(--text-muted)',3.5)
+);
+T['Binarizer'] = sw(
+  LN(4,15,36,15,'var(--svg-axis)',1) +
+  [3,7,12,18,22,28,33].map(function(x,i){var v=[0.2,0.6,0.9,0.4,0.8,0.3,0.7][i]; return CIR(x,15-v*10,2,'var(--s3)',.8);}).join('') +
+  LN(4,10,36,10,'var(--s4)',1.2,'3,2') + TX(37.5,10,'θ','var(--s4)',3.5,'left') +
+  [3,7,12,18,22,28,33].map(function(x,i){var v=[0.2,0.6,0.9,0.4,0.8,0.3,0.7][i]; return CIR(x,25-(v>0.5?1:0)*8,2,v>0.5?'var(--s2)':'var(--s4)',.85);}).join('') +
+  TX(20,28,'threshold 기준 0/1 변환','var(--text-muted)',3.5)
+);
+
+/* ── Ea4: 공통 메서드 ── */
+T['fit_predict'] = sw(
+  R(3,4,15,10,'var(--s1)',.5,1.5)+TX(10.5,10,'X','white',4.5,'middle',true)+
+  TX(20,10,'fit→','var(--s2)',3.5)+TX(20,14,'predict','var(--s2)',3.5)+
+  R(25,4,12,10,'var(--s4)',.6,1.5)+TX(31,10,'ŷ','white',5,'middle',true)+
+  TX(20,22,'fit(X).predict(X)','var(--text-muted)',3.5)+
+  TX(20,27,'학습 후 예측','var(--s2)',4,'middle',true)
+);
+T['predict'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,10,15,20,25,30,35].map(function(x,i){return CIR(x,24-[3,6,5,9,7,11,8][i]*1.8,2,'var(--s1)',.8);}).join('')+
+  LN(4,22,35,6,'var(--s4)',1.8)+
+  CIR(35,6,3,'var(--s4)',.9)+TX(35,3,'ŷ','var(--s4)',3.5,'middle',true)+
+  TX(20,28,'predict(X) 예측','var(--text-muted)',3.5)
+);
+T['fit_transform'] = sw(
+  R(3,4,14,10,'var(--s3)',.5,1.5)+TX(10,10,'X','white',4.5,'middle',true)+
+  TX(20,10,'fit→','var(--s6)',3.5)+TX(20,14,'transform','var(--s6)',3.5)+
+  R(24,4,14,10,'var(--s6)',.6,1.5)+TX(31,10,"X'","white",4.5,'middle',true)+
+  TX(20,22,'학습 후 변환','var(--s6)',4,'middle',true)+
+  TX(20,27,'fit(X).transform(X)','var(--text-muted)',3.5)
+);
+T['fit'] = sw(
+  R(3,5,34,10,'var(--s1)',.2,2)+TX(20,11,'X, y','var(--text-sub)',4)+
+  TX(20,19,'model.fit(X, y)','var(--s2)',4,'middle',true)+
+  R(3,22,34,7,'var(--s2)',.5,2)+TX(20,27,'학습 완료 ✓','white',4)
+);
+T['transform'] = sw(
+  R(3,4,14,10,'var(--s3)',.4,1.5)+TX(10,10,'X','white',4.5,'middle',true)+
+  TX(20,10,'→','var(--s6)',7)+
+  R(24,4,14,10,'var(--s6)',.6,1.5)+TX(31,10,"X'","white",4.5,'middle',true)+
+  TX(20,20,'transform(X)','var(--s6)',4,'middle',true)+
+  TX(20,26,'기존 파라미터로 변환','var(--text-muted)',3.5)
+);
+T['inverse_transform'] = sw(
+  R(3,4,14,10,'var(--s6)',.6,1.5)+TX(10,10,"X'","white",4.5,'middle',true)+
+  TX(20,10,'→','var(--s3)',7)+
+  R(24,4,14,10,'var(--s3)',.5,1.5)+TX(31,10,'X','white',4.5,'middle',true)+
+  TX(20,20,'inverse_transform','var(--s3)',3.5,'middle',true)+
+  TX(20,26,'원래 스케일로 역변환','var(--text-muted)',3.5)
+);
+
+/* ── Ea6: 유사도/거리 ── */
+T['cosine_similarity'] = sw(
+  LN(20,26,20,5,'var(--svg-axis)',1)+LN(4,26,36,26,'var(--svg-axis)',1)+
+  LN(20,26,34,10,'var(--s1)',2)+LN(20,26,10,8,'var(--s2)',2)+
+  PL('M28,20 Q25,18 24,15','var(--s4)',1)+
+  TX(35,9,'A','var(--s1)',4)+TX(9,7,'B','var(--s2)',4)+TX(29,17,'θ','var(--s4)',4)+
+  TX(20,28,'cosine_similarity','var(--text-muted)',3.5)
+);
+T['cosine_distances'] = sw(
+  LN(20,26,20,5,'var(--svg-axis)',1)+LN(4,26,36,26,'var(--svg-axis)',1)+
+  LN(20,26,34,10,'var(--s1)',2)+LN(20,26,10,8,'var(--s2)',2)+
+  TX(35,9,'A','var(--s1)',4)+TX(9,7,'B','var(--s2)',4)+TX(20,28,'cosine_distances','var(--text-muted)',3.5)+
+  TX(20,5,'1 - similarity','var(--s4)',3.5)
+);
+T['euclidean_distances'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  CIR(10,18,3,'var(--s1)',.8)+CIR(30,8,3,'var(--s2)',.8)+
+  LN(10,18,30,8,'var(--s4)',1.5,'3,2')+
+  TX(20,15,'d = √(Δx²+Δy²)','var(--s4)',3.5)+
+  TX(10,22,'A','var(--s1)',3.5)+TX(30,6,'B','var(--s2)',3.5)+
+  TX(20,28,'유클리디언 거리','var(--text-muted)',3.5)
+);
+T['manhattan_distances'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  CIR(10,20,3,'var(--s1)',.8)+CIR(30,8,3,'var(--s2)',.8)+
+  LN(10,20,30,20,'var(--s4)',1.5)+LN(30,20,30,8,'var(--s4)',1.5)+
+  TX(20,23,'|Δx|','var(--s4)',3.5)+TX(31,14,'|Δy|','var(--s4)',3.5,'left')+
+  TX(20,28,'맨해튼 거리 (격자)','var(--text-muted)',3.5)
+);
+
+/* ── Ea7: 이상치/차원축소 ── */
+T['IsolationForest'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [6,8,10,14,16,18,20,22,24].map(function(x,i){return CIR(x,[18,14,16,12,15,13,17,14,16][i],2,'var(--s1)',.7);}).join('')+
+  CIR(34,6,3.5,'var(--s4)',.9)+TX(34,4,'이상','var(--s4)',3)+
+  CIR(6,5,3,'var(--s4)',.9)+
+  TX(20,28,'IsolationForest 이상치탐지','var(--text-muted)',3.2)
+);
+T['LocalOutlierFactor'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [8,10,12,14,16,18,20].map(function(x,i){return CIR(x,18-i*0.5,2,'var(--s1)',.7);}).join('')+
+  CIR(33,6,3.5,'var(--s4)',.9)+TX(33,4,'LOF','var(--s4)',3)+
+  '<circle cx="15" cy="16" r="6" fill="none" stroke="var(--s5)" stroke-width=".8" stroke-dasharray="2,1"/>'+
+  TX(20,28,'LocalOutlierFactor','var(--text-muted)',3.5)
+);
+T['PCA'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,9,13,17,21,25,29,33].map(function(x,i){var y=[18,14,16,12,14,10,13,8][i]; return CIR(x,y,2,'var(--s5)',.5);}).join('')+
+  LN(5,19,34,7,'var(--s1)',2)+TX(34,5,'PC1','var(--s1)',3.5)+
+  LN(5,9,20,22,'var(--s3)',1.5,'2,1')+TX(22,23,'PC2','var(--s3)',3)+
+  TX(20,28,'PCA 주성분 분석','var(--text-muted)',3.5)
+);
+
+/* ── Eb1: 회귀 모델 ── */
+T['LinearRegression'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,9,13,18,22,27,32].map(function(x,i){return CIR(x,24-[2,3.5,5,7,8,10,12][i]*1.5,1.8,'var(--s1)',.8);}).join('')+
+  LN(4,24,35,6,'var(--s2)',2)+TX(20,5,'y = wx + b','var(--s2)',4,'middle',true)+
+  TX(20,28,'선형 회귀','var(--text-muted)',3.5)
+);
+T['Ridge'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,9,14,18,23,28,33].map(function(x,i){return CIR(x,24-[2,3,5,7,8,10,11][i]*1.5,1.8,'var(--s1)',.8);}).join('')+
+  LN(4,24,35,7,'var(--s5)',2)+
+  TX(20,5,'Ridge (L2 정규화)','var(--s5)',3.5)+TX(20,28,'릿지 회귀 α=1.0','var(--text-muted)',3.5)
+);
+T['SGDRegressor'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  PL('M5,22 Q9,20 11,18 Q13,14 15,12 Q17,10 19,9 Q23,9 27,9.5 Q31,9.8 35,10','var(--s3)',2)+
+  TX(20,5,'SGD 수렴 곡선','var(--s3)',3.5)+TX(20,28,'확률적 경사하강 회귀','var(--text-muted)',3.5)
+);
+T['KNeighborsRegressor'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [6,10,14,20,26,30].map(function(x,i){return CIR(x,[18,14,12,10,14,16][i],2,'var(--s1)',.6);}).join('')+
+  CIR(20,15,3,'var(--s4)',.9)+
+  '<circle cx="20" cy="15" r="8" fill="none" stroke="var(--s4)" stroke-width="1" stroke-dasharray="2,1"/>'+
+  TX(20,28,'KNN 회귀 k=3','var(--text-muted)',3.5)
+);
+T['SVR'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,9,14,18,22,27,33].map(function(x,i){return CIR(x,24-[2,3,5,7,6,9,11][i]*1.5,1.8,'var(--s1)',.8);}).join('')+
+  LN(4,22,35,8,'var(--s4)',1.8)+LN(4,19,35,5,'var(--s4)',1,'3,2')+LN(4,25,35,11,'var(--s4)',1,'3,2')+
+  TX(20,5,'SVR ε-tube','var(--s4)',3.5)+TX(20,28,'서포트벡터 회귀','var(--text-muted)',3.5)
+);
+T['DecisionTreeRegressor'] = sw(
+  CIR(20,5,3,'var(--s2)',.8)+LN(20,8,10,13,'var(--svg-axis)',1)+LN(20,8,30,13,'var(--svg-axis)',1)+
+  CIR(10,14,3,'var(--s3)',.8)+CIR(30,14,3,'var(--s3)',.8)+
+  LN(10,17,6,22,'var(--svg-axis)',1)+LN(10,17,14,22,'var(--svg-axis)',1)+
+  LN(30,17,26,22,'var(--svg-axis)',1)+LN(30,17,34,22,'var(--svg-axis)',1)+
+  [6,14,26,34].map(function(x,i){return CIR(x,23,2.5,'var(--s1)',.7);}).join('')+
+  TX(20,29,'결정트리 회귀','var(--text-muted)',3.5)
+);
+T['RandomForestRegressor'] = sw(
+  [0,1,2].map(function(k){
+    var cx=8+k*12;
+    return CIR(cx,5,2,'var(--s2)',.6)+LN(cx,7,cx-4,11,'var(--svg-axis)',.8)+LN(cx,7,cx+4,11,'var(--svg-axis)',.8)+
+    CIR(cx-4,12,1.8,'var(--s3)',.5)+CIR(cx+4,12,1.8,'var(--s3)',.5)+
+    LN(cx-4,14,cx-6,18,'var(--svg-axis)',.8)+LN(cx-4,14,cx-2,18,'var(--svg-axis)',.8);
+  }).join('')+
+  TX(20,24,'Ensemble 평균','var(--s2)',3.5)+
+  R(6,25,28,4,'var(--s2)',.4,1)+TX(20,28,'랜덤포레스트 회귀','var(--text-muted)',3.5)
+);
+T['GradientBoostingRegressor'] = sw(
+  [1,2,3,4].map(function(i){
+    return R(2+i*8,26-i*4,7,i*4,'var(--s3)',0.3+i*0.15,1)+TX(5.5+i*8,28,'F'+i,'var(--s3)',3);
+  }).join('')+
+  TX(20,5,'Boosting (순차 학습)','var(--s3)',3.5)+
+  LN(4,22,35,22,'var(--svg-axis)',1)+
+  PL('M4,22 Q9,20 14,17 Q19,14 24,12 Q29,11 34,10','var(--s2)',1.8)+
+  TX(20,28,'그래디언트 부스팅 회귀','var(--text-muted)',3.5)
+);
+T['MLPRegressor'] = sw(
+  [3,3,2].map(function(n,li){
+    var s='',cx=[8,20,32][li],step=n>1?12/(n-1):0,y0=15-(n-1)*step/2;
+    for(var i=0;i<n;i++) s+=CIR(cx,y0+i*step,2.5,['var(--s1)','var(--s5)','var(--s2)'][li],.8);
+    return s;
+  }).join('')+
+  [0,1,2].map(function(i){return [0,1,2].map(function(j){return LN(10,15-6+i*6,18,15-4+j*4,'var(--svg-axis)',.5);}).join('');}).join('')+
+  TX(20,5,'MLP 회귀 (신경망)','var(--s5)',3.5)+TX(20,28,'다층퍼셉트론 회귀','var(--text-muted)',3.5)
+);
+T['XGBRegressor'] = sw(
+  [1,2,3,4,5].map(function(i){return R(1+i*7,26-i*3.5,6,i*3.5,'var(--s3)',0.4+i*.1,1)+TX(4+i*7,28,'t'+i,'var(--text-muted)',3);}).join('')+
+  PL('M4,24 Q9,22 14,19 Q19,16 24,14 Q29,12.5 34,12','var(--s2)',2)+
+  TX(20,5,'XGBoost Regressor','var(--s3)',3.5)+TX(20,9,'부스팅 앙상블','var(--text-muted)',3.2)
+);
+
+/* ── Eb 평가/속성 ── */
+T['score_reg'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,9,14,18,22,27,32].map(function(x,i){return CIR(x,24-[2,3.5,5,7,8,10,12][i]*1.5,1.8,'var(--s1)',.8);}).join('')+
+  LN(4,24,35,6,'var(--s4)',1.8)+
+  R(18,5,14,7,'var(--s2)',.8,1.5)+TX(25,10,'R²=0.92','white',4,'middle',true)+
+  TX(20,28,'model.score(X_test,y_test)','var(--text-muted)',3.2)
+);
+T['predict_reg'] = sw(
+  R(3,5,14,10,'var(--s1)',.5,1.5)+TX(10,11,'X_test','white',3.5)+
+  TX(20,11,'→','var(--s4)',7)+
+  R(25,5,12,10,'var(--s4)',.6,1.5)+TX(31,11,'ŷ','white',5,'middle',true)+
+  TX(20,22,'model.predict(X_test)','var(--text-muted)',3.5)+TX(20,27,'예측값 반환','var(--s4)',4,'middle',true)
+);
+T['r2_score'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,10,15,20,25,30,35].map(function(x,i){return CIR(x,24-[2,4,5,8,7,10,11][i]*1.8,1.8,'var(--s1)',.8);}).join('')+
+  LN(4,23,35,7,'var(--s2)',1.5)+
+  R(14,3,14,7,'var(--s2)',.7,1.5)+TX(21,7.5,'R² = 0.92','white',4,'middle',true)+
+  TX(20,27,'r2_score(y,ŷ) 결정계수','var(--text-muted)',3.5)
+);
+T['mean_squared_error'] = sw(
+  LN(4,20,36,20,'var(--svg-axis)',1)+
+  [5,10,15,20,25,30,35].map(function(x,i){
+    var y_true=20-[2,5,4,8,6,9,7][i], y_pred=20-[3,4,5,7,7,8,8][i];
+    return CIR(x,y_true,1.8,'var(--s1)',.8)+CIR(x,y_pred,1.8,'var(--s2)',.8)+LN(x,y_true,x,y_pred,'var(--s4)',1.2);
+  }).join('')+
+  TX(20,5,'MSE = Σ(y-ŷ)²/n','var(--s4)',3.5)+TX(20,28,'mean_squared_error','var(--text-muted)',3.5)
+);
+T['mean_absolute_error'] = sw(
+  LN(4,20,36,20,'var(--svg-axis)',1)+
+  [5,10,15,20,25,30,35].map(function(x,i){
+    var y_true=20-[2,5,4,8,6,9,7][i], y_pred=20-[3,4,5,7,7,8,8][i];
+    return CIR(x,y_true,1.8,'var(--s1)',.8)+CIR(x,y_pred,1.8,'var(--s3)',.8)+LN(x,y_true,x,y_pred,'var(--s3)',1.2);
+  }).join('')+
+  TX(20,5,'MAE = Σ|y-ŷ|/n','var(--s3)',3.5)+TX(20,28,'mean_absolute_error','var(--text-muted)',3.5)
+);
+T['explained_variance_score'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  normCurve('var(--s1)',.15)+
+  LN(14,4,14,24,'var(--s5)',1,'2,1')+LN(26,4,26,24,'var(--s5)',1,'2,1')+
+  R(14,4,12,20,'var(--s5)',.08,0)+TX(20,8,'설명된 분산','var(--s5)',3.5)+
+  TX(20,28,'explained_variance_score','var(--text-muted)',3.2)
+);
+T['kneighbors'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [7,12,17,22,28,33].map(function(x,i){return CIR(x,[15,10,18,8,14,20][i],2,'var(--s1)',.6);}).join('')+
+  CIR(20,13,3,'var(--s4)',.9)+
+  '<circle cx="20" cy="13" r="10" fill="none" stroke="var(--s4)" stroke-width="1" stroke-dasharray="2,1"/>'+
+  TX(20,28,'kneighbors(X_test)','var(--text-muted)',3.5)
+);
+T['decision_path'] = sw(
+  CIR(20,5,3,'var(--s2)',.8)+LN(20,8,12,12,'var(--svg-axis)',1)+LN(20,8,28,12,'var(--svg-axis)',1)+
+  CIR(12,13,2.5,'var(--s3)',.8)+CIR(28,13,2.5,'var(--s3)',.25)+
+  LN(12,16,8,20,'var(--svg-axis)',1)+LN(12,16,16,20,'var(--svg-axis)',1)+
+  CIR(8,21,2,'var(--s4)',.8)+CIR(16,21,2,'var(--s1)',.8)+
+  LN(12,13,16,20,'var(--s4)',1.5)+LN(20,8,12,13,'var(--s4)',1.5)+
+  TX(20,28,'결정경로 반환','var(--text-muted)',3.5)
+);
+T['apply_tree'] = sw(
+  CIR(20,5,3,'var(--s2)',.8)+LN(20,8,12,12,'var(--svg-axis)',1)+LN(20,8,28,12,'var(--svg-axis)',1)+
+  CIR(12,13,2.5,'var(--s3)',.8)+CIR(28,13,2.5,'var(--s3)',.8)+
+  LN(12,16,8,20,'var(--svg-axis)',1)+LN(28,16,24,20,'var(--svg-axis)',1)+LN(28,16,32,20,'var(--svg-axis)',1)+
+  CIR(8,21,2,'var(--s1)',.9)+CIR(24,21,2,'var(--s4)',.9)+CIR(32,21,2,'var(--s4)',.5)+
+  R(5,24,6,5,'var(--s1)',.7,1)+TX(8,28,'leaf\nidx','var(--s1)',3)+
+  TX(20,28,'apply(X_test) 리프 인덱스','var(--text-muted)',3.2)
+);
+T['coef_'] = sw(
+  [['w₁','0.82','var(--s1)'],['w₂','-0.34','var(--s4)'],['w₃','0.65','var(--s2)'],['w₄','0.12','var(--s3)']].map(function(row,i){
+    var bw=Math.abs(parseFloat(row[1]))*20;
+    return R(2,3+i*6.5,14,5.5,row[2],.55)+TX(9,7+i*6.5,row[0],'white',4,'middle',true)+
+    R(18,3+i*6.5,bw,5.5,row[2],.7)+TX(19+bw,7+i*6.5,row[1],row[2],3.5,'left');
+  }).join('')+TX(20,28,'coef_ 회귀 계수','var(--text-muted)',3.5)
+);
+T['intercept_'] = sw(
+  LN(4,20,36,20,'var(--svg-axis)',1)+LN(4,20,4,4,'var(--svg-axis)',1)+
+  LN(4,15,35,8,'var(--s2)',2)+
+  CIR(4,15,3,'var(--s4)',.9)+TX(8,14,'b','var(--s4)',4,'left',true)+
+  TX(7,13,'절편','var(--s4)',3.5,'left')+TX(20,28,'intercept_ 절편','var(--text-muted)',3.5)
+);
+T['feature_importances_'] = sw(
+  [['F1',0.45,'var(--s1)'],['F2',0.28,'var(--s2)'],['F3',0.18,'var(--s3)'],['F4',0.09,'var(--s4)']].map(function(row,i){
+    return R(3,3+i*6.5,row[1]*32,5.5,row[2],.7)+TX(3+row[1]*32+1,7.5+i*6.5,row[0]+' '+Math.round(row[1]*100)+'%',row[2],3.5,'left');
+  }).join('')+TX(20,28,'feature_importances_','var(--text-muted)',3.5)
+);
+T['tree_value'] = sw(
+  CIR(20,5,3,'var(--s2)',.8)+R(16,8,8,8,'var(--s2)',.3,1)+TX(20,13,'[[25]]','var(--s2)',3)+
+  LN(20,8,10,16,'var(--svg-axis)',1)+LN(20,8,30,16,'var(--svg-axis)',1)+
+  CIR(10,17,2.5,'var(--s3)',.7)+R(6,20,8,8,'var(--s3)',.25,1)+TX(10,25,'[[11]]','var(--s3)',3)+
+  CIR(30,17,2.5,'var(--s3)',.7)+R(26,20,8,8,'var(--s3)',.25,1)+TX(30,25,'[[14]]','var(--s3)',3)+
+  TX(20,29,'tree_.value 노드값','var(--text-muted)',3.2)
+);
+T['support_'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,9,14,18,22,27,32].map(function(x,i){var onSV=[false,false,true,false,true,false,true][i];
+    return CIR(x,24-[2,4,6,9,8,11,7][i]*1.5,onSV?3:1.8,onSV?'var(--s4)':'var(--s1)',onSV?.9:.5);
+  }).join('')+
+  TX(20,5,'SV 인덱스 원본값','var(--s4)',3.5)+TX(20,28,'support_ (서포트벡터 idx)','var(--text-muted)',3.2)
+);
+T['support_vectors_'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,9,14,18,22,27,32].map(function(x,i){var onSV=[false,false,true,false,true,false,true][i];
+    return CIR(x,24-[2,4,6,9,8,11,7][i]*1.5,onSV?3:1.8,onSV?'var(--s4)':'var(--s1)',onSV?.9:.5);
+  }).join('')+
+  LN(14,15,22,15,'var(--s4)',1.2,'2,1')+LN(22,15,32,13,'var(--s4)',1.2,'2,1')+
+  TX(20,5,'서포트벡터 좌표값','var(--s4)',3.5)+TX(20,28,'support_vectors_ 실제 좌표','var(--text-muted)',3.2)
+);
+T['plot_tree'] = sw(
+  CIR(20,4,3,'var(--s2)',.8)+TX(20,4.5,'X≤0.5','white',2.5)+
+  LN(20,7,10,11,'var(--svg-axis)',1)+LN(20,7,30,11,'var(--svg-axis)',1)+
+  CIR(10,12,3,'var(--s3)',.7)+TX(10,12.5,'A=3','white',2.5)+
+  CIR(30,12,3,'var(--s1)',.7)+TX(30,12.5,'B=7','white',2.5)+
+  LN(10,15,6,19,'var(--svg-axis)',1)+LN(10,15,14,19,'var(--svg-axis)',1)+
+  CIR(6,20,2.5,'var(--s4)',.8)+CIR(14,20,2.5,'var(--s2)',.8)+
+  LN(30,15,26,19,'var(--svg-axis)',1)+LN(30,15,34,19,'var(--svg-axis)',1)+
+  CIR(26,20,2.5,'var(--s3)',.8)+CIR(34,20,2.5,'var(--s5)',.8)+
+  TX(20,27,'plot_tree 결정트리 시각화','var(--text-muted)',3.2)
+);
+T['export_text'] = sw(
+  [['|--- X≤0.50','var(--s2)'],['|   |--- A=3','var(--s3)'],['|   |   |---leaf','var(--s1)'],['|   |--- B=7','var(--s3)'],['|       |---leaf','var(--s4)']].map(function(row,i){
+    return TX(3,7+i*4.5,row[0],row[1],3,'left');
+  }).join('')+TX(20,28,'export_text 텍스트 출력','var(--text-muted)',3.5)
+);
+
+/* ── Ec: 분류 모델 ── */
+T['LogisticRegression'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  PL('M4,22 Q8,22 12,20 Q15,17 17,13 Q19,8 20,7 Q21,8 23,13 Q25,17 28,20 Q32,22 36,22','var(--s5)',2)+
+  LN(4,14,36,14,'var(--svg-axis)',1,'3,2')+TX(37,14,'0.5','var(--text-muted)',3,'left')+
+  TX(20,5,'sigmoid σ(x)','var(--s5)',3.5)+TX(20,28,'로지스틱 회귀','var(--text-muted)',3.5)
+);
+T['SGDClassifier'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,9,14,18,22,27,32].map(function(x,i){return CIR(x,24-[2,3,5,7,6,9,8][i]*1.5,1.8,i<4?'var(--s1)':'var(--s2)',.8);}).join('')+
+  LN(4,22,35,6,'var(--s4)',1.8)+TX(20,5,'SGD 분류기','var(--s4)',3.5)+TX(20,28,'확률적 경사하강 분류','var(--text-muted)',3.5)
+);
+T['KNeighborsClassifier'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [6,9,12,14].map(function(x,i){return CIR(x,[12,16,10,18][i],2,'var(--s1)',.75);}).join('')+
+  [24,27,30,33].map(function(x,i){return CIR(x,[10,14,8,16][i],2,'var(--s2)',.75);}).join('')+
+  CIR(18,13,3,'var(--s4)',.9)+
+  '<circle cx="18" cy="13" r="8" fill="none" stroke="var(--s4)" stroke-width="1" stroke-dasharray="2,1"/>'+
+  TX(20,28,'KNN 분류 k=3','var(--text-muted)',3.5)
+);
+T['SVC'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [5,8,11,14].map(function(x,i){return CIR(x,[10,14,8,16][i],2,'var(--s1)',.8);}).join('')+
+  [24,27,30,33].map(function(x,i){return CIR(x,[12,8,14,10][i],2,'var(--s2)',.8);}).join('')+
+  LN(18,4,18,24,'var(--s4)',2)+
+  LN(14,4,14,24,'var(--s4)',1,'3,2')+LN(22,4,22,24,'var(--s4)',1,'3,2')+
+  TX(20,28,'SVC 마진 결정경계','var(--text-muted)',3.5)
+);
+T['DecisionTreeClassifier'] = sw(
+  CIR(20,5,3,'var(--s2)',.8)+LN(20,8,10,13,'var(--svg-axis)',1)+LN(20,8,30,13,'var(--svg-axis)',1)+
+  CIR(10,14,3,'var(--s1)',.8)+CIR(30,14,3,'var(--s3)',.8)+
+  LN(10,17,6,22,'var(--svg-axis)',1)+LN(10,17,14,22,'var(--svg-axis)',1)+
+  CIR(6,23,2.5,'var(--s4)',.8)+CIR(14,23,2.5,'var(--s2)',.8)+
+  TX(20,29,'결정트리 분류기','var(--text-muted)',3.5)
+);
+T['RandomForestClassifier'] = sw(
+  [0,1,2].map(function(k){
+    var cx=8+k*12;
+    return CIR(cx,5,2,'var(--s2)',.6)+LN(cx,7,cx-4,11,'var(--svg-axis)',.8)+LN(cx,7,cx+4,11,'var(--svg-axis)',.8)+
+    CIR(cx-4,12,1.8,'var(--s1)',.5)+CIR(cx+4,12,1.8,'var(--s3)',.5);
+  }).join('')+
+  TX(20,20,'다수결 투표','var(--s2)',3.5)+
+  R(8,22,24,5,'var(--s2)',.4,1)+TX(20,25.5,'🏆 최종 예측','white',3.5)+
+  TX(20,29,'랜덤포레스트 분류기','var(--text-muted)',3.5)
+);
+T['GradientBoostingClassifier'] = sw(
+  [1,2,3,4].map(function(i){
+    return R(2+i*8,26-i*4,7,i*4,'var(--s5)',0.3+i*0.15,1);
+  }).join('')+
+  TX(20,5,'순차 부스팅 (분류)','var(--s5)',3.5)+
+  LN(4,22,35,22,'var(--svg-axis)',1)+
+  PL('M4,22 Q9,20 14,17 Q19,14 24,12 Q29,11 34,10','var(--s2)',1.8)+
+  TX(20,28,'그래디언트부스팅 분류','var(--text-muted)',3.5)
+);
+T['MLPClassifier'] = sw(
+  [3,4,2].map(function(n,li){
+    var s='',cx=[8,20,32][li],step=n>1?12/(n-1):0,y0=15-(n-1)*step/2;
+    for(var i=0;i<n;i++) s+=CIR(cx,y0+i*step,2.5,['var(--s1)','var(--s5)','var(--s2)'][li],.8);
+    return s;
+  }).join('')+
+  [0,1,2].map(function(i){return [0,1,2,3].map(function(j){return LN(10,11+i*6,18,10+j*4,'var(--svg-axis)',.4);}).join('');}).join('')+
+  TX(20,5,'MLP 분류기 (신경망)','var(--s5)',3.5)+TX(20,28,'다층퍼셉트론 분류','var(--text-muted)',3.5)
+);
+T['Perceptron'] = sw(
+  [3].map(function(n){
+    var s='',cx=8,step=6,y0=9;
+    for(var i=0;i<n;i++){s+=CIR(cx,y0+i*step,2.5,'var(--s1)',.8);} return s;
+  }).join('')+
+  CIR(20,15,3.5,'var(--s5)',.8)+
+  CIR(32,15,3,'var(--s2)',.9)+
+  [9,15,21].map(function(y,i){return LN(10,y,17,15,'var(--svg-axis)',.8);}).join('')+
+  LN(23.5,15,29,15,'var(--svg-axis)',1)+
+  TX(20,12,'Σwx+b','white',3.5)+TX(20,28,'퍼셉트론 분류기','var(--text-muted)',3.5)
+);
+T['XGBClassifier'] = sw(
+  [1,2,3,4,5].map(function(i){return R(1+i*7,26-i*3.5,6,i*3.5,'var(--s5)',0.4+i*.1,1);}).join('')+
+  PL('M4,24 Q9,22 14,19 Q19,16 24,14 Q29,12.5 34,12','var(--s2)',2)+
+  TX(20,5,'XGBoost Classifier','var(--s5)',3.5)+TX(20,28,'XGB 분류기','var(--text-muted)',3.5)
+);
+T['GaussianNB'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+
+  PL('M4,24 Q7,24 10,19 Q13,13 16,10 Q18,8 20,8 Q22,8 24,10 Q27,13 30,19 Q33,24 36,24','var(--s1)',1.8)+
+  PL('M4,24 Q6,24 8,22 Q11,18 14,15 Q17,13 20,13 Q23,13 26,15 Q29,18 32,22 Q34,24 36,24','var(--s2)',1.5)+
+  TX(12,6,'class 0','var(--s1)',3.5)+TX(26,11,'class 1','var(--s2)',3.5)+
+  TX(20,28,'가우시안 나이브 베이즈','var(--text-muted)',3.5)
+);
+T['CategoricalNB'] = sw(
+  [['high','var(--s1)'],['low','var(--s2)'],['mid','var(--s3)']].map(function(pair,i){
+    return R(2,3+i*8,14,7,pair[1],.55)+TX(9,8+i*8,pair[0],'white',3.5)+
+    TX(19,8+i*8,'→','var(--text-muted)',5)+
+    R(24,3+i*8,7,7,pair[1],.7)+TX(27.5,8+i*8,['0','1','2'][i],'white',4.5,'middle',true)+
+    R(33,3+i*8,6,7,pair[1],.4)+TX(36,8+i*8,['A','B','A'][i],'white',3.5,'middle');
+  }).join('')+TX(20,28,'범주형 나이브 베이즈','var(--text-muted)',3.5)
+);
+
+/* ── Ec2: 분류 평가 ── */
+T['accuracy_score'] = sw(
+  R(4,4,32,20,'var(--s1)',.12,2)+
+  R(4,4,32,6,'var(--s1)',.55,2)+TX(20,8,'정확도 Accuracy','white',3.5)+
+  TX(20,14,'(TP+TN)','var(--s1)',4)+TX(20,18,'──────────','var(--svg-axis)',3)+TX(20,21,'전체','var(--s1)',4)+
+  TX(20,27,'accuracy_score(y,ŷ)','var(--text-muted)',3.5)
+);
+T['confusion_matrix'] = sw(
+  R(4,3,14,12,'var(--s2)',.7,1)+TX(11,10,'TP','white',4.5,'middle',true)+
+  R(19,3,14,12,'var(--s4)',.5,1)+TX(26,10,'FP','white',4.5,'middle',true)+
+  R(4,16,14,12,'var(--s4)',.5,1)+TX(11,23,'FN','white',4.5,'middle',true)+
+  R(19,16,14,12,'var(--s2)',.7,1)+TX(26,23,'TN','white',4.5,'middle',true)+
+  TX(4,2,'Pred P','var(--text-muted)',3,'left')+TX(26,2,'Pred N','var(--text-muted)',3,'middle')+
+  TX(1,10,'A\nP','var(--text-muted)',3)+TX(1,23,'A\nN','var(--text-muted)',3)
+);
+T['precision_score'] = sw(
+  R(4,4,32,20,'var(--s5)',.12,2)+
+  R(4,4,32,6,'var(--s5)',.55,2)+TX(20,8,'정밀도 Precision','white',3.5)+
+  TX(20,14,'TP','var(--s5)',4)+TX(20,18,'──────','var(--svg-axis)',3)+TX(20,22,'TP+FP','var(--s5)',4)+
+  TX(20,27,'precision_score(y,ŷ)','var(--text-muted)',3.5)
+);
+T['recall_score'] = sw(
+  R(4,4,32,20,'var(--s3)',.12,2)+
+  R(4,4,32,6,'var(--s3)',.55,2)+TX(20,8,'재현율 Recall','white',3.5)+
+  TX(20,14,'TP','var(--s3)',4)+TX(20,18,'──────','var(--svg-axis)',3)+TX(20,22,'TP+FN','var(--s3)',4)+
+  TX(20,27,'recall_score(y,ŷ)','var(--text-muted)',3.5)
+);
+T['f1_score'] = sw(
+  R(4,4,32,20,'var(--s6)',.12,2)+
+  R(4,4,32,6,'var(--s6)',.55,2)+TX(20,8,'F1 Score','white',3.5)+
+  TX(20,14,'2·P·R','var(--s6)',4)+TX(20,18,'──────','var(--svg-axis)',3)+TX(20,22,'P + R','var(--s6)',4)+
+  TX(20,27,'f1_score(y,ŷ)','var(--text-muted)',3.5)
+);
+T['roc_auc_score'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  LN(4,24,36,4,'var(--svg-axis)',1,'3,2')+
+  PL('M4,24 Q8,22 12,19 Q16,15 20,12 Q24,9 28,7 Q32,6 36,4','var(--s4)',2)+
+  PF('M4,24 Q8,22 12,19 Q16,15 20,12 Q24,9 28,7 Q32,6 36,4 L36,24 Z','var(--s4)',.1)+
+  TX(14,16,'AUC','var(--s4)',4)+TX(20,28,'ROC-AUC 곡선','var(--text-muted)',3.5)
+);
+T['classification_report'] = sw(
+  R(2,2,36,26,'var(--svg-axis)',.1,2)+
+  R(2,2,36,5,'var(--s5)',.6,2)+TX(20,5.5,'Classification Report','white',3.5)+
+  [['cls 0','0.92','0.88','0.90'],['cls 1','0.85','0.91','0.88'],['avg','0.88','0.90','0.89']].map(function(row,i){
+    return R(2,7+i*6,36,5.5,'var(--svg-axis)',i%2?.06:.12,0)+
+    TX(5,10.8+i*6,row[0],'var(--s5)',3,'left')+TX(15,10.8+i*6,row[1],'var(--s1)',3)+TX(22,10.8+i*6,row[2],'var(--s2)',3)+TX(29,10.8+i*6,row[3],'var(--s3)',3);
+  }).join('')
+);
+T['decision_function'] = sw(
+  LN(4,15,36,15,'var(--svg-axis)',1)+LN(4,15,4,4,'var(--svg-axis)',1)+
+  [5,9,14,18,22,27,32].map(function(x,i){
+    var score=[2,-3,4,-1,3,-2,5][i];
+    return CIR(x,15-score*1.2,2,score>0?'var(--s2)':'var(--s4)',.8)+LN(x,15,x,15-score*1.2,score>0?'var(--s2)':'var(--s4)',1);
+  }).join('')+
+  TX(20,5,'결정함수 점수','var(--s5)',3.5)+TX(20,28,'decision_function(X_test)','var(--text-muted)',3.5)
+);
+T['predict_proba'] = sw(
+  [0,1,2].map(function(cls){
+    var vals=[0.7,0.2,0.1][cls];
+    return R(4+cls*12,26-vals*20,10,vals*20,['var(--s1)','var(--s2)','var(--s3)'][cls],.7,1)+
+    TX(9+cls*12,8,''+Math.round(vals*100)+'%',['var(--s1)','var(--s2)','var(--s3)'][cls],3.5)+
+    TX(9+cls*12,28,'C'+cls,'var(--text-muted)',3.5);
+  }).join('')+
+  TX(20,5,'예측 확률','var(--s1)',3.5)+LN(4,26,36,26,'var(--svg-axis)',1)
+);
+T['classes_'] = sw(
+  [0,1,2].map(function(c){
+    return R(3+c*12,5,10,14,['var(--s1)','var(--s2)','var(--s3)'][c],.6,2)+
+    TX(8+c*12,13,'class\n'+c,['var(--s1)','var(--s2)','var(--s3)'][c],3.5);
+  }).join('')+
+  R(3,22,34,6,'var(--svg-axis)',.2,1)+TX(20,26,'[0, 1, 2]','var(--text-muted)',3.5)+
+  TX(20,29,'classes_ 클래스 레이블','var(--text-muted)',3.5)
+);
+
+/* ── Ed: 비지도 ── */
+T['KMeans'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [6,8,10,7,9].map(function(x,i){return CIR(x,[8,12,10,6,14][i],1.8,'var(--s1)',.7);}).join('')+
+  [20,22,18,21].map(function(x,i){return CIR(x,[14,10,18,12][i],1.8,'var(--s2)',.7);}).join('')+
+  [28,30,32,29].map(function(x,i){return CIR(x,[10,14,12,8][i],1.8,'var(--s3)',.7);}).join('')+
+  CIR(8,10,3,'var(--s1)',.4)+CIR(20,13,3,'var(--s2)',.4)+CIR(30,11,3,'var(--s3)',.4)+
+  TX(8,3,'●','var(--s1)',5)+TX(20,3,'●','var(--s2)',5)+TX(30,3,'●','var(--s3)',5)+
+  TX(20,28,'KMeans n_clusters=3','var(--text-muted)',3.5)
+);
+T['DBSCAN'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [6,8,10,7,9,11].map(function(x,i){return CIR(x,[10,12,8,14,11,9][i],1.8,'var(--s1)',.7);}).join('')+
+  [22,24,20,23,25].map(function(x,i){return CIR(x,[14,10,16,12,8][i],1.8,'var(--s2)',.7);}).join('')+
+  CIR(34,5,2.5,'var(--s4)',.9)+TX(34,3,'noise','var(--s4)',3)+
+  '<circle cx="8" cy="11" r="5" fill="none" stroke="var(--s1)" stroke-width=".8" stroke-dasharray="2,1"/>'+
+  TX(20,28,'DBSCAN eps=0.5','var(--text-muted)',3.5)
+);
+T['PCA_d'] = T['PCA'];
+T['IsolationForest_d'] = T['IsolationForest'];
+T['LocalOutlierFactor_d'] = T['LocalOutlierFactor'];
+T['OneClassSVM'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [6,9,12,15,18,21,24,27,30].map(function(x,i){return CIR(x,[12,9,14,11,8,13,10,15,9][i],2,'var(--s1)',.65);}).join('')+
+  CIR(34,5,3,'var(--s4)',.9)+CIR(5,5,3,'var(--s4)',.9)+
+  '<ellipse cx="18" cy="11" rx="14" ry="8" fill="none" stroke="var(--s2)" stroke-width="1.5"/>'+
+  TX(20,28,'OneClassSVM 단일클래스','var(--text-muted)',3.5)
+);
+T['silhouette_score'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  [6,8,10,7,9].map(function(x,i){return CIR(x,[8,12,10,6,14][i],1.8,'var(--s1)',.7);}).join('')+
+  [22,24,20,21].map(function(x,i){return CIR(x,[14,10,18,12][i],1.8,'var(--s2)',.7);}).join('')+
+  R(14,4,14,6,'var(--s2)',.7,1.5)+TX(21,8.5,'SC = 0.72','white',4,'middle',true)+
+  TX(20,28,'silhouette_score','var(--text-muted)',3.5)
+);
+T['silhouette_samples'] = sw(
+  [0,1,2,3,4,5,6,7].map(function(i){
+    var sc=[-0.1,0.8,0.6,0.9,0.3,0.7,0.5,0.4][i];
+    return R(3+i*4.5,24-sc*15,4,sc*15,sc>0?'var(--s1)':'var(--s4)',0.6+Math.abs(sc)*0.3,0.5)+
+    TX(5+i*4.5,28,'s'+i,'var(--text-muted)',2.8);
+  }).join('')+
+  LN(3,24,39,24,'var(--svg-axis)',1)+
+  TX(20,5,'각 샘플별 실루엣 계수','var(--s1)',3.5)
+);
+T['labels_'] = sw(
+  [5,8,11,7,9].map(function(x,i){return CIR(x,[8,12,10,6,14][i],2,'var(--s1)',.75)+TX(x,28,'0','var(--s1)',3);}).join('')+
+  [20,22,18,21].map(function(x,i){return CIR(x,[14,10,18,12][i],2,'var(--s2)',.75)+TX(x,28,'1','var(--s2)',3);}).join('')+
+  [28,30,32,29].map(function(x,i){return CIR(x,[10,14,12,8][i],2,'var(--s3)',.75)+TX(x,28,'2','var(--s3)',3);}).join('')+
+  TX(20,5,'labels_ [0,0,1,1,2,2,...]','var(--text-muted)',3.5)
+);
+T['cluster_centers_'] = sw(
+  [8,20,30].map(function(cx,i){
+    return CIR(cx,[12,18,8][i],5,['var(--s1)','var(--s2)','var(--s3)'][i],.15)+
+    CIR(cx,[12,18,8][i],2.5,['var(--s1)','var(--s2)','var(--s3)'][i],.9)+
+    TX(cx,[12,18,8][i]+0.7,'★',['var(--s1)','var(--s2)','var(--s3)'][i],4)+
+    [2,4,3].map(function(_,j){return CIR(cx+(j-1)*6,[12,18,8][i]+(j-1)*4,1.5,['var(--s1)','var(--s2)','var(--s3)'][i],.4);}).join('');
+  }).join('')+
+  TX(20,28,'cluster_centers_ 군집중심','var(--text-muted)',3.5)
+);
+T['inertia_'] = sw(
+  LN(4,24,36,24,'var(--svg-axis)',1)+LN(4,24,4,4,'var(--svg-axis)',1)+
+  PL('M5,6 Q9,10 13,16 Q17,20 21,21 Q25,22 29,22.5 Q33,23 36,23','var(--s4)',2)+
+  TX(20,5,'k 증가 → inertia 감소','var(--s3)',3.2)+
+  TX(13,17,'elbow','var(--s4)',3.5)+
+  CIR(13,17,2.5,'var(--s4)',.3)+
+  TX(20,28,'inertia_ 군집 응집도','var(--text-muted)',3.5)
+);
+T['explained_variance_ratio_'] = sw(
+  [0,1,2,3,4].map(function(i){
+    var v=[0.45,0.25,0.15,0.1,0.05][i];
+    return R(4+i*7.5,24-v*50,7,v*50,['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'][i],0.7,1)+
+    TX(7.5+i*7.5,28,'PC'+(i+1),'var(--text-muted)',3);
+  }).join('')+
+  LN(4,24,39,24,'var(--svg-axis)',1)+
+  TX(20,5,'explained_variance_ratio_','var(--s1)',3.2)
+);
+
+T['default'] = sw(R(4,4,32,22,'var(--s1)',.08,2)+TX(20,17,'sklearn','var(--s1)',5,'middle',true));
+
+/* ════════════════════════════════════════
+   DATA 구조 — 대분류(tab) > 서브그룹(sub) > 함수(fn)
+════════════════════════════════════════ */
+var TABS = {
+  a: {
+    label:'데이터 · 전처리', color:'a',
+    subs:[
+      { id:'Ea1', emoji:'📦', kr:'데이터셋 로드 & 생성', mod:'sklearn.datasets', gc:'gEa1', fns:[
+        {desc:'당뇨병 데이터셋',fn:'load_diabetes',args:'return_X_y=True, as_frame=True',thumb:'load_diabetes'},
+        {desc:'붓꽃 데이터셋',fn:'load_iris',args:'return_X_y=True, as_frame=True',thumb:'load_iris'},
+        {desc:'와인 데이터셋',fn:'load_wine',args:'return_X_y=True, as_frame=True',thumb:'load_wine'},
+        {desc:'유방암 데이터셋',fn:'load_breast_cancer',args:'return_X_y=True, as_frame=True',thumb:'load_breast_cancer'},
+        {desc:'숫자 데이터셋',fn:'load_digits',args:'return_X_y=True, as_frame=True',thumb:'load_digits'},
+        {desc:'회귀용 합성 데이터',fn:'make_regression',args:'n_samples=100, n_features=1, noise=10, random_state=1',thumb:'make_regression'},
+        {desc:'분류용 합성 데이터',fn:'make_classification',args:'n_samples=100, n_features=2, n_classes=2, random_state=1',thumb:'make_classification'},
+        {desc:'군집화용 합성 데이터',fn:'make_blobs',args:'n_samples=100, n_features=2, centers=3, random_state=1',thumb:'make_blobs'},
+        {desc:'초승달 모양 데이터',fn:'make_moons',args:'n_samples=100, noise=0.1, random_state=1',thumb:'make_moons'},
+        {desc:'원형 분포 데이터',fn:'make_circles',args:'n_samples=100, random_state=1',thumb:'make_circles'},
+        {desc:'다중레이블 분류 데이터',fn:'make_multilabel_classification',args:'n_samples=100, n_features=20, n_class=5, n_labels=2',thumb:'make_multilabel_classification'},
+      ]},
+      { id:'Ea2', emoji:'✂️', kr:'데이터 분할', mod:'sklearn.model_selection', gc:'gEa2', fns:[
+        {desc:'훈련·검증 분할',fn:'train_test_split',args:'X, y, test_size=0.2, shuffle=True, random_state=0',thumb:'train_test_split'},
+      ]},
+      { id:'Ea3', emoji:'⚖️', kr:'데이터 전처리 (스케일링/인코딩)', mod:'sklearn.preprocessing', gc:'gEa3', fns:[
+        {desc:'표준화 (Z-score)',fn:'StandardScaler',args:'',thumb:'StandardScaler'},
+        {desc:'최솟값·최댓값 정규화',fn:'MinMaxScaler',args:'',thumb:'MinMaxScaler'},
+        {desc:'사분위수 기반 정규화',fn:'RobustScaler',args:'',thumb:'RobustScaler'},
+        {desc:'범주 → 수치 변환',fn:'LabelEncoder',args:'',thumb:'LabelEncoder'},
+        {desc:'범주 → 원핫 변환',fn:'OneHotEncoder',args:'',thumb:'OneHotEncoder'},
+        {desc:'다항식 특성 생성',fn:'PolynomialFeatures',args:'degree=2, include_bias=False',thumb:'PolynomialFeatures'},
+        {desc:'결측치 대체',fn:'SimpleImputer',args:"strategy='mean'",thumb:'SimpleImputer',mod:'sklearn.impute'},
+        {desc:'교차검증',fn:'KFold',args:'n_splits=5, shuffle=False',thumb:'KFold',mod:'sklearn.model_selection'},
+        {desc:'계층화 교차검증',fn:'StratifiedKFold',args:'n_splits=5, shuffle=False',thumb:'StratifiedKFold',mod:'sklearn.model_selection'},
+        {desc:'이진화 변환',fn:'Binarizer',args:'',thumb:'Binarizer'},
+      ]},
+      { id:'Ea4', emoji:'🔧', kr:'공통 메서드 (model 객체)', mod:'model', gc:'gEa4', fns:[
+        {desc:'학습 후 예측',fn:'fit_predict',args:'X',thumb:'fit_predict'},
+        {desc:'예측',fn:'predict',args:'X',thumb:'predict'},
+        {desc:'학습 후 변환',fn:'fit_transform',args:'X',thumb:'fit_transform'},
+        {desc:'학습',fn:'fit',args:'X',thumb:'fit'},
+        {desc:'변환',fn:'transform',args:'X',thumb:'transform'},
+        {desc:'역변환',fn:'inverse_transform',args:'X',thumb:'inverse_transform'},
+      ]},
+      { id:'Ea6', emoji:'📐', kr:'유사도 & 거리 계산', mod:'sklearn.metrics.pairwise', gc:'gEa6', fns:[
+        {desc:'코사인 유사도',fn:'cosine_similarity',args:'X, y',thumb:'cosine_similarity'},
+        {desc:'코사인 거리',fn:'cosine_distances',args:'X, y',thumb:'cosine_distances'},
+        {desc:'유클리디언 거리',fn:'euclidean_distances',args:'X, y',thumb:'euclidean_distances'},
+        {desc:'맨해튼 거리',fn:'manhattan_distances',args:'X, y',thumb:'manhattan_distances'},
+      ]},
+      { id:'Ea7', emoji:'🔍', kr:'이상치 탐지 & 차원축소', mod:'sklearn.ensemble', gc:'gEa7', fns:[
+        {desc:'분리포레스트 이상치',fn:'IsolationForest',args:"contamination='auto'",thumb:'IsolationForest'},
+        {desc:'지역 이상치 탐지',fn:'LocalOutlierFactor',args:"n_neighbors=20, contamination='auto'",thumb:'LocalOutlierFactor',mod:'sklearn.neighbors'},
+        {desc:'주성분 분석',fn:'PCA',args:'n_components=None',thumb:'PCA',mod:'sklearn.decomposition'},
+      ]},
+    ]
+  },
+  b: {
+    label:'지도학습 · 회귀', color:'b',
+    subs:[
+      { id:'Eb1', emoji:'📈', kr:'회귀 모델', mod:'sklearn.linear_model', gc:'gEb1', fns:[
+        {desc:'선형 회귀',fn:'LinearRegression',args:'',thumb:'LinearRegression'},
+        {desc:'릿지 회귀',fn:'Ridge',args:"alpha=1.0, solver='auto'",thumb:'Ridge'},
+        {desc:'SGD 회귀',fn:'SGDRegressor',args:"loss='squared_error', max_iter=1000",thumb:'SGDRegressor'},
+        {desc:'KNN 회귀',fn:'KNeighborsRegressor',args:"n_neighbors=3, weights='uniform'",thumb:'KNeighborsRegressor',mod:'sklearn.neighbors'},
+        {desc:'SVM 회귀',fn:'SVR',args:"C=10, epsilon=0.2, kernel='linear'",thumb:'SVR',mod:'sklearn.svm'},
+        {desc:'결정트리 회귀',fn:'DecisionTreeRegressor',args:"max_depth=None, criterion='squared_error'",thumb:'DecisionTreeRegressor',mod:'sklearn.tree'},
+        {desc:'랜덤포레스트 회귀',fn:'RandomForestRegressor',args:'max_depth=None, n_estimators=100',thumb:'RandomForestRegressor',mod:'sklearn.ensemble'},
+        {desc:'그래디언트 부스팅 회귀',fn:'GradientBoostingRegressor',args:'max_depth=3, n_estimators=100, learning_rate=0.1',thumb:'GradientBoostingRegressor',mod:'sklearn.ensemble'},
+        {desc:'MLP 회귀',fn:'MLPRegressor',args:'hidden_layer_sizes=(100, ), max_iter=200',thumb:'MLPRegressor',mod:'sklearn.neural_network'},
+        {desc:'XGBoost 회귀',fn:'XGBRegressor',args:'max_depth=6, learning_rate=0.1, n_estimators=100',thumb:'XGBRegressor',mod:'xgboost'},
+      ]},
+      { id:'Eb2', emoji:'📊', kr:'모델 평가검수', mod:'model', gc:'gEb2', fns:[
+        {desc:'R² 점수',fn:'score',args:'X_test, y_test',thumb:'score_reg'},
+      ]},
+      { id:'Eb3', emoji:'🎯', kr:'모델 예측', mod:'model', gc:'gEb3', fns:[
+        {desc:'예측값 반환',fn:'predict',args:'X_test',thumb:'predict_reg'},
+      ]},
+      { id:'Eb4', emoji:'📏', kr:'회귀 평가 지표', mod:'sklearn.metrics', gc:'gEb4', fns:[
+        {desc:'결정계수 R²',fn:'r2_score',args:'y_test, y_pred',thumb:'r2_score'},
+        {desc:'평균제곱오차 MSE',fn:'mean_squared_error',args:'y_test, y_pred',thumb:'mean_squared_error'},
+        {desc:'평균절대오차 MAE',fn:'mean_absolute_error',args:'y_test, y_pred',thumb:'mean_absolute_error'},
+        {desc:'설명 분산 점수',fn:'explained_variance_score',args:'y_test, y_pred',thumb:'explained_variance_score'},
+      ]},
+      { id:'Eb5', emoji:'🌳', kr:'트리/KNN 전용 메서드', mod:'model', gc:'gEb5', fns:[
+        {desc:'K-최근접 이웃 찾기',fn:'kneighbors',args:'X_test, return_distance=False',thumb:'kneighbors'},
+        {desc:'결정 경로 반환',fn:'decision_path',args:'X_test',thumb:'decision_path'},
+        {desc:'리프 노드 인덱스',fn:'apply',args:'X_test',thumb:'apply_tree'},
+      ]},
+      { id:'Eb6', emoji:'🔢', kr:'모델 계수 & 속성', mod:'model', gc:'gEb6', fns:[
+        {desc:'회귀 계수',fn:'coef_',args:'',attr:true,thumb:'coef_'},
+        {desc:'절편',fn:'intercept_',args:'',attr:true,thumb:'intercept_'},
+        {desc:'특성 중요도',fn:'feature_importances_',args:'',attr:true,thumb:'feature_importances_'},
+        {desc:'결정트리 노드 정보',fn:'tree_.value',args:'',attr:true,thumb:'tree_value'},
+        {desc:'SV 인덱스 원본값',fn:'support_',args:'',attr:true,thumb:'support_'},
+        {desc:'SV 벡터 실좌표',fn:'support_vectors_',args:'',attr:true,thumb:'support_vectors_'},
+      ]},
+      { id:'Eb7', emoji:'🌲', kr:'결정트리 시각화', mod:'sklearn.tree', gc:'gEb7', fns:[
+        {desc:'트리 그래프 출력',fn:'plot_tree',args:'model, filled=True, feature_names=X.columns',thumb:'plot_tree'},
+        {desc:'트리 텍스트 출력',fn:'export_text',args:'model, feature_names=X.columns',thumb:'export_text'},
+      ]},
+    ]
+  },
+  c: {
+    label:'지도학습 · 분류', color:'c',
+    subs:[
+      { id:'Ec1', emoji:'🏷️', kr:'분류 모델', mod:'sklearn.linear_model', gc:'gEc1', fns:[
+        {desc:'로지스틱 회귀',fn:'LogisticRegression',args:"max_iter=100, C=1.0, penalty='l2', solver='lbfgs'",thumb:'LogisticRegression'},
+        {desc:'SGD 분류기',fn:'SGDClassifier',args:"loss='log_loss', max_iter=1000",thumb:'SGDClassifier'},
+        {desc:'KNN 분류기',fn:'KNeighborsClassifier',args:"n_neighbors=3, weights='uniform'",thumb:'KNeighborsClassifier',mod:'sklearn.neighbors'},
+        {desc:'SVM 분류기',fn:'SVC',args:"C=10, kernel='linear', random_state=100",thumb:'SVC',mod:'sklearn.svm'},
+        {desc:'결정트리 분류기',fn:'DecisionTreeClassifier',args:"max_depth=None, criterion='gini'",thumb:'DecisionTreeClassifier',mod:'sklearn.tree'},
+        {desc:'랜덤포레스트 분류기',fn:'RandomForestClassifier',args:"max_depth=None, n_estimators=100, criterion='gini'",thumb:'RandomForestClassifier',mod:'sklearn.ensemble'},
+        {desc:'그래디언트부스팅 분류기',fn:'GradientBoostingClassifier',args:'max_depth=3, n_estimators=100, learning_rate=0.1',thumb:'GradientBoostingClassifier',mod:'sklearn.ensemble'},
+        {desc:'MLP 분류기',fn:'MLPClassifier',args:'hidden_layer_sizes=(100, ), max_iter=200',thumb:'MLPClassifier',mod:'sklearn.neural_network'},
+        {desc:'퍼셉트론 분류기',fn:'Perceptron',args:'max_iter=1000',thumb:'Perceptron'},
+        {desc:'XGBoost 분류기',fn:'XGBClassifier',args:'max_depth=6, learning_rate=0.1, n_estimators=100',thumb:'XGBClassifier',mod:'xgboost'},
+        {desc:'가우시안 나이브베이즈',fn:'GaussianNB',args:'priors=[0.3, 0.7], var_smoothing=1e-8',thumb:'GaussianNB',mod:'sklearn.naive_bayes'},
+        {desc:'범주형 나이브베이즈',fn:'CategoricalNB',args:'alpha=0.5, fit_prior=False',thumb:'CategoricalNB',mod:'sklearn.naive_bayes'},
+      ]},
+      { id:'Ec2', emoji:'📊', kr:'분류 평가 지표', mod:'sklearn.metrics', gc:'gEc2', fns:[
+        {desc:'정확도',fn:'accuracy_score',args:'y_test, y_pred',thumb:'accuracy_score'},
+        {desc:'혼동행렬',fn:'confusion_matrix',args:'y_test, y_pred',thumb:'confusion_matrix'},
+        {desc:'정밀도',fn:'precision_score',args:'y_test, y_pred',thumb:'precision_score'},
+        {desc:'재현율',fn:'recall_score',args:'y_test, y_pred',thumb:'recall_score'},
+        {desc:'F1 점수',fn:'f1_score',args:'y_test, y_pred',thumb:'f1_score'},
+        {desc:'ROC-AUC',fn:'roc_auc_score',args:'y_test, y_pred',thumb:'roc_auc_score'},
+        {desc:'분류 보고서',fn:'classification_report',args:'y_test, y_pred',thumb:'classification_report'},
+      ]},
+      { id:'Ec3', emoji:'🔧', kr:'분류 전용 메서드', mod:'model', gc:'gEc3', fns:[
+        {desc:'결정함수 점수',fn:'decision_function',args:'X_test',thumb:'decision_function'},
+        {desc:'예측 확률',fn:'predict_proba',args:'X_test',thumb:'predict_proba'},
+        {desc:'K-최근접 이웃 찾기',fn:'kneighbors',args:'X_test',thumb:'kneighbors'},
+        {desc:'결정 경로 반환',fn:'decision_path',args:'X_test',thumb:'decision_path'},
+        {desc:'리프 노드 인덱스',fn:'apply',args:'X_test',thumb:'apply_tree'},
+      ]},
+      { id:'Ec4', emoji:'🔢', kr:'분류 모델 속성', mod:'model', gc:'gEc4', fns:[
+        {desc:'클래스 레이블',fn:'classes_',args:'',attr:true,thumb:'classes_'},
+        {desc:'특성 중요도',fn:'feature_importances_',args:'',attr:true,thumb:'feature_importances_'},
+        {desc:'계수',fn:'coef_',args:'',attr:true,thumb:'coef_'},
+        {desc:'절편',fn:'intercept_',args:'',attr:true,thumb:'intercept_'},
+        {desc:'결정트리 노드 정보',fn:'tree_.value',args:'',attr:true,thumb:'tree_value'},
+        {desc:'SV 인덱스 원본값',fn:'support_',args:'',attr:true,thumb:'support_'},
+        {desc:'SV 벡터 실좌표',fn:'support_vectors_',args:'',attr:true,thumb:'support_vectors_'},
+      ]},
+    ]
+  },
+  d: {
+    label:'비지도학습 · 군집/이상치', color:'d',
+    subs:[
+      { id:'Ed1', emoji:'🔵', kr:'군집화 & 이상치 탐지 모델', mod:'sklearn.cluster', gc:'gEd1', fns:[
+        {desc:'K-평균 군집화',fn:'KMeans',args:"n_clusters=3, max_iter=300, init='k-means++'",thumb:'KMeans'},
+        {desc:'밀도기반 군집화',fn:'DBSCAN',args:"eps=0.5, min_samples=2, metric='euclidean'",thumb:'DBSCAN'},
+        {desc:'주성분 분석',fn:'PCA',args:'n_components=None',thumb:'PCA_d',mod:'sklearn.decomposition'},
+        {desc:'분리포레스트 이상치',fn:'IsolationForest',args:"contamination='auto'",thumb:'IsolationForest_d',mod:'sklearn.ensemble'},
+        {desc:'지역 이상치 탐지',fn:'LocalOutlierFactor',args:"n_neighbors=20, contamination='auto'",thumb:'LocalOutlierFactor_d',mod:'sklearn.neighbors'},
+        {desc:'단일클래스 SVM',fn:'OneClassSVM',args:"degree=3, gamma='scale', kernel='rbf'",thumb:'OneClassSVM',mod:'sklearn.svm'},
+      ]},
+      { id:'Ed2', emoji:'📏', kr:'군집화 평가 지표', mod:'sklearn.metrics', gc:'gEd2', fns:[
+        {desc:'실루엣 점수',fn:'silhouette_score',args:'X, labels=model.labels_',thumb:'silhouette_score'},
+        {desc:'샘플별 실루엣',fn:'silhouette_samples',args:'X, labels=model.labels_',thumb:'silhouette_samples'},
+      ]},
+      { id:'Ed3', emoji:'🔢', kr:'군집화 모델 속성', mod:'model', gc:'gEd3', fns:[
+        {desc:'군집 레이블',fn:'labels_',args:'',attr:true,thumb:'labels_'},
+        {desc:'군집 중심',fn:'cluster_centers_',args:'',attr:true,thumb:'cluster_centers_'},
+        {desc:'응집도 (inertia)',fn:'inertia_',args:'',attr:true,thumb:'inertia_'},
+        {desc:'설명된 분산 비율',fn:'explained_variance_ratio_',args:'',attr:true,thumb:'explained_variance_ratio_'},
+      ]},
+    ]
+  }
+};
+
+/* ── 현재 탭/뷰 ── */
+var CURRENT_TAB = 'all';
+var VIEW = 'card';
+var QUERY = '';
+
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('btnLight').classList.toggle('on',t==='light');
+  document.getElementById('btnDark').classList.toggle('on',t==='dark');
+}
+function switchTab(id){
+  CURRENT_TAB = id;
+  ['all','a','b','c','d'].forEach(function(t){
+    var btn = document.getElementById('tab-'+t);
+    if(btn) btn.className = 'main-tab'+(t===id?' on-'+t:'');
+  });
+  applySearch();
+}
+/* setView moved to bottom */
+
+/* ── 코드 생성 ── */
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function plainCode(mod, fn, args, attr){
+  if(attr) return mod+'.'+fn;
+  return args ? mod+'.'+fn+'('+args+')' : mod+'.'+fn+'()';
+}
+function coloredCode(mod, fn, args, attr){
+  var m=esc(mod||''), f=esc(fn), a=args?'<span class="c-arg">'+esc(args)+'</span>':'';
+  var fnPart = attr
+    ? '<span class="c-fn">'+f+'</span>'
+    : '<span class="c-fn">'+f+'</span><span class="c-par">(</span>'+a+'<span class="c-par">)</span>';
+  /* sklearn.* : 두 줄 — 모듈명(위, 작게 회색) + 함수명(아래) */
+  if((mod||'').indexOf('sklearn') === 0){
+    return '<span class="fn-code-mod"><span class="c-mod">'+m+'</span><span class="c-dot">.</span></span>'+
+           '<span class="fn-code-fn">'+fnPart+'</span>';
+  }
+  /* 그 외(model, xgboost 등): 한 줄 */
+  return '<span class="fn-code-single">'+
+         '<span class="c-mod">'+m+'</span><span class="c-dot">.</span>'+fnPart+'</span>';
+}
+function thumbHTML(fnFn, cls, thumb){
+  var k=thumb||(fnFn in T?fnFn:'default');
+  return '<span class="'+cls+'">'+(T[k]||T['default'])+'</span>';
+}
+function copyText(t, btn){
+  navigator.clipboard.writeText(t).catch(function(){});
+  var o=btn.textContent; btn.textContent='✓ 복사됨';
+  setTimeout(function(){btn.textContent=o;},1400);
+}
+
+/* ── 렌더링 ── */
+/* setView moved to bottom */
+var TAB_COLORS = {a:'var(--ca)',b:'var(--cb)',c:'var(--cc)',d:'var(--cd)'};
+var TAB_BG = {
+  a:'rgba(14,165,233,.1)',b:'rgba(16,185,129,.1)',
+  c:'rgba(139,92,246,.1)',d:'rgba(245,158,11,.1)'
+};
+var TAB_LABELS = {
+  a:'a · 데이터 · 전처리',b:'b · 지도학습 · 회귀',
+  c:'c · 지도학습 · 분류',d:'d · 비지도 · 군집/이상치'
+};
+
+function renderAll(){
+  var allContent = document.getElementById('allContent');
+  if(!allContent) return;
+  allContent.innerHTML = '';
+  ['a','b','c','d'].forEach(function(tabId){
+    var tabData = TABS[tabId];
+    /* 대분류 구분 배너 */
+    var divider = document.createElement('div');
+    divider.id = 'tab-section-'+tabId;
+    divider.dataset.tabid = tabId;
+    divider.style.cssText = 'display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:11px 18px;border-radius:12px;background:'+TAB_BG[tabId]+';border-left:5px solid '+TAB_COLORS[tabId]+';';
+    var fnCount = tabData.subs.reduce(function(s,sub){return s+sub.fns.length;},0);
+    divider.innerHTML = '<span style="background:'+TAB_COLORS[tabId]+';color:#fff;font-weight:900;font-size:13px;padding:3px 14px;border-radius:7px;font-family:JetBrains Mono,monospace">'+tabId.toUpperCase()+'</span>'+
+      '<span style="font-size:16px;font-weight:800;color:'+TAB_COLORS[tabId]+'">'+tabData.label+'</span>'+
+      '<span style="font-size:11px;color:var(--text-muted);margin-left:4px">— '+fnCount+'개 함수</span>';
+    allContent.appendChild(divider);
+
+    /* tab-grid 래퍼 생성 */
+    var grid = document.createElement('div');
+    grid.className = 'tab-grid';
+    grid.id = 'grid-'+tabId;
+    grid.dataset.tabid = tabId;
+    allContent.appendChild(grid);
+
+    tabData.subs.forEach(function(sub){
+      var sec = document.createElement('div');
+      sec.className = 'sub-section '+sub.gc;
+      sec.id = 'sub-'+sub.id;
+      sec.dataset.tabid = tabId;
+      sec.dataset.subid = sub.id.toLowerCase();
+      sec.dataset.kr = sub.kr;
+      sec.style.marginBottom = '0';
+
+      var head = '<div class="sub-head">'+
+        '<span class="sub-id">'+sub.id+'</span>'+
+        '<span class="sub-kr">'+sub.emoji+' '+sub.kr+'</span>'+
+        '<span class="sub-mod">'+sub.mod+'</span>'+
+        '<span class="sub-cnt">'+sub.fns.length+'개</span></div>';
+
+      var body = '';
+      if(VIEW === 'card'){
+        body = '<div class="fn-table-wrap">';
+        sub.fns.forEach(function(fn, idx){
+          var fnMod = fn.mod || sub.mod;
+          var code = plainCode(fnMod, fn.fn, fn.args, fn.attr);
+          body += '<div class="fn-row" data-row data-desc="'+esc(fn.desc)+'" data-fn="'+esc(fn.fn)+'" data-code="'+esc(code)+'">'+
+            '<span class="fn-num">'+(idx+1)+'</span>'+
+            thumbHTML(fn.fn,'fn-thumb',fn.thumb)+
+            '<span class="fn-desc">'+fn.desc+'</span>'+
+            '<span class="fn-code-wrap">'+coloredCode(fnMod, fn.fn, fn.args, fn.attr)+'</span>'+
+            '<button class="copy-btn" data-copy="1">복사</button>'+
+            '</div>';
+        });
+        body += '</div>';
+      } else {
+        body = '<div class="tbl-wrap"><table class="fn-tbl"><thead><tr>'+
+          '<th style="width:32px">#</th><th style="width:54px">미리보기</th>'+
+          '<th style="min-width:120px">기능</th><th>전체 코드</th><th style="width:68px"></th></tr></thead><tbody>';
+        sub.fns.forEach(function(fn, idx){
+          var fnMod = fn.mod || sub.mod;
+          var code = plainCode(fnMod, fn.fn, fn.args, fn.attr);
+          body += '<tr data-row data-desc="'+esc(fn.desc)+'" data-fn="'+esc(fn.fn)+'" data-code="'+esc(code)+'">'+
+            '<td class="td-num">'+(idx+1)+'</td>'+
+            '<td class="td-thumb">'+thumbHTML(fn.fn,'td-thumb-wrap',fn.thumb)+'</td>'+
+            '<td class="td-desc">'+fn.desc+'</td>'+
+            '<td><code class="td-code">'+coloredCode(fnMod, fn.fn, fn.args, fn.attr)+'</code></td>'+
+            '<td><button class="td-copy" data-copy="1">복사</button></td></tr>';
+        });
+        body += '</tbody></table></div>';
+      }
+      sec.innerHTML = head + body;
+      grid.appendChild(sec);
+    });
+  });
+}
+
+function renderTab(tabId){ /* no-op: use renderAll */ }
+
+function applySearch(){
+  var q = QUERY;
+  var tab = CURRENT_TAB;
+  var totalVisible = 0;
+  var allContent = document.getElementById('allContent');
+  if(!allContent) return;
+
+  /* 대분류 배너 + grid 표시/숨김 */
+  ['a','b','c','d'].forEach(function(t){
+    var div = document.getElementById('tab-section-'+t);
+    if(div) div.style.display = (tab==='all'||tab===t) ? '' : 'none';
+    var grd = document.getElementById('grid-'+t);
+    if(grd) grd.style.display = (tab==='all'||tab===t) ? '' : 'none';
+  });
+
+  var secs = allContent.querySelectorAll('.sub-section');
+  secs.forEach(function(sec){
+    var secTab = sec.dataset.tabid;
+    var tabMatch = (tab==='all' || tab===secTab);
+    if(!tabMatch){ sec.style.display='none'; return; }
+
+    var gkr = (sec.dataset.kr||'').toLowerCase();
+    var gid = (sec.dataset.subid||'').toLowerCase();
+    var rows = sec.querySelectorAll('[data-row]');
+    var any = false;
+    rows.forEach(function(row){
+      var m = !q || gkr.includes(q) || gid.includes(q) ||
+        (row.dataset.desc||'').toLowerCase().includes(q) ||
+        (row.dataset.fn||'').toLowerCase().includes(q) ||
+        (row.dataset.code||'').toLowerCase().includes(q);
+      row.style.display = m ? '' : 'none';
+      if(m){ any=true; totalVisible++; }
+    });
+    if(!q || gkr.includes(q)||gid.includes(q)){
+      rows.forEach(function(r){r.style.display='';});
+      if(!q) totalVisible += rows.length;
+      any = true;
+    }
+    sec.style.display = (!q || any) ? '' : 'none';
+  });
+
+  var chip = document.getElementById('statChip');
+  if(!q && tab==='all'){
+    var total=0;
+    Object.keys(TABS).forEach(function(k){ TABS[k].subs.forEach(function(s){total+=s.fns.length;}); });
+    chip.textContent = '전체 '+total+'개 함수';
+  } else if(!q){
+    var total2=0;
+    TABS[tab].subs.forEach(function(s){total2+=s.fns.length;});
+    chip.textContent = tab.toUpperCase()+' — '+total2+'개 함수';
+  } else {
+    chip.textContent = '검색 결과: '+totalVisible+'개';
+  }
+}
+
+function switchTab(id){
+  CURRENT_TAB = id;
+  ['all','a','b','c','d'].forEach(function(t){
+    var btn = document.getElementById('tab-'+t);
+    if(btn) btn.className = 'main-tab'+(t===id?' on-'+t:'');
+  });
+  applySearch();
+}
+
+function setView(v){
+  VIEW = v;
+  document.getElementById('btnCard').classList.toggle('on',v==='card');
+  document.getElementById('btnTable').classList.toggle('on',v==='table');
+  renderAll();
+  applySearch();
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  renderAll();
+  switchTab('all');
+  document.getElementById('searchInput').addEventListener('input', function(){
+    QUERY = this.value.trim().toLowerCase();
+    applySearch();
+  });
+  /* 이벤트 위임: 복사 버튼 클릭 처리 */
+  document.getElementById('allContent').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy]');
+    if(!btn) return;
+    var row = btn.closest('[data-code]');
+    if(!row) return;
+    var code = row.dataset.code;
+    navigator.clipboard.writeText(code).catch(function(){});
+    var orig = btn.textContent;
+    btn.textContent = '✓ 복사됨';
+    setTimeout(function(){ btn.textContent = orig; }, 1400);
+  });
+});
+
+</script>
+</body>
+</html>

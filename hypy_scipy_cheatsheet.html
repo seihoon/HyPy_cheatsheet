@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyPy SciPy 함수 치트 시트</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+[data-theme="light"]{
+  --bg:#f2f5f9;--bg2:#ffffff;--bg3:#eaeff5;--border:#d0d7e3;
+  --text:#1a202c;--text-sub:#4a5568;--text-muted:#8896a8;
+  --shadow:0 2px 10px rgba(0,0,0,.07);--shadow-hover:0 6px 24px rgba(0,0,0,.11);
+  --accent:#0068d6;--accent-bg:rgba(0,104,214,.08);
+  --code-bg:#e8f0ff;--code-text:#004ab8;--args-text:#b45309;--mod-color:#15803d;
+  --nav-bg:#fff;--hdr-bg:#fff;--row-hover:#edf3ff;--tb-head:#f2f5f9;
+  --toggle-bg:#e2e8f0;--toggle-txt:#4a5568;
+  --svg-bg:#f8faff;--svg-axis:#cbd5e1;
+  --s1:#3b82f6;--s2:#10b981;--s3:#f59e0b;--s4:#ef4444;--s5:#8b5cf6;--s6:#0d9488;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--bg2:#161b22;--bg3:#1c2330;--border:#30363d;
+  --text:#e6edf3;--text-sub:#adbac7;--text-muted:#8b949e;
+  --shadow:0 2px 10px rgba(0,0,0,.4);--shadow-hover:0 6px 24px rgba(0,0,0,.5);
+  --accent:#58a6ff;--accent-bg:rgba(88,166,255,.1);
+  --code-bg:rgba(88,166,255,.1);--code-text:#79c0ff;--args-text:#ffa657;--mod-color:#7ee787;
+  --nav-bg:#161b22;--hdr-bg:#0d1117;--row-hover:rgba(88,166,255,.06);--tb-head:#1c2330;
+  --toggle-bg:#21262d;--toggle-txt:#8b949e;
+  --svg-bg:#1c2330;--svg-axis:#374151;
+  --s1:#60a5fa;--s2:#34d399;--s3:#fbbf24;--s4:#f87171;--s5:#a78bfa;--s6:#2dd4bf;
+}
+[data-theme="light"] .gb1{--gc:#0284c7;--gcbg:#e0f2fe;--gcbr:#7dd3fc;}
+[data-theme="light"] .gb2{--gc:#059669;--gcbg:#d1fae5;--gcbr:#6ee7b7;}
+[data-theme="light"] .gb3{--gc:#7c3aed;--gcbg:#ede9fe;--gcbr:#c4b5fd;}
+[data-theme="light"] .gb4{--gc:#dc2626;--gcbg:#fee2e2;--gcbr:#fca5a5;}
+[data-theme="light"] .gb5{--gc:#d97706;--gcbg:#fef3c7;--gcbr:#fcd34d;}
+[data-theme="light"] .gb6{--gc:#0d9488;--gcbg:#ccfbf1;--gcbr:#5eead4;}
+[data-theme="light"] .gb7{--gc:#db2777;--gcbg:#fce7f3;--gcbr:#f9a8d4;}
+[data-theme="light"] .gb8{--gc:#9333ea;--gcbg:#f3e8ff;--gcbr:#d8b4fe;}
+[data-theme="light"] .gb9{--gc:#1d4ed8;--gcbg:#dbeafe;--gcbr:#93c5fd;}
+[data-theme="light"] .gba{--gc:#ea580c;--gcbg:#ffedd5;--gcbr:#fdba74;}
+[data-theme="light"] .gbb{--gc:#15803d;--gcbg:#dcfce7;--gcbr:#86efac;}
+[data-theme="light"] .gbc{--gc:#be185d;--gcbg:#fce7f3;--gcbr:#f9a8d4;}
+[data-theme="dark"] .gb1{--gc:#38bdf8;--gcbg:#0c2336;--gcbr:rgba(56,189,248,.3);}
+[data-theme="dark"] .gb2{--gc:#34d399;--gcbg:#082218;--gcbr:rgba(52,211,153,.3);}
+[data-theme="dark"] .gb3{--gc:#a78bfa;--gcbg:#1a1030;--gcbr:rgba(167,139,250,.3);}
+[data-theme="dark"] .gb4{--gc:#f87171;--gcbg:#2a1010;--gcbr:rgba(248,113,113,.3);}
+[data-theme="dark"] .gb5{--gc:#fbbf24;--gcbg:#241c06;--gcbr:rgba(251,191,36,.3);}
+[data-theme="dark"] .gb6{--gc:#2dd4bf;--gcbg:#061e1c;--gcbr:rgba(45,212,191,.3);}
+[data-theme="dark"] .gb7{--gc:#f472b6;--gcbg:#280d1c;--gcbr:rgba(244,114,182,.3);}
+[data-theme="dark"] .gb8{--gc:#c084fc;--gcbg:#1a0e2e;--gcbr:rgba(192,132,252,.3);}
+[data-theme="dark"] .gb9{--gc:#818cf8;--gcbg:#0a1030;--gcbr:rgba(129,140,248,.3);}
+[data-theme="dark"] .gba{--gc:#fb923c;--gcbg:#261206;--gcbr:rgba(251,146,60,.3);}
+[data-theme="dark"] .gbb{--gc:#86efac;--gcbg:#081a10;--gcbr:rgba(134,239,172,.3);}
+[data-theme="dark"] .gbc{--gc:#f9a8d4;--gcbg:#240e1a;--gcbr:rgba(249,168,212,.3);}
+
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:13px;line-height:1.55;transition:background .25s,color .25s;}
+.top-header{background:var(--hdr-bg);border-bottom:1px solid var(--border);padding:0 28px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:var(--shadow);transition:background .25s;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-badge{width:36px;height:36px;background:linear-gradient(135deg,#0068d6,#004aad);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:11px;color:#fff;line-height:1.1;text-align:center;flex-shrink:0;}
+.logo-name{font-size:17px;font-weight:900;color:var(--accent);letter-spacing:-.5px;}
+.logo-sub{font-size:10px;color:var(--text-muted);font-weight:300;}
+.hdr-right{display:flex;align-items:center;gap:10px;}
+.theme-switch{display:flex;background:var(--toggle-bg);border-radius:22px;padding:3px;gap:2px;border:1px solid var(--border);}
+.t-btn{border:none;background:none;cursor:pointer;padding:5px 14px;border-radius:18px;font-size:12px;font-weight:600;color:var(--toggle-txt);transition:all .2s;font-family:'Noto Sans KR',sans-serif;}
+.t-btn.on{background:var(--accent);color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.18);}
+.pill{background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent);padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;opacity:.75;}
+.nav-bar{background:var(--nav-bg);border-bottom:1px solid var(--border);padding:0 28px;display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:58px;z-index:200;transition:background .25s;}
+.nav-bar::-webkit-scrollbar{display:none;}
+.nav-tab{padding:9px 11px;font-size:11px;font-weight:600;color:var(--text-muted);cursor:pointer;border:none;border-bottom:2.5px solid transparent;background:none;white-space:nowrap;transition:all .18s;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:4px;}
+.nav-tab:hover{color:var(--text);background:var(--row-hover);}
+.nav-tab.on{color:var(--accent);border-bottom-color:var(--accent);}
+.ndot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.toolbar{display:flex;align-items:center;gap:12px;padding:12px 28px;flex-wrap:wrap;background:var(--bg);border-bottom:1px solid var(--border);transition:background .25s;}
+.view-toggle{display:flex;background:var(--toggle-bg);border:1px solid var(--border);border-radius:9px;overflow:hidden;}
+.view-btn{padding:7px 17px;font-size:12px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--toggle-txt);transition:all .2s;font-family:'Noto Sans KR',sans-serif;display:flex;align-items:center;gap:6px;}
+.view-btn.on{background:var(--accent);color:#fff;}
+.view-btn:not(.on):hover{background:var(--row-hover);color:var(--text);}
+.search-box{flex:1;max-width:460px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 14px 8px 38px;color:var(--text);font-size:13px;font-family:'Noto Sans KR',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='%238896a8' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;}
+.search-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);}
+.search-box::placeholder{color:var(--text-muted);}
+.stats-wrap{display:flex;gap:20px;margin-left:auto;align-items:center;}
+.stat-item{text-align:center;}
+.stat-num{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--accent);display:block;line-height:1.1;}
+.stat-lbl{font-size:10px;color:var(--text-muted);}
+#mainContent{padding:22px 28px 60px;}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:18px;}
+.group-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,background .25s;scroll-margin-top:130px;}
+.group-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);}
+.card-head{padding:13px 18px 12px;border-bottom:2px solid var(--gcbr);background:var(--gcbg);display:flex;align-items:center;gap:10px;transition:background .25s;}
+.card-emoji{font-size:22px;line-height:1;flex-shrink:0;}
+.card-id-badge{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:800;color:var(--gc);background:var(--bg2);border:2px solid var(--gc);padding:2px 10px;border-radius:7px;flex-shrink:0;min-width:46px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.card-tkr{font-size:13px;font-weight:700;color:var(--text);}
+.card-ten{font-size:10px;color:var(--text-muted);margin-top:1px;}
+.card-cnt{margin-left:auto;font-size:10px;font-weight:600;color:var(--gc);background:var(--bg2);border:1px solid var(--gcbr);padding:2px 8px;border-radius:10px;flex-shrink:0;}
+.card-body{padding:4px 0;}
+.fn-row{display:flex;align-items:center;gap:8px;padding:5px 14px;border-bottom:1px solid var(--border);transition:background .12s;min-height:44px;}
+.fn-row:last-child{border-bottom:none;}
+.fn-row:hover{background:var(--row-hover);}
+.fn-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--gc);background:var(--gcbg);border:1px solid var(--gcbr);min-width:20px;height:18px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fn-thumb{width:44px;height:34px;flex-shrink:0;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--svg-bg);display:flex;align-items:center;justify-content:center;}
+.fn-thumb svg{width:40px;height:30px;}
+.fn-desc{font-size:11.5px;color:var(--text-sub);font-weight:500;min-width:130px;flex-shrink:0;}
+.fn-code-wrap{font-family:'JetBrains Mono',monospace;font-size:11px;background:var(--code-bg);border-radius:5px;padding:3px 8px;display:inline-flex;align-items:baseline;flex:1;overflow:hidden;min-width:0;white-space:nowrap;}
+.c-mod{color:var(--mod-color);font-weight:700;}
+.c-dot{color:var(--text-muted);}
+.c-fn{color:var(--code-text);font-weight:600;}
+.c-par{color:var(--text-muted);}
+.c-arg{color:var(--args-text);}
+.copy-btn{opacity:0;border:1px solid var(--border);background:var(--bg3);color:var(--text-muted);padding:2px 7px;border-radius:5px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .15s;flex-shrink:0;white-space:nowrap;}
+.fn-row:hover .copy-btn{opacity:1;}
+.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+.tbl-section{margin-bottom:28px;scroll-margin-top:130px;}
+.sec-head{display:flex;align-items:center;gap:12px;padding:13px 20px 12px;border-radius:12px 12px 0 0;border:1px solid var(--gcbr);border-bottom:none;background:var(--gcbg);transition:background .25s;}
+.sec-emoji{font-size:24px;}
+.sec-id-badge{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:800;color:var(--gc);background:var(--bg2);border:2px solid var(--gc);padding:3px 12px;border-radius:8px;}
+.sec-tkr{font-size:14px;font-weight:700;color:var(--text);}
+.sec-ten{font-size:10.5px;color:var(--text-muted);margin-top:1px;}
+.sec-cnt{margin-left:auto;font-size:11px;font-weight:600;color:var(--gc);background:var(--bg2);border:1px solid var(--gcbr);padding:3px 10px;border-radius:12px;}
+.fn-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;overflow:hidden;background:var(--bg2);}
+.fn-table thead th{background:var(--tb-head);padding:8px 12px;text-align:left;font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:.7px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.fn-table tbody tr{border-bottom:1px solid var(--border);transition:background .12s;}
+.fn-table tbody tr:last-child{border-bottom:none;}
+.fn-table tbody tr:hover{background:var(--row-hover);}
+.fn-table td{padding:7px 12px;vertical-align:middle;}
+.td-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--gc);text-align:center;width:32px;}
+.td-thumb{width:52px;}
+.td-thumb-wrap{width:46px;height:36px;border-radius:5px;overflow:hidden;border:1px solid var(--border);background:var(--svg-bg);display:flex;align-items:center;justify-content:center;}
+.td-thumb-wrap svg{width:42px;height:32px;}
+.td-desc{font-size:12px;font-weight:500;color:var(--text-sub);min-width:130px;}
+.td-code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--code-bg);padding:4px 10px;border-radius:6px;white-space:nowrap;display:inline-flex;align-items:baseline;}
+.td-copy{opacity:0;border:1px solid var(--border);background:var(--bg3);color:var(--text-muted);padding:2px 8px;border-radius:5px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all .15s;white-space:nowrap;}
+tr:hover .td-copy{opacity:1;}
+.td-copy:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+@media(max-width:768px){.top-header,.nav-bar,.toolbar,#mainContent{padding-left:14px;padding-right:14px;}.stats-wrap{display:none;}.card-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="top-header">
+  <div class="logo-wrap">
+    <div class="logo-badge">Hy<br>Py</div>
+    <div><div class="logo-name">HyPy</div><div class="logo-sub">CodeBridge AI</div></div>
+  </div>
+  <div class="hdr-right">
+    <div class="theme-switch">
+      <button class="t-btn on" id="btnLight" onclick="setTheme('light')">☀️ White</button>
+      <button class="t-btn"   id="btnDark"  onclick="setTheme('dark')">🌙 Black</button>
+    </div>
+    <span class="pill">B1 ~ Bc · SciPy</span>
+  </div>
+</header>
+<nav class="nav-bar" id="navBar"></nav>
+<div class="toolbar">
+  <div class="view-toggle">
+    <button class="view-btn on" id="btnCard"  onclick="setView('card')">⊞ 카드뷰</button>
+    <button class="view-btn"   id="btnTable" onclick="setView('table')">☰ 테이블뷰</button>
+  </div>
+  <input class="search-box" id="searchInput" type="text" placeholder="🔍  기능명 · 함수명으로 검색 (예: ttest, fft, OLS, linalg)">
+  <div class="stats-wrap">
+    <div class="stat-item"><span class="stat-num" id="cntAll">0</span><span class="stat-lbl">전체 함수</span></div>
+    <div class="stat-item"><span class="stat-num">12</span><span class="stat-lbl">그룹</span></div>
+    <div class="stat-item"><span class="stat-num" id="cntVis">0</span><span class="stat-lbl">표시 중</span></div>
+  </div>
+</div>
+<main id="mainContent"></main>
+
+<script>
+/* ══════════════════════════════════════
+   SVG THUMBNAILS  (40×30 viewBox)
+══════════════════════════════════════ */
+const T = {};
+const BG = `<rect width="40" height="30" fill="var(--svg-bg)"/>`;
+const AX = (x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--svg-axis)" stroke-width="1"/>`;
+const NRM = (cx,s1,s2,op)=>`<path d="M${cx-14},${28-0} Q${cx-10},${28-s1} ${cx-6},${28-s2*2} Q${cx-2},${28-s1*3} ${cx},${28-s1*3.5} Q${cx+2},${28-s1*3} ${cx+6},${28-s2*2} Q${cx+10},${28-s1} ${cx+14},${28-0}" fill="${op||'var(--s1)'}" opacity=".18" stroke="none"/>
+<path d="M${cx-14},${28} Q${cx-10},${28-s1} ${cx-6},${28-s2*2} Q${cx-2},${28-s1*3} ${cx},${28-s1*3.5} Q${cx+2},${28-s1*3} ${cx+6},${28-s2*2} Q${cx+10},${28-s1} ${cx+14},${28}" fill="none" stroke="${op||'var(--s1)'}" stroke-width="1.6" stroke-linecap="round"/>`;
+
+/* ── B1: 통계 검정 ── */
+T.ttest_ind = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,28,36,28)}
+  ${NRM(13,3,5,'var(--s1)')}
+  ${NRM(25,3,5,'var(--s2)')}
+  <line x1="20" y1="5" x2="20" y2="28" stroke="var(--s4)" stroke-width="1.2" stroke-dasharray="2,1.5"/>
+  <text x="10" y="9" text-anchor="middle" font-size="4" fill="var(--s1)">G1</text>
+  <text x="28" y="9" text-anchor="middle" font-size="4" fill="var(--s2)">G2</text>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">독립표본 t</text>
+</svg>`;
+
+T.ttest_rel = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,28,36,28)}
+  ${[5,10,15,20,25,30,35].map((x,i)=>{
+    const b=[22,18,24,16,20,14,19][i], a=[18,14,20,12,16,10,15][i];
+    return `<circle cx="${x}" cy="${28-b}" r="1.8" fill="var(--s1)" opacity=".8"/>
+    <circle cx="${x}" cy="${28-a}" r="1.8" fill="var(--s2)" opacity=".8"/>
+    <line x1="${x}" y1="${28-b}" x2="${x}" y2="${28-a}" stroke="var(--s4)" stroke-width=".8" stroke-dasharray="1.5,1"/>`;
+  }).join('')}
+  <text x="4"  y="5" font-size="3.5" fill="var(--s1)">전</text>
+  <text x="4"  y="9" font-size="3.5" fill="var(--s2)">후</text>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">대응표본 t</text>
+</svg>`;
+
+T.ttest_1samp = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,28,36,28)}
+  ${NRM(20,3,5,'var(--s1)')}
+  <line x1="24" y1="4" x2="24" y2="28" stroke="var(--s3)" stroke-width="1.5" stroke-dasharray="2,1.5"/>
+  <text x="25" y="8" font-size="3.5" fill="var(--s3)">μ₀</text>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">단일표본 t</text>
+</svg>`;
+
+T.pearsonr = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  ${[5,10,14,19,23,28,33].map((x,i)=>{
+    const y=26-[3,5,7,10,12,15,17][i]*1.3;
+    return `<circle cx="${x}" cy="${y}" r="2" fill="var(--s1)" opacity=".8"/>`;
+  }).join('')}
+  <line x1="5" y1="24" x2="34" y2="7" stroke="var(--s4)" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+  <text x="30" y="5" font-size="3.5" fill="var(--s4)">r</text>
+  <text x="20" y="29.5" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">피어슨 r</text>
+</svg>`;
+
+T.linregress = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  ${[5,9,14,18,23,28,32].map((x,i)=>{
+    const y=26-[2,4,5,8,9,11,13][i]*1.5;
+    return `<circle cx="${x}" cy="${y}" r="1.8" fill="var(--s1)" opacity=".8"/>`;
+  }).join('')}
+  <line x1="4" y1="25" x2="35" y2="7" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s2)">선형회귀 y=ax+b</text>
+</svg>`;
+
+T.shapiro = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(20,4,20,26)}
+  ${NRM(20,4,6,'var(--s1)')}
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s1)">정규성 검정 W</text>
+  <text x="5"  y="24" font-size="3.5" fill="var(--s4)">p</text>
+  <text x="5"  y="28" font-size="3.5" fill="var(--s4)">val</text>
+</svg>`;
+
+T.anderson = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}
+  ${NRM(20,4,6,'var(--s5)')}
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s5)">Anderson-Darling</text>
+  ${[0.1,0.05,0.025,0.01].map((p,i)=>`<line x1="${10+i*6}" y1="22" x2="${10+i*6}" y2="26" stroke="var(--s3)" stroke-width=".8"/>
+  <text x="${10+i*6}" y="29.5" text-anchor="middle" font-size="3" fill="var(--s3)">${p}</text>`).join('')}
+</svg>`;
+
+T.wilcoxon = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,28,36,28)}
+  ${[5,11,17,23,29,35].map((x,i)=>{
+    const diff=[-2,3,-1,4,2,-3][i];
+    return `<rect x="${x-2}" y="${diff>0?28-diff*2.5:28}" width="4" height="${Math.abs(diff)*2.5}" rx=".5" fill="${diff>0?'var(--s2)':'var(--s4)'}" opacity=".8"/>`;
+  }).join('')}
+  <line x1="4" y1="28" x2="36" y2="28" stroke="var(--svg-axis)" stroke-width="1"/>
+  <text x="20" y="4" text-anchor="middle" font-size="3.5" fill="var(--s6)">윌콕슨 부호순위</text>
+</svg>`;
+
+T.bartlett = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,28,36,28)}
+  ${[8,20,32].map((cx,i)=>{
+    const s=[3,5,3.5][i];
+    return `${NRM(cx,s,s,['var(--s1)','var(--s2)','var(--s3)'][i])}
+    <text x="${cx}" y="${28-s*3.8}" text-anchor="middle" font-size="3.5" fill="${['var(--s1)','var(--s2)','var(--s3)'][i]}">G${i+1}</text>`;
+  }).join('')}
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">Bartlett 등분산</text>
+</svg>`;
+
+T.fligner = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,28,36,28)}
+  ${[8,20,32].map((cx,i)=>{
+    const s=[3,4.5,3.2][i];
+    return `${NRM(cx,s,s,['var(--s1)','var(--s3)','var(--s5)'][i])}
+    <text x="${cx}" y="${28-s*3.8}" text-anchor="middle" font-size="3.5" fill="${['var(--s1)','var(--s3)','var(--s5)'][i]}">G${i+1}</text>`;
+  }).join('')}
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">Fligner 등분산</text>
+</svg>`;
+
+T.levene = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 박스플롯 3개 (분산 비교) -->
+  ${[8,20,32].map((cx,i)=>{
+    const w=5, h=[10,7,12][i], m=18;
+    return `<line x1="${cx}" y1="${m-h-3}" x2="${cx}" y2="${m-h}" stroke="var(--svg-axis)" stroke-width="1"/>
+    <rect x="${cx-w/2}" y="${m-h}" width="${w}" height="${h*2}" rx=".5" fill="${['var(--s1)','var(--s2)','var(--s3)'][i]}" opacity=".4" stroke="${['var(--s1)','var(--s2)','var(--s3)'][i]}" stroke-width="1"/>
+    <line x1="${cx-w/2}" y1="${m}" x2="${cx+w/2}" y2="${m}" stroke="${['var(--s1)','var(--s2)','var(--s3)'][i]}" stroke-width="1.5"/>
+    <line x1="${cx}" y1="${m+h}" x2="${cx}" y2="${m+h+3}" stroke="var(--svg-axis)" stroke-width="1"/>`;
+  }).join('')}
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">Levene 등분산</text>
+  ${AX(4,28,36,28)}
+</svg>`;
+
+T.chisquare = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  <!-- 카이제곱 분포 -->
+  <path d="M5,25 Q8,26 10,22 Q13,16 16,12 Q19,9 22,8 Q25,9 28,12 Q31,16 34,22 Q36,25 37,25" fill="var(--s5)" opacity=".15"/>
+  <path d="M5,25 Q8,26 10,22 Q13,16 16,12 Q19,9 22,8 Q25,9 28,12 Q31,16 34,22 Q36,25 37,25" fill="none" stroke="var(--s5)" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="4" fill="var(--s5)">χ² 검정</text>
+</svg>`;
+
+T.chi2_contingency = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 분할표 (2×3) -->
+  ${[[0,0,12],[0,1,8],[0,2,5],[1,0,6],[1,1,14],[1,2,9]].map(([r,c,v])=>`
+  <rect x="${5+c*11}" y="${8+r*10}" width="10" height="9" rx=".5" fill="var(--s5)" opacity="${.3+v*.03}"/>
+  <text x="${10+c*11}" y="${13.5+r*10}" text-anchor="middle" font-size="4" fill="var(--text-sub)">${v}</text>`).join('')}
+  <text x="20" y="5.5" text-anchor="middle" font-size="3.5" fill="var(--s5)">χ² 독립성</text>
+  <text x="20" y="28.5" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">분할표</text>
+</svg>`;
+
+/* ── B2: 기술통계 ── */
+T.variation = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}
+  ${NRM(20,4,6,'var(--s2)')}
+  <line x1="14" y1="5" x2="14" y2="26" stroke="var(--s4)" stroke-width="1" stroke-dasharray="2,1.5"/>
+  <line x1="26" y1="5" x2="26" y2="26" stroke="var(--s4)" stroke-width="1" stroke-dasharray="2,1.5"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">CV = σ/μ</text>
+</svg>`;
+
+T.skew = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}
+  <!-- 왜도 분포 (오른쪽 꼬리) -->
+  <path d="M5,26 Q7,26 9,22 Q11,16 13,11 Q15,8 17,7 Q20,7 23,11 Q26,16 30,22 Q33,25 37,26" fill="var(--s3)" opacity=".15"/>
+  <path d="M5,26 Q7,26 9,22 Q11,16 13,11 Q15,8 17,7 Q20,7 23,11 Q26,16 30,22 Q33,25 37,26" fill="none" stroke="var(--s3)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="16" y1="7" x2="16" y2="26" stroke="var(--s1)" stroke-width="1" stroke-dasharray="2,1"/>
+  <text x="15" y="5.5" font-size="3" fill="var(--s1)">μ</text>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s3)">왜도 (skewness)</text>
+</svg>`;
+
+T.kurtosis = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}
+  <!-- 첨예한 분포 -->
+  <path d="M4,26 Q8,26 12,23 Q16,18 18,12 Q19,8 20,5 Q21,8 22,12 Q24,18 28,23 Q32,26 36,26" fill="var(--s4)" opacity=".15"/>
+  <path d="M4,26 Q8,26 12,23 Q16,18 18,12 Q19,8 20,5 Q21,8 22,12 Q24,18 28,23 Q32,26 36,26" fill="none" stroke="var(--s4)" stroke-width="2" stroke-linecap="round"/>
+  <!-- 일반 분포 비교 -->
+  <path d="M4,26 Q9,26 13,23 Q17,20 20,17 Q23,20 27,23 Q31,26 36,26" fill="none" stroke="var(--s1)" stroke-width="1" stroke-dasharray="2,1.5" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">첨도 (kurtosis)</text>
+</svg>`;
+
+T.describe = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${['count','mean','std','min','max'].map((label,i)=>`
+  <rect x="3" y="${3+i*4.8}" width="17" height="4" rx=".5" fill="var(--s2)" opacity="${.4+i*.1}"/>
+  <text x="11.5" y="${6+i*4.8}" text-anchor="middle" font-size="3.5" fill="white">${label}</text>
+  <rect x="22" y="${3+i*4.8}" width="16" height="4" rx=".5" fill="var(--svg-axis)" opacity=".3"/>
+  <text x="30" y="${6+i*4.8}" text-anchor="middle" font-size="3.5" fill="var(--text-sub)">${['100','5.2','1.3','1.0','9.9'][i]}</text>`).join('')}
+</svg>`;
+
+/* ── B3: FFT 푸리에 ── */
+T.fft = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,15,36,15)}
+  <!-- 시간 도메인 복합파 -->
+  <path d="M4,15 Q6,10 8,15 Q10,20 12,15 Q14,8 16,15 Q18,22 20,15 Q22,9 24,15 Q26,20 28,15 Q30,11 32,15 Q34,19 36,15" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="4" y="5" font-size="3.5" fill="var(--s1)">time</text>
+  <!-- 화살표 -->
+  <text x="20" y="22" text-anchor="middle" font-size="3.5" fill="var(--s4)">↓ FFT</text>
+  <!-- 주파수 도메인 스파이크 -->
+  ${[6,11,18,26].map((x,i)=>`<line x1="${x}" y1="25" x2="${x}" y2="${29-[6,8,5,4][i]}" stroke="var(--s2)" stroke-width="${[2,2.5,1.5,1.2][i]}" stroke-linecap="round"/>`).join('')}
+  <text x="33" y="28" font-size="3.5" fill="var(--s2)">freq</text>
+</svg>`;
+
+T.ifft = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 주파수 스파이크 -->
+  ${[5,10,17,25].map((x,i)=>`<line x1="${x}" y1="13" x2="${x}" y2="${17-[6,8,5,4][i]}" stroke="var(--s2)" stroke-width="${[2,2.5,1.5,1.2][i]}" stroke-linecap="round"/>`).join('')}
+  ${AX(4,13,36,13)}
+  <text x="33" y="12" font-size="3.5" fill="var(--s2)">freq</text>
+  <text x="20" y="18" text-anchor="middle" font-size="3.5" fill="var(--s4)">↓ IFFT</text>
+  <!-- 복원 신호 -->
+  ${AX(4,28,36,28)}
+  <path d="M4,28 Q6,22 8,28 Q10,34 12,28 Q14,21 16,28 Q18,35 20,28 Q22,22 24,28 Q26,33 28,28 Q30,24 32,28 Q34,31 36,28" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>`;
+
+T.fft2 = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 2D 이미지 → 주파수 도메인 -->
+  ${[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]].map(([r,c])=>{
+    const v=Math.abs(Math.sin((r+c)*1.2));
+    return `<rect x="${3+c*5}" y="${3+r*5}" width="4.5" height="4.5" rx=".3" fill="var(--s3)" opacity="${.2+v*.7}"/>`;
+  }).join('')}
+  <text x="11" y="19" text-anchor="middle" font-size="3.5" fill="var(--s3)">이미지</text>
+  <text x="22" y="11" text-anchor="middle" font-size="5" fill="var(--s4)">→</text>
+  ${[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]].map(([r,c])=>{
+    const v=(r===1&&c===1)?1:(r+c===2)?0.7:0.2;
+    return `<rect x="${26+c*4}" y="${3+r*5}" width="3.5" height="4.5" rx=".3" fill="var(--s5)" opacity="${v}"/>`;
+  }).join('')}
+  <text x="29" y="19" text-anchor="middle" font-size="3.5" fill="var(--s5)">주파수</text>
+</svg>`;
+
+T.ifft2 = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]].map(([r,c])=>{
+    const v=(r===1&&c===1)?1:(r+c===2)?0.7:0.2;
+    return `<rect x="${3+c*4}" y="${3+r*5}" width="3.5" height="4.5" rx=".3" fill="var(--s5)" opacity="${v}"/>`;
+  }).join('')}
+  <text x="10" y="19" text-anchor="middle" font-size="3.5" fill="var(--s5)">주파수</text>
+  <text x="20" y="11" text-anchor="middle" font-size="5" fill="var(--s4)">→</text>
+  ${[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]].map(([r,c])=>{
+    const v=Math.abs(Math.sin((r+c)*1.2));
+    return `<rect x="${24+c*5}" y="${3+r*5}" width="4.5" height="4.5" rx=".3" fill="var(--s3)" opacity="${.2+v*.7}"/>`;
+  }).join('')}
+  <text x="31" y="19" text-anchor="middle" font-size="3.5" fill="var(--s3)">이미지</text>
+</svg>`;
+
+T.stft = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 스펙트로그램 스타일 -->
+  ${[0,1,2,3,4,5].map(t=>[0,1,2,3,4].map(f=>{
+    const v=Math.abs(Math.sin(t*0.8+f*0.5));
+    return `<rect x="${4+t*5.5}" y="${4+f*4.5}" width="5" height="4" rx=".3" fill="var(--s1)" opacity="${v*.9}"/>`;
+  }).join('')).join('')}
+  <text x="4" y="3" font-size="3" fill="var(--text-muted)">freq</text>
+  <text x="33" y="28" font-size="3" fill="var(--text-muted)">time</text>
+  <text x="20" y="29" text-anchor="middle" font-size="3.5" fill="var(--s1)">단시간 푸리에</text>
+</svg>`;
+
+/* ── B4: Signal ── */
+T.spectrogram = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 스펙트로그램 히트맵 -->
+  ${[0,1,2,3,4,5].map(t=>[0,1,2,3].map(f=>{
+    const v=f===1&&t>1&&t<5?0.95:f===2&&t>3?0.8:Math.random()*0.3+0.1;
+    return `<rect x="${3+t*6}" y="${5+f*5}" width="5.5" height="4.5" rx=".3" fill="var(--s4)" opacity="${Math.min(v,1)}"/>`;
+  }).join('')).join('')}
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">스펙트로그램</text>
+  <text x="4" y="28" font-size="3" fill="var(--text-muted)">freq↑  time→</text>
+</svg>`;
+
+T.convolve = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}
+  <!-- 신호 -->
+  <path d="M4,22 Q8,22 10,18 Q12,14 14,18 Q16,22 18,22 Q20,22 22,22" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- 커널 -->
+  <path d="M18,22 Q20,14 22,22" fill="var(--s2)" opacity=".3" stroke="var(--s2)" stroke-width="1.2"/>
+  <!-- 결과 -->
+  <path d="M22,22 Q25,20 27,17 Q29,14 31,17 Q33,20 35,22" fill="none" stroke="var(--s3)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s3)">신호 * 커널</text>
+  <text x="3"  y="12" font-size="3" fill="var(--s1)">f</text>
+  <text x="19" y="12" font-size="3" fill="var(--s2)">g</text>
+  <text x="28" y="11" font-size="3" fill="var(--s3)">f*g</text>
+</svg>`;
+
+T.convolve2d = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3]].map(([r,c])=>`
+  <rect x="${2+c*4}" y="${2+r*4}" width="3.5" height="3.5" rx=".3" fill="var(--s1)" opacity="${.2+Math.abs(Math.sin(r+c))*.5}"/>`).join('')}
+  <text x="10" y="20" text-anchor="middle" font-size="3.5" fill="var(--s1)">입력</text>
+  <text x="20" y="10" text-anchor="middle" font-size="6" fill="var(--s4)">⊛</text>
+  <rect x="21" y="5" width="7" height="7" rx=".5" fill="var(--s2)" opacity=".7"/>
+  <text x="24.5" y="20" text-anchor="middle" font-size="3.5" fill="var(--s2)">커널</text>
+  <text x="33" y="10" text-anchor="middle" font-size="5" fill="var(--s4)">→</text>
+  ${[[0,0],[0,1],[1,0],[1,1]].map(([r,c])=>`<rect x="${34+c*3}" y="${5+r*4}" width="2.5" height="3.5" rx=".3" fill="var(--s3)" opacity=".7"/>`).join('')}
+</svg>`;
+
+T.correlate = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}
+  <path d="M5,22 Q8,18 11,14 Q14,18 17,22 Q20,26 23,22 Q26,18 29,14 Q32,18 35,22" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M5,22 Q8,20 11,16 Q14,20 17,24 Q20,28 23,24 Q26,20 29,16 Q32,20 35,24" fill="none" stroke="var(--s2)" stroke-width="1.2" stroke-dasharray="2,1.5" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s6)">교차상관 (xcorr)</text>
+</svg>`;
+
+T.correlate2d = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 2D 교차상관 히트맵 결과 -->
+  ${[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]].map(([r,c])=>{
+    const v=r===1&&c===1?0.95:r===0&&c===0?0.7:(r+c)%2===0?0.4:0.2;
+    return `<rect x="${8+c*7}" y="${5+r*7}" width="6.5" height="6.5" rx=".5" fill="var(--s6)" opacity="${v}"/>`;
+  }).join('')}
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s6)">2D 교차상관</text>
+</svg>`;
+
+T.filtfilt = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,20,36,20)}
+  <!-- 잡음 신호 -->
+  <path d="M4,20 Q6,15 7,20 Q8,25 9,18 Q10,14 11,20 Q12,26 13,17 Q14,13 15,20 Q16,24 17,16 Q18,12 19,20 Q20,25 21,20" fill="none" stroke="var(--s1)" stroke-width="1" opacity=".5" stroke-linecap="round"/>
+  <!-- 필터링된 신호 -->
+  <path d="M4,20 Q8,18 12,17 Q16,16 20,17 Q24,18 28,19 Q32,20 36,20" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s2)">filtfilt 필터링</text>
+  <text x="5"  y="12" font-size="3" fill="var(--s1)">원신호</text>
+  <text x="24" y="26" font-size="3" fill="var(--s2)">필터 결과</text>
+</svg>`;
+
+T.argrelmax = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}
+  <path d="M4,24 Q7,22 9,18 Q11,14 13,10 Q15,14 17,20 Q19,24 21,20 Q23,14 25,10 Q27,14 29,18 Q31,22 33,24 Q35,24 37,24" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="13" cy="10" r="2.5" fill="none" stroke="var(--s4)" stroke-width="1.5"/>
+  <circle cx="25" cy="10" r="2.5" fill="none" stroke="var(--s4)" stroke-width="1.5"/>
+  <text x="13" y="7" text-anchor="middle" font-size="3" fill="var(--s4)">↑</text>
+  <text x="25" y="7" text-anchor="middle" font-size="3" fill="var(--s4)">↑</text>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">상대 최대값</text>
+</svg>`;
+
+T.find_peaks = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}
+  <path d="M4,24 Q7,23 10,18 Q12,12 14,8 Q16,12 18,22 Q20,24 22,22 Q24,14 26,8 Q28,14 30,20 Q32,24 36,24" fill="none" stroke="var(--s1)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="14" cy="8"  r="2.5" fill="var(--s4)" opacity=".9"/>
+  <circle cx="26" cy="8"  r="2.5" fill="var(--s4)" opacity=".9"/>
+  <line x1="14" y1="8" x2="14" y2="26" stroke="var(--s4)" stroke-width=".8" stroke-dasharray="2,1.5"/>
+  <line x1="26" y1="8" x2="26" y2="26" stroke="var(--s4)" stroke-width=".8" stroke-dasharray="2,1.5"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">피크 탐색</text>
+</svg>`;
+
+T.butter = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,5)}
+  <!-- Butterworth 주파수 응답 -->
+  <path d="M4,8 Q10,8 14,8 Q16,8 18,10 Q20,14 22,20 Q24,24 26,25 Q28,26 36,26" fill="var(--s2)" opacity=".15"/>
+  <path d="M4,8 Q10,8 14,8 Q16,8 18,10 Q20,14 22,20 Q24,24 26,25 Q28,26 36,26" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="20" y1="5" x2="20" y2="26" stroke="var(--s3)" stroke-width=".8" stroke-dasharray="2,1.5"/>
+  <text x="21" y="9" font-size="3.5" fill="var(--s3)">fc</text>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s2)">Butterworth LPF</text>
+</svg>`;
+
+T.sosfilt = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,20,36,20)}
+  <!-- 원 신호 (잡음) -->
+  <path d="M4,18 Q5,15 6,20 Q7,25 8,17 Q9,13 10,20 Q11,26 12,18 Q13,14 14,20 Q15,25 16,18 Q17,14 18,20 Q19,25 20,18" fill="none" stroke="var(--s1)" stroke-width="1" opacity=".45" stroke-linecap="round"/>
+  <text x="5" y="13" font-size="3" fill="var(--s1)">입력</text>
+  <text x="22" y="15" text-anchor="middle" font-size="5" fill="var(--s4)">→</text>
+  <!-- 필터 블록 -->
+  <rect x="24" y="13" width="10" height="8" rx="1" fill="var(--s2)" opacity=".5"/>
+  <text x="29" y="18.5" text-anchor="middle" font-size="3.5" fill="white">SOS</text>
+  <!-- 출력 깔끔한 신호 -->
+  <path d="M34,20 Q36,18 37,16" fill="none" stroke="var(--s2)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s2)">SOS 필터링</text>
+</svg>`;
+
+/* ── B5: ndimage ── */
+T.gaussian_filter = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 노이즈 이미지 → 블러 이미지 -->
+  ${[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]].map(([r,c],i)=>`
+  <rect x="${2+c*5}" y="${3+r*5}" width="4.5" height="4.5" rx=".3" fill="var(--s3)" opacity="${.2+Math.abs(Math.sin(i*1.7))*.7}"/>`).join('')}
+  <text x="10" y="19.5" text-anchor="middle" font-size="3" fill="var(--s3)">노이즈</text>
+  <text x="20" y="10" text-anchor="middle" font-size="5" fill="var(--s4)">→</text>
+  ${[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]].map(([r,c])=>{
+    const v=(3-Math.abs(r-1)-Math.abs(c-1))/3;
+    return `<rect x="${22+c*5}" y="${3+r*5}" width="4.5" height="4.5" rx=".3" fill="var(--s1)" opacity="${.25+v*.55}"/>`;
+  }).join('')}
+  <text x="30" y="19.5" text-anchor="middle" font-size="3" fill="var(--s1)">가우시안</text>
+  <text x="20" y="27" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">가우시안 필터 (σ)</text>
+</svg>`;
+
+/* ── B6: linalg ── */
+T.inv = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${[[0,0],[0,1],[1,0],[1,1]].map(([r,c])=>`<rect x="${3+c*8}" y="${5+r*9}" width="7" height="7" rx=".5" fill="var(--s1)" opacity=".7"/>
+  <text x="${6.5+c*8}" y="${10+r*9}" text-anchor="middle" font-size="4.5" fill="white">${['a','b','c','d'][r*2+c]}</text>`).join('')}
+  <text x="22" y="12" text-anchor="middle" font-size="5" fill="var(--s4)">→</text>
+  <text x="26" y="8" font-size="4" fill="var(--s4)">A</text>
+  <text x="29" y="6" font-size="3.5" fill="var(--s4)">-1</text>
+  ${[[0,0],[0,1],[1,0],[1,1]].map(([r,c])=>`<rect x="${30+c*4.5}" y="${5+r*9}" width="4" height="7" rx=".5" fill="var(--s4)" opacity=".6"/>`).join('')}
+  <text x="20" y="27" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">역행렬</text>
+</svg>`;
+
+T.det = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <text x="4" y="13" font-size="11" fill="var(--s1)" opacity=".5">|</text>
+  ${[[0,0],[0,1],[1,0],[1,1]].map(([r,c])=>`<rect x="${9+c*9}" y="${5+r*9}" width="8" height="7" rx=".5" fill="var(--s1)" opacity=".6"/>
+  <text x="${13+c*9}" y="${10+r*9}" text-anchor="middle" font-size="4.5" fill="white">${['a','b','c','d'][r*2+c]}</text>`).join('')}
+  <text x="28" y="13" font-size="11" fill="var(--s1)" opacity=".5">|</text>
+  <text x="20" y="26" text-anchor="middle" font-size="4" fill="var(--s4)">= ad-bc</text>
+</svg>`;
+
+T.solve = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <text x="4" y="9"  font-size="4" fill="var(--s1)" font-weight="bold">Ax = b</text>
+  <line x1="3" y1="11" x2="37" y2="11" stroke="var(--svg-axis)" stroke-width=".7"/>
+  <text x="4" y="17" font-size="3.5" fill="var(--s2)">2x + y = 5</text>
+  <text x="4" y="22" font-size="3.5" fill="var(--s2)"> x + 3y = 7</text>
+  <text x="27" y="17" font-size="4.5" fill="var(--s4)">x=?</text>
+  <text x="27" y="23" font-size="4.5" fill="var(--s4)">y=?</text>
+  <text x="20" y="29" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">선형방정식 해</text>
+</svg>`;
+
+/* ── B7: WAV ── */
+T.read = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 파일 아이콘 -->
+  <rect x="4" y="3" width="14" height="18" rx="1" fill="var(--s6)" opacity=".4" stroke="var(--s6)" stroke-width=".8"/>
+  <path d="M12,3 L18,9 L18,3" fill="var(--s6)" opacity=".5"/>
+  <path d="M12,3 L12,9 L18,9" fill="none" stroke="var(--s6)" stroke-width=".8"/>
+  <text x="11" y="15" text-anchor="middle" font-size="3.5" fill="var(--s6)">.wav</text>
+  <text x="22" y="13" text-anchor="middle" font-size="5.5" fill="var(--s2)">→</text>
+  <!-- 파형 -->
+  <rect x="25" y="5" width="13" height="16" rx="1" fill="var(--svg-axis)" opacity=".2"/>
+  <path d="M25,13 Q27,9 29,13 Q31,17 33,11 Q35,7 37,13" fill="none" stroke="var(--s2)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="20" y="27" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">WAV → (rate, data)</text>
+</svg>`;
+
+T.write = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 파형 -->
+  <rect x="3" y="5" width="13" height="16" rx="1" fill="var(--svg-axis)" opacity=".2"/>
+  <path d="M3,13 Q5,9 7,13 Q9,17 11,11 Q13,7 15,13" fill="none" stroke="var(--s2)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="10" y="27" text-anchor="middle" font-size="3" fill="var(--text-muted)">(rate, data)</text>
+  <text x="20" y="13" text-anchor="middle" font-size="5.5" fill="var(--s6)">→</text>
+  <!-- 파일 아이콘 -->
+  <rect x="23" y="3" width="14" height="18" rx="1" fill="var(--s6)" opacity=".4" stroke="var(--s6)" stroke-width=".8"/>
+  <path d="M31,3 L37,9 L37,3" fill="var(--s6)" opacity=".5"/>
+  <path d="M31,3 L31,9 L37,9" fill="none" stroke="var(--s6)" stroke-width=".8"/>
+  <text x="30" y="15" text-anchor="middle" font-size="3.5" fill="var(--s6)">.wav</text>
+</svg>`;
+
+/* ── B8: statsmodels 모델 정의 ── */
+T.OLS = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  ${[5,9,13,18,22,26,31].map((x,i)=>`<circle cx="${x}" cy="${26-[2,3.5,5,7,8,10,12][i]*1.8}" r="1.8" fill="var(--s1)" opacity=".8"/>`).join('')}
+  <line x1="4" y1="25" x2="34" y2="8" stroke="var(--s4)" stroke-width="2" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="4" fill="var(--s4)">OLS 최소자승법</text>
+</svg>`;
+
+T.GLM = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  ${[5,10,15,20,25,30,35].map((x,i)=>`<circle cx="${x}" cy="${26-[1,3,4,7,9,11,13][i]*1.8}" r="1.8" fill="var(--s5)" opacity=".8"/>`).join('')}
+  <path d="M4,26 Q10,25 16,22 Q22,17 28,12 Q32,8 36,6" fill="none" stroke="var(--s5)" stroke-width="2" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s5)">GLM 일반화 선형</text>
+</svg>`;
+
+T.Logit = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  <!-- 로지스틱 S곡선 -->
+  <path d="M4,25 Q8,25 12,24 Q16,22 18,18 Q20,15 22,12 Q24,8 28,6 Q32,5 36,5" fill="var(--s2)" opacity=".15"/>
+  <path d="M4,25 Q8,25 12,24 Q16,22 18,18 Q20,15 22,12 Q24,8 28,6 Q32,5 36,5" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="4" y1="16" x2="36" y2="16" stroke="var(--svg-axis)" stroke-width=".8" stroke-dasharray="2,2"/>
+  <text x="37" y="17" font-size="3" fill="var(--text-muted)">.5</text>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s2)">Logit (로지스틱)</text>
+</svg>`;
+
+T.Probit = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  <!-- Probit S곡선 (약간 다름) -->
+  <path d="M4,25 Q7,25 11,24 Q15,23 17,19 Q19,15 21,11 Q23,7 27,5 Q31,4 36,4" fill="var(--s3)" opacity=".15"/>
+  <path d="M4,25 Q7,25 11,24 Q15,23 17,19 Q19,15 21,11 Q23,7 27,5 Q31,4 36,4" fill="none" stroke="var(--s3)" stroke-width="2" stroke-linecap="round"/>
+  <line x1="4" y1="16" x2="36" y2="16" stroke="var(--svg-axis)" stroke-width=".8" stroke-dasharray="2,2"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s3)">Probit 함수</text>
+</svg>`;
+
+/* ── B9: 학습 ── */
+T.fit = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 반복 학습 수렴 그래프 -->
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  <path d="M5,22 Q8,20 12,17 Q16,15 20,13 Q24,11.5 28,10.5 Q32,10 36,9.8" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s1)">model.fit() 학습</text>
+  <text x="4"  y="8"   font-size="3.5" fill="var(--text-muted)">loss</text>
+  <text x="28" y="29"  font-size="3.5" fill="var(--text-muted)">epochs</text>
+</svg>`;
+
+/* ── Ba: 예측 & 결과 ── */
+T.get_prediction = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  <line x1="4" y1="24" x2="35" y2="8" stroke="var(--s4)" stroke-width="1.5" opacity=".6"/>
+  <!-- 신뢰구간 -->
+  <path d="M4,25 Q12,20 20,16 Q28,12 35,10" fill="none" stroke="var(--s1)" stroke-width=".8" stroke-dasharray="2,1.5"/>
+  <path d="M4,23 Q12,17 20,13 Q28,9 35,6"  fill="none" stroke="var(--s1)" stroke-width=".8" stroke-dasharray="2,1.5"/>
+  <path d="M4,23 Q12,17 20,13 Q28,9 35,6 L35,10 Q28,12 20,16 Q12,20 4,25 Z" fill="var(--s1)" opacity=".1"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s1)">예측 + 신뢰구간</text>
+</svg>`;
+
+T.predict = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  ${[5,10,15,20,25,30].map((x,i)=>`<circle cx="${x}" cy="${26-[3,5,6,9,10,12][i]*1.6}" r="1.8" fill="var(--s1)" opacity=".8"/>`).join('')}
+  <line x1="4" y1="24" x2="34" y2="7" stroke="var(--s2)" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- 예측 점 -->
+  <circle cx="35" cy="6" r="2.5" fill="var(--s4)" opacity=".9"/>
+  <text x="35" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">ŷ</text>
+  <text x="20" y="29.5" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">predict()</text>
+</svg>`;
+
+T.get_influence = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  ${[5,9,13,18,22,26,31].map((x,i)=>`<circle cx="${x}" cy="${26-[3,4,5,7,8,10,12][i]*1.7}" r="${i===6?4:1.8}" fill="${i===6?'var(--s4)':'var(--s1)'}" opacity="${i===6?.9:.7}"/>`).join('')}
+  <line x1="4" y1="24" x2="34" y2="7" stroke="var(--s2)" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s4)">영향 관측치</text>
+</svg>`;
+
+T.f_test = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${AX(4,26,36,26)}${AX(4,26,4,4)}
+  <!-- F 분포 -->
+  <path d="M5,26 Q6,26 8,24 Q10,20 12,15 Q14,11 16,9 Q18,8 20,9 Q22,11 24,15 Q26,20 29,24 Q32,26 36,26" fill="var(--s3)" opacity=".2"/>
+  <path d="M5,26 Q6,26 8,24 Q10,20 12,15 Q14,11 16,9 Q18,8 20,9 Q22,11 24,15 Q26,20 29,24 Q32,26 36,26" fill="none" stroke="var(--s3)" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="28" y1="5" x2="28" y2="26" stroke="var(--s4)" stroke-width="1.2" stroke-dasharray="2,1.5"/>
+  <text x="29" y="9" font-size="3.5" fill="var(--s4)">F*</text>
+  <text x="20" y="3.5" text-anchor="middle" font-size="3.5" fill="var(--s3)">F-검정</text>
+</svg>`;
+
+T.params = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${['β₀','β₁','β₂','β₃'].map((p,i)=>`
+  <rect x="3" y="${4+i*6}" width="14" height="5" rx=".5" fill="var(--s1)" opacity=".6"/>
+  <text x="10" y="${7.5+i*6}" text-anchor="middle" font-size="4" fill="white">${p}</text>
+  <rect x="19" y="${4+i*6}" width="18" height="5" rx=".5" fill="var(--svg-axis)" opacity=".25"/>
+  <text x="28" y="${7.5+i*6}" text-anchor="middle" font-size="4" fill="var(--text-sub)">${[1.35,-0.72,0.48,2.11][i]}</text>`).join('')}
+  <text x="20" y="29" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">회귀 계수</text>
+</svg>`;
+
+T.bse = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  ${['β₀','β₁','β₂','β₃'].map((p,i)=>`
+  <rect x="3" y="${4+i*6}" width="10" height="5" rx=".5" fill="var(--s2)" opacity=".6"/>
+  <text x="8" y="${7.5+i*6}" text-anchor="middle" font-size="4" fill="white">${p}</text>
+  <rect x="15" y="${4+i*6}" width="22" height="5" rx=".5" fill="var(--svg-axis)" opacity=".2"/>
+  <text x="26" y="${7.5+i*6}" text-anchor="middle" font-size="4" fill="var(--text-sub)">±${[0.12,0.08,0.21,0.05][i]}</text>`).join('')}
+  <text x="20" y="29" text-anchor="middle" font-size="3.5" fill="var(--text-muted)">표준오차 (bse)</text>
+</svg>`;
+
+/* ── Bc: 요약 ── */
+T.summary = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <rect x="2" y="2" width="36" height="26" rx="1" fill="var(--svg-axis)" opacity=".12" stroke="var(--svg-axis)" stroke-width=".5"/>
+  ${['OLS Regression','R²: 0.921','F: 142.3','Prob: 0.000'].map((t,i)=>`
+  <text x="20" y="${7+i*5}" text-anchor="middle" font-size="${i===0?3.5:4}" fill="${i===0?'var(--text-muted)':i===1?'var(--s2)':i===2?'var(--s1)':'var(--s4)'}" font-weight="${i===0?'normal':'bold'}">${t}</text>`).join('')}
+  <line x1="2" y1="9" x2="38" y2="9" stroke="var(--svg-axis)" stroke-width=".6"/>
+  <line x1="2" y1="14" x2="38" y2="14" stroke="var(--svg-axis)" stroke-width=".4" stroke-dasharray="2,2"/>
+  <line x1="2" y1="19" x2="38" y2="19" stroke="var(--svg-axis)" stroke-width=".4" stroke-dasharray="2,2"/>
+  <line x1="2" y1="24" x2="38" y2="24" stroke="var(--svg-axis)" stroke-width=".4" stroke-dasharray="2,2"/>
+</svg>`;
+
+T.summary_frame = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <!-- 데이터프레임 스타일 요약 -->
+  <rect x="2" y="2" width="36" height="6" rx=".5" fill="var(--s1)" opacity=".7"/>
+  <text x="8"  y="6.5" text-anchor="middle" font-size="3.5" fill="white">mean</text>
+  <text x="20" y="6.5" text-anchor="middle" font-size="3.5" fill="white">ci_l</text>
+  <text x="32" y="6.5" text-anchor="middle" font-size="3.5" fill="white">ci_u</text>
+  ${[0,1,2,3].map(i=>`
+  <rect x="2"  y="${9+i*5}" width="36" height="4.5" rx=".3" fill="${i%2===0?'var(--svg-axis)':'var(--bg2)'}" opacity="${i%2===0?.15:1}"/>
+  <text x="8"  y="${12+i*5}" text-anchor="middle" font-size="3.5" fill="var(--text-sub)">${(2.1+i*0.3).toFixed(1)}</text>
+  <text x="20" y="${12+i*5}" text-anchor="middle" font-size="3.5" fill="var(--text-sub)">${(1.8+i*0.3).toFixed(1)}</text>
+  <text x="32" y="${12+i*5}" text-anchor="middle" font-size="3.5" fill="var(--text-sub)">${(2.4+i*0.3).toFixed(1)}</text>`).join('')}
+</svg>`;
+
+/* 기본 */
+T.default = `<svg viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">${BG}
+  <rect x="4" y="4" width="32" height="22" rx="2" fill="var(--s1)" opacity=".08" stroke="var(--s1)" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="20" y="17" text-anchor="middle" font-size="6.5" fill="var(--s1)" opacity=".4">sp</text>
+</svg>`;
+
+/* ══════════════════════════════════════
+   DATA
+══════════════════════════════════════ */
+const GROUPS = [
+  { id:'B1', emoji:'🧪', kr:'통계 검정', en:'Statistical Tests (stats)', gc:'gb1', mod:'stats', fns:[
+    {desc:'독립표본 t-검정',      fn:'ttest_ind',       args:'df1, df2'},
+    {desc:'대응표본 t-검정',      fn:'ttest_rel',       args:'df1, df2'},
+    {desc:'표본 t-검정',          fn:'ttest_1samp',     args:'df1, popmean'},
+    {desc:'피어슨 상관계수',      fn:'pearsonr',        args:'df1, df2'},
+    {desc:'선형회귀분석',         fn:'linregress',      args:'df1, df2'},
+    {desc:'샤피로-윌크 정규성',   fn:'shapiro',         args:'df1'},
+    {desc:'앤더슨-달링 정규성',   fn:'anderson',        args:'df1'},
+    {desc:'윌콕슨 부호순위',      fn:'wilcoxon',        args:'df1, df2'},
+    {desc:'Bartlett 등분산',      fn:'bartlett',        args:'df1, df2'},
+    {desc:'Fligner 등분산',       fn:'fligner',         args:'df1, df2'},
+    {desc:'Levene 등분산',        fn:'levene',          args:'df1, df2'},
+    {desc:'카이제곱 검정',        fn:'chisquare',       args:'df1'},
+    {desc:'카이제곱 독립성 검정', fn:'chi2_contingency',args:'df1, df2'},
+  ]},
+  { id:'B2', emoji:'📏', kr:'기술 통계', en:'Descriptive Statistics (stats)', gc:'gb2', mod:'stats', fns:[
+    {desc:'분산 계수 (CV)',fn:'variation', args:'arr'},
+    {desc:'왜도',          fn:'skew',      args:'arr'},
+    {desc:'첨도',          fn:'kurtosis',  args:'arr'},
+    {desc:'기술 통계 요약',fn:'describe',  args:'arr'},
+  ]},
+  { id:'B3', emoji:'🌊', kr:'푸리에 변환', en:'Fourier Transform (fft)', gc:'gb3', mod:'fft', fns:[
+    {desc:'푸리에 변환',        fn:'fft',   args:'arr'},
+    {desc:'역 푸리에 변환',     fn:'ifft',  args:'arr'},
+    {desc:'2D 푸리에 변환',     fn:'fft2',  args:'arr'},
+    {desc:'2D 역 푸리에 변환',  fn:'ifft2', args:'arr'},
+    {desc:'단시간 푸리에 변환', fn:'stft',  args:'arr'},
+  ]},
+  { id:'B4', emoji:'📡', kr:'신호 처리', en:'Signal Processing (signal)', gc:'gb4', mod:'signal', fns:[
+    {desc:'단시간 주파수 변환',  fn:'stft',        args:'arr'},
+    {desc:'스펙트로그램',        fn:'spectrogram', args:'arr'},
+    {desc:'합성곱',              fn:'convolve',    args:'arr1, arr2'},
+    {desc:'2D 합성곱',           fn:'convolve2d',  args:'arr1, arr2'},
+    {desc:'교차 상관',           fn:'correlate',   args:'arr1, arr2'},
+    {desc:'2D 교차 상관',        fn:'correlate2d', args:'arr1, arr2'},
+    {desc:'피팅 필터 적용',      fn:'filtfilt',    args:'b, a, arr'},
+    {desc:'상대 최대값',         fn:'argrelmax',   args:'arr'},
+    {desc:'피크 찾기',           fn:'find_peaks',  args:'arr'},
+    {desc:'Butterworth 필터',    fn:'butter',      args:'N, Wn'},
+    {desc:'SOS 필터링',          fn:'sosfilt',     args:'sos, arr'},
+  ]},
+  { id:'B5', emoji:'🖼️', kr:'이미지 필터 (ndimage)', en:'Image Filtering (ndimage)', gc:'gb5', mod:'ndimage', fns:[
+    {desc:'가우시안 필터',fn:'gaussian_filter', args:'arr, sigma=1'},
+    {desc:'교차 상관',    fn:'correlate',       args:'arr, kernel=1'},
+    {desc:'합성곱',       fn:'convolve',        args:'arr, kernel=1'},
+  ]},
+  { id:'B6', emoji:'🔢', kr:'선형 대수 (linalg)', en:'Linear Algebra (linalg)', gc:'gb6', mod:'linalg', fns:[
+    {desc:'역행렬',         fn:'inv',   args:'arr'},
+    {desc:'행렬식',         fn:'det',   args:'arr'},
+    {desc:'선형방정식 풀이',fn:'solve', args:'A, b'},
+  ]},
+  { id:'B7', emoji:'🔊', kr:'WAV 파일 입출력', en:'WAV Audio I/O (wavfile)', gc:'gb7', mod:'wavfile', fns:[
+    {desc:'WAV 파일 읽기', fn:'read',  args:"'filename.wav'"},
+    {desc:'WAV 파일 쓰기', fn:'write', args:"'filename.wav', rate, arr"},
+  ]},
+  { id:'B8', emoji:'📐', kr:'통계 모델 정의', en:'Model Definition (sm)', gc:'gb8', mod:'sm', fns:[
+    {desc:'최소 자승법 (OLS)',    fn:'OLS',    args:'y, X'},
+    {desc:'일반화 선형 모델 GLM', fn:'GLM',    args:'y, X'},
+    {desc:'로짓 함수',            fn:'Logit',  args:'y, X'},
+    {desc:'프로빗 함수',          fn:'Probit', args:'y, X'},
+  ]},
+  { id:'B9', emoji:'🏋️', kr:'모델 학습', en:'Model Fitting (model)', gc:'gb9', mod:'model', fns:[
+    {desc:'모델 학습 (fit)',fn:'fit', args:''},
+  ]},
+  { id:'Ba', emoji:'🔮', kr:'예측 & 결과 분석', en:'Prediction & Diagnostics (res)', gc:'gba', mod:'res', fns:[
+    {desc:'예측값 (신뢰구간 포함)', fn:'get_prediction', args:'X_new'},
+    {desc:'예측값',                 fn:'predict',        args:'X_new'},
+    {desc:'영향 관측치',            fn:'get_influence',  args:''},
+    {desc:'F-검정',                 fn:'f_test',         args:'R_matrix'},
+    {desc:'회귀 계수 (params)',     fn:'params',         args:'', attr:true},
+    {desc:'표준 오차 (bse)',        fn:'bse',            args:'', attr:true},
+  ]},
+  { id:'Bc', emoji:'📋', kr:'모델 요약 출력', en:'Summary Output (res)', gc:'gbc', mod:'res', fns:[
+    {desc:'요약 출력',       fn:'summary',       args:''},
+    {desc:'요약 DataFrame', fn:'summary_frame', args:''},
+  ]},
+];
+
+const NAV_COLORS = {
+  gb1:'#38bdf8',gb2:'#34d399',gb3:'#a78bfa',gb4:'#f87171',
+  gb5:'#fbbf24',gb6:'#2dd4bf',gb7:'#f472b6',gb8:'#c084fc',
+  gb9:'#818cf8',gba:'#fb923c',gbb:'#86efac',gbc:'#f9a8d4',
+};
+
+/* helpers */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function plainCode(g,fn){
+  if(fn.attr)return`${g.mod}.${fn.fn}`;
+  return fn.args?`${g.mod}.${fn.fn}(${fn.args})`:`${g.mod}.${fn.fn}()`;
+}
+function coloredCode(g,fn){
+  const m=esc(g.mod),f=esc(fn.fn);
+  if(fn.attr)return`<span class="c-mod">${m}</span><span class="c-dot">.</span><span class="c-fn">${f}</span>`;
+  const a=fn.args?`<span class="c-arg">${esc(fn.args)}</span>`:'';
+  return`<span class="c-mod">${m}</span><span class="c-dot">.</span><span class="c-fn">${f}</span><span class="c-par">(</span>${a}<span class="c-par">)</span>`;
+}
+function thumbHTML(fn,cls,thumb){
+  const k=thumb||(fn in T?fn:'default');
+  return`<span class="${cls}">${T[k]||T.default}</span>`;
+}
+function copyText(t,btn){
+  navigator.clipboard.writeText(t).catch(()=>{});
+  const o=btn.textContent;btn.textContent='✓ 복사됨';
+  setTimeout(()=>btn.textContent=o,1400);
+}
+
+let VIEW='card',QUERY='';
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.getElementById('btnLight').classList.toggle('on',t==='light');
+  document.getElementById('btnDark').classList.toggle('on',t==='dark');
+}
+function setView(v){
+  VIEW=v;
+  document.getElementById('btnCard').classList.toggle('on',v==='card');
+  document.getElementById('btnTable').classList.toggle('on',v==='table');
+  renderContent();applySearch();
+}
+function applySearch(){
+  const q=QUERY;let vis=0;
+  document.querySelectorAll('[data-sec]').forEach(sec=>{
+    const gid=(sec.dataset.sec||'').toLowerCase();
+    const gkr=(sec.dataset.kr||'').toLowerCase();
+    const rows=sec.querySelectorAll('[data-row]');
+    let any=false;
+    rows.forEach(row=>{
+      const m=!q||gid.includes(q)||gkr.includes(q)||(row.dataset.desc||'').toLowerCase().includes(q)||(row.dataset.fn||'').toLowerCase().includes(q)||(row.dataset.code||'').toLowerCase().includes(q);
+      row.style.display=m?'':'none';if(m){any=true;vis++;}
+    });
+    if(gid.includes(q)||gkr.includes(q)){rows.forEach(r=>r.style.display='');any=true;}
+    sec.style.display=(any||!q)?'':'none';
+  });
+  if(!q)vis=GROUPS.reduce((s,g)=>s+g.fns.length,0);
+  document.getElementById('cntVis').textContent=vis;
+}
+function renderContent(){
+  const main=document.getElementById('mainContent');
+  if(!main)return;main.innerHTML='';
+  VIEW==='card'?renderCards(main):renderTables(main);
+}
+function renderCards(main){
+  const grid=document.createElement('div');grid.className='card-grid';
+  GROUPS.forEach(g=>{
+    const card=document.createElement('div');
+    card.className=`group-card ${g.gc}`;card.id=`sec-${g.id}`;
+    card.dataset.sec=g.id;card.dataset.kr=g.kr;
+    card.innerHTML=`
+      <div class="card-head">
+        <span class="card-emoji">${g.emoji}</span>
+        <span class="card-id-badge">${g.id}</span>
+        <div><div class="card-tkr">${g.kr}</div><div class="card-ten">${g.en}</div></div>
+        <span class="card-cnt">${g.fns.length}개</span>
+      </div>
+      <div class="card-body" id="body-${g.id}"></div>`;
+    grid.appendChild(card);
+    const body=card.querySelector(`#body-${g.id}`);
+    g.fns.forEach((fn,idx)=>{
+      const code=plainCode(g,fn);
+      const row=document.createElement('div');
+      row.className='fn-row';row.dataset.row='';
+      row.dataset.desc=fn.desc;row.dataset.fn=fn.fn;row.dataset.code=code;
+      row.innerHTML=`
+        <span class="fn-num">${idx+1}</span>
+        ${thumbHTML(fn.fn,'fn-thumb',fn.thumb)}
+        <span class="fn-desc">${fn.desc}</span>
+        <span class="fn-code-wrap">${coloredCode(g,fn)}</span>
+        <button class="copy-btn">복사</button>`;
+      row.querySelector('.copy-btn').addEventListener('click',function(){copyText(code,this);});
+      body.appendChild(row);
+    });
+  });
+  main.appendChild(grid);
+}
+function renderTables(main){
+  GROUPS.forEach(g=>{
+    const sec=document.createElement('div');
+    sec.className=`tbl-section ${g.gc}`;sec.id=`sec-${g.id}`;
+    sec.dataset.sec=g.id;sec.dataset.kr=g.kr;
+    sec.innerHTML=`
+      <div class="sec-head">
+        <span class="sec-emoji">${g.emoji}</span>
+        <span class="sec-id-badge">${g.id}</span>
+        <div><div class="sec-tkr">${g.kr}</div><div class="sec-ten">${g.en}</div></div>
+        <span class="sec-cnt">${g.fns.length}개 함수</span>
+      </div>
+      <table class="fn-table">
+        <thead><tr>
+          <th style="width:32px">#</th>
+          <th style="width:54px">미리보기</th>
+          <th style="width:150px">기능 설명</th>
+          <th>전체 코드 (모듈 · 함수명 · 인자)</th>
+          <th style="width:68px"></th>
+        </tr></thead>
+        <tbody id="tbody-${g.id}"></tbody>
+      </table>`;
+    main.appendChild(sec);
+    const tbody=sec.querySelector(`#tbody-${g.id}`);
+    g.fns.forEach((fn,idx)=>{
+      const code=plainCode(g,fn);
+      const tr=document.createElement('tr');
+      tr.dataset.row='';tr.dataset.desc=fn.desc;tr.dataset.fn=fn.fn;tr.dataset.code=code;
+      tr.innerHTML=`
+        <td class="td-num">${idx+1}</td>
+        <td class="td-thumb">${thumbHTML(fn.fn,'td-thumb-wrap',fn.thumb)}</td>
+        <td class="td-desc">${fn.desc}</td>
+        <td><code class="td-code">${coloredCode(g,fn)}</code></td>
+        <td><button class="td-copy">복사</button></td>`;
+      tr.querySelector('.td-copy').addEventListener('click',function(){copyText(code,this);});
+      tbody.appendChild(tr);
+    });
+  });
+}
+function scrollToGroup(id){
+  const el=document.getElementById(`sec-${id}`);if(!el)return;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-110,behavior:'smooth'});
+}
+function buildNav(){
+  const nav=document.getElementById('navBar');if(!nav)return;
+  GROUPS.forEach(g=>{
+    const btn=document.createElement('button');btn.className='nav-tab';btn.type='button';
+    btn.innerHTML=`<span class="ndot" style="background:${NAV_COLORS[g.gc]||'#888'}"></span>${g.emoji} ${g.id}`;
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('on'));
+      btn.classList.add('on');scrollToGroup(g.id);
+    });
+    nav.appendChild(btn);
+  });
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  buildNav();
+  const total=GROUPS.reduce((s,g)=>s+g.fns.length,0);
+  document.getElementById('cntAll').textContent=total;
+  document.getElementById('cntVis').textContent=total;
+  renderContent();
+  document.getElementById('searchInput').addEventListener('input',function(){
+    QUERY=this.value.trim().toLowerCase();applySearch();
+  });
+});
+</script>
+</body>
+</html>
